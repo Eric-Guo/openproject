@@ -98,8 +98,6 @@ module Meetings
     end
 
     def creating_onetime_meeting?
-      return false unless EnterpriseToken.allows_to?(:meeting_templates)
-
       !@meeting.persisted? && !@meeting.is_a?(RecurringMeeting) && !@template
     end
 
