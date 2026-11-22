@@ -714,9 +714,7 @@ describe('SortHeaderDirective column menu', () => {
     await waitFor(() => expect(menu('subject')).toContainElement(document.activeElement as HTMLElement));
 
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
-    await settle();
-
-    expect(header(1)).toHaveFocus();
+    await waitFor(() => expect(header(1)).toHaveFocus());
   });
 
   it('an action (move column) returns focus to the header cell, not the body', async () => {
