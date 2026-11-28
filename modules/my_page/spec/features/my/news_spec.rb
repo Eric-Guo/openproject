@@ -78,7 +78,7 @@ RSpec.describe "My page news widget spec",
     expect(page)
       .to have_text visible_news.project.name
     expect(page)
-      .to have_text visible_news.created_at.strftime("%m/%d/%Y")
+      .to have_text visible_news.created_at.in_time_zone("Etc/UTC").strftime("%m/%d/%Y")
 
     expect(page)
       .to have_no_text invisible_news.title

@@ -270,7 +270,7 @@ RSpec.describe "Enterprise trial management",
     end
 
     it "can confirm that trial regularly" do
-      expect(page).to have_text "We sent you an email on #{format_date(Date.current)} to foo@foocorp.example"
+      expect(page).to have_text "We sent you an email on #{format_date(Time.zone.now.in_time_zone('Etc/UTC').to_date)} to foo@foocorp.example"
       # Stub the proxy to a successful return
       # which marks the user has confirmed the mail link
       stub_request(:get, "https://start.openproject-edge.com:443/public/v1/trials/#{trial_id}")

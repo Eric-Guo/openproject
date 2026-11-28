@@ -221,7 +221,7 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
           expect(page)
             .to have_css("th", text: "LATEST ACTIVITY AT")
           expect(page)
-            .to have_css("td", text: news.created_at.strftime("%m/%d/%Y"))
+            .to have_css("td", text: news.created_at.in_time_zone("Etc/UTC").strftime("%m/%d/%Y"))
         end
       end
 
