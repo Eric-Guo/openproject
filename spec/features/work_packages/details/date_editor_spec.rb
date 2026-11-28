@@ -104,15 +104,15 @@ RSpec.describe "date inplace editor", :js, with_settings: { date_format: "%Y-%m-
     start_date.datepicker.expect_day work_package.start_date.day
 
     start_date.datepicker.set_today :start
-    start_date.datepicker.expect_start_date Time.zone.today.iso8601
+    start_date.datepicker.expect_start_date Time.current.in_time_zone("Etc/UTC").to_date.iso8601
 
-    start_date.datepicker.expect_year Time.zone.today.year
-    start_date.datepicker.expect_month Time.zone.today.strftime("%B")
-    start_date.datepicker.expect_day Time.zone.today.day
+    start_date.datepicker.expect_year Time.current.in_time_zone("Etc/UTC").year
+    start_date.datepicker.expect_month Time.current.in_time_zone("Etc/UTC").strftime("%B")
+    start_date.datepicker.expect_day Time.current.in_time_zone("Etc/UTC").day
 
     start_date.save!
     start_date.expect_inactive!
-    start_date.expect_state_text "#{Time.zone.today.strftime('%Y-%m-%d')} - no finish date"
+    start_date.expect_state_text "#{Time.current.in_time_zone("Etc/UTC").strftime('%Y-%m-%d')} - no finish date"
   end
 
   context "with start and end date set" do
@@ -206,15 +206,15 @@ RSpec.describe "date inplace editor", :js, with_settings: { date_format: "%Y-%m-
       start_date.enable_start_date
 
       start_date.datepicker.set_today :start
-      start_date.datepicker.expect_start_date Time.zone.today.iso8601
+      start_date.datepicker.expect_start_date Time.current.in_time_zone("Etc/UTC").to_date.iso8601
 
-      start_date.datepicker.expect_year Time.zone.today.year
-      start_date.datepicker.expect_month Time.zone.today.strftime("%B")
-      start_date.datepicker.expect_day Time.zone.today.day
+      start_date.datepicker.expect_year Time.current.in_time_zone("Etc/UTC").year
+      start_date.datepicker.expect_month Time.current.in_time_zone("Etc/UTC").strftime("%B")
+      start_date.datepicker.expect_day Time.current.in_time_zone("Etc/UTC").day
 
       start_date.save!
       start_date.expect_inactive!
-      start_date.expect_state_text "#{Time.zone.today.strftime('%Y-%m-%d')} - no finish date"
+      start_date.expect_state_text "#{Time.current.in_time_zone("Etc/UTC").strftime('%Y-%m-%d')} - no finish date"
     end
   end
 
