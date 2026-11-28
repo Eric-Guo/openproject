@@ -241,7 +241,7 @@ export class WorkPackageContextMenuHelperService {
       });
     }
 
-    const workPackageInCurrentProject = workPackage.project.id === this.currentProject.id;
+    const workPackageInCurrentProject = workPackage.project?.id === this.currentProject.id;
     const currentProjectInGroupSpace = this.currentProject.thTypeId === 1;
     const thAllowAddChild = currentProjectInGroupSpace ? workPackageInCurrentProject : true;
 
