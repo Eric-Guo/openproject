@@ -37,6 +37,7 @@ RSpec.describe CostQuery, :reporting_query_helper do
   end
   let!(:time_entry2) do
     time_entry2 = time_entry1.dup
+    time_entry2.activity = create(:time_entry_activity)
     time_entry2.save!
     time_entry2
   end
@@ -57,6 +58,7 @@ RSpec.describe CostQuery, :reporting_query_helper do
   end
   let!(:time_entry4) do
     time_entry4 = time_entry3.dup
+    time_entry4.activity = create(:time_entry_activity)
     time_entry4.save!
     time_entry4
   end
@@ -231,8 +233,8 @@ RSpec.describe CostQuery, :reporting_query_helper do
 
     it "computes group_by Activity" do
       query.group_by :activity_id
-      # "-1" for time entries, 2 different cost activities
-      expect(query.result.size).to eq(3)
+      # 4 different time entry activities, cost entries grouped in one bucket
+      expect(query.result.size).to eq(5)
     end
 
     it "computes group_by Date (day)" do

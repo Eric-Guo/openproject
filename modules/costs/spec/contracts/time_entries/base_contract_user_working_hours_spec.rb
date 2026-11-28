@@ -46,8 +46,8 @@ RSpec.describe TimeEntries::BaseContract, "limiting hours to the user's working 
       .call(project:, entity: work_package, user:, activity_id: activity.id, spent_on:, hours:)
   end
 
-  def existing_entry(hours:, spent_on: monday)
-    create(:time_entry, project:, entity: work_package, user:, activity:, spent_on:, hours:)
+  def existing_entry(hours:, spent_on: monday, entry_activity: activity)
+    create(:time_entry, project:, entity: work_package, user:, activity: entry_activity, spent_on:, hours:)
   end
 
   def expect_rejected(call)
@@ -138,7 +138,7 @@ RSpec.describe TimeEntries::BaseContract, "limiting hours to the user's working 
                valid_from: monday - 30,
                monday: 60, tuesday: 480, wednesday: 480, thursday: 480, friday: 480,
                saturday: 0, sunday: 0)
-        2.times { existing_entry(hours: 20.0 / 60) }
+        2.times { existing_entry(hours: 20.0 / 60, entry_activity: create(:time_entry_activity)) }
       end
 
       it "allows the entry that fills the day exactly" do
