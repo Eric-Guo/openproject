@@ -256,20 +256,22 @@ export class WorkPackageViewContextMenu extends OpContextMenuHandler {
       });
     });
 
-    groups.prepend('edit', {
-      disabled: false,
-      icon: 'icon-import',
-      class: 'import-wp',
-      href: undefined,
-      linkText: '导入工作集',
-      onClick: ($event:MouseEvent) => {
-        if (isClickedWithModifier($event)) {
-          return false;
-        }
-        this.opModalService.show(WpImportModalComponent, this.injector, { workPackage: this.workPackage });
-        return true;
-      },
-    });
+    if (selected.length === 1) {
+      groups.prepend('move', {
+        disabled: false,
+        icon: 'icon-import',
+        class: 'import-wp',
+        href: undefined,
+        linkText: '导入工作集',
+        onClick: ($event:MouseEvent) => {
+          if (isClickedWithModifier($event)) {
+            return false;
+          }
+          this.opModalService.show(WpImportModalComponent, this.injector, { workPackage: this.workPackage });
+          return true;
+        },
+      });
+    }
 
     if (selected.length === 1 && !isNewResource(this.workPackage)) {
       const projectIdentifier = this.currentProject.identifier;
