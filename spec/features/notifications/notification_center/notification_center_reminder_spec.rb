@@ -40,7 +40,7 @@ RSpec.describe "Notification center reminder, mention and date alert",
            member_with_permissions: { project => %w[view_work_packages] })
   end
   let(:reference_time) { Time.zone.local(2025, 1, 8, 12, 0, 0) }
-  let(:work_package) { create(:work_package, project:, due_date: 1.day.ago.to_date) }
+  let(:work_package) { create(:work_package, project:, due_date: (Time.current.in_time_zone("Etc/UTC") - 1.day).to_date) }
   let(:work_package2) { create(:work_package, project:) }
 
   let!(:notification_mentions) do
