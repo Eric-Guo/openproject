@@ -40,15 +40,16 @@ RSpec.describe TimeEntries::BaseContract, "maximum hours per day",
   end
 
   let(:spent_on) { Date.new(2026, 8, 3) }
+  let(:log_activity) { create(:time_entry_activity) }
 
   def log_time(hours:)
     TimeEntries::CreateService
       .new(user:)
-      .call(project:, entity: work_package, user:, activity_id: activity.id, spent_on:, hours:)
+      .call(project:, entity: work_package, user:, activity_id: log_activity.id, spent_on:, hours:)
   end
 
-  def existing_entry(hours:, day: spent_on, logged_for: user)
-    create(:time_entry, project:, entity: work_package, user: logged_for, activity:, spent_on: day, hours:)
+  def existing_entry(hours:, day: spent_on, logged_for: user, entry_activity: activity)
+    create(:time_entry, project:, entity: work_package, user: logged_for, activity: entry_activity, spent_on: day, hours:)
   end
 
   describe "creating an entry" do
@@ -90,7 +91,7 @@ RSpec.describe TimeEntries::BaseContract, "maximum hours per day",
     end
 
     it "is invalid when the new hours push the day over the limit" do
-      existing_entry(hours: 1)
+      existing_entry(hours: 1, entry_activity: create(:time_entry_activity))
       call = update_hours(8)
 
       expect(call).to be_failure
