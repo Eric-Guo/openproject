@@ -127,7 +127,7 @@ RSpec.describe "Start and finish sprints", :js do
       create(:sprint,
              project:,
              start_date: 21.days.ago.to_date,
-             finish_date: 1.day.ago.to_date)
+             finish_date: (Time.current.in_time_zone("Etc/UTC") - 1.day).to_date)
     end
 
     it "offers no way to start the sprint" do
