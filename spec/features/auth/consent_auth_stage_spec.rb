@@ -257,7 +257,7 @@ RSpec.describe "Authentication Stages" do
       autologin_cookie = page.driver.cookies["autologin"]
       expect(autologin_cookie).to be_present
       # Cookie is set to expire at the given day
-      expect(autologin_cookie.expires.to_date).to eq(Time.zone.today + 1.day)
+      expect(autologin_cookie.expires.to_date).to eq(Time.current.in_time_zone("Etc/UTC").to_date + 1.day)
     end
 
     context "with contact mail address", with_settings: { consent_decline_mail: "foo@example.org" } do
