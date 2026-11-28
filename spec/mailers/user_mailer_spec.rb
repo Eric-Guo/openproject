@@ -190,7 +190,7 @@ RSpec.describe UserMailer do
       it_behaves_like "mail is sent" do
         it "carries a message_id" do
           expect(deliveries.first.message_id)
-            .to eql "op.message-#{message.id}.#{current_time.strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
+            .to eql "op.message-#{message.id}.#{current_time.in_time_zone(recipient.time_zone).strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
         end
 
         it "references the message" do
@@ -225,7 +225,7 @@ RSpec.describe UserMailer do
       it_behaves_like "mail is sent" do
         it "carries a message_id" do
           expect(deliveries.first.message_id)
-            .to eql "op.message-#{message.id}.#{current_time.strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
+            .to eql "op.message-#{message.id}.#{current_time.in_time_zone(recipient.time_zone).strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
         end
 
         it "references the message" do
@@ -367,7 +367,7 @@ RSpec.describe UserMailer do
     it_behaves_like "mail is sent" do
       it "carries a message_id" do
         expect(mail.message_id)
-          .to eql "op.news-#{news.id}.#{current_time.strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
+          .to eql "op.news-#{news.id}.#{current_time.in_time_zone(recipient.time_zone).strftime('%Y%m%d%H%M%S')}.#{recipient.id}@doe.com"
       end
 
       it "references the news" do
