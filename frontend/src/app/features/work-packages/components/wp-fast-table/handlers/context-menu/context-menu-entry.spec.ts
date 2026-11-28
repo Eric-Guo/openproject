@@ -143,6 +143,7 @@ describe('Context menu entry', () => {
     const items = opened.mock.calls[0][0].locals.items;
 
     expect(items.slice(3).map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      '导入工作集',
       'Move to another project',
       'Duplicate',
       'Duplicate in another project',
@@ -345,7 +346,7 @@ describe('Context menu entry', () => {
 
       const labels = menuItems().map((item) => (item.divider ? '---' : item.linkText));
       expect(labels.slice(labels.indexOf('---') + 1)).toEqual([
-        'Move to position', 'Move to another project', '---', 'Create new child', 'Indent hierarchy',
+        'Move to position', '导入工作集', 'Move to another project', '---', 'Create new child', 'Indent hierarchy',
       ]);
     });
 
