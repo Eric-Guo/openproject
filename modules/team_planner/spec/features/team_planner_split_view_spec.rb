@@ -36,7 +36,7 @@ RSpec.describe "Team planner split view navigation",
   let!(:view) { create(:view_team_planner, query:) }
   let!(:query) { create(:query, user:, project:, public: true) }
 
-  let(:start_of_week) { Time.zone.today.beginning_of_week(:sunday) }
+  let(:start_of_week) { Time.current.in_time_zone("Etc/UTC").to_date.beginning_of_week(:sunday) }
 
   let!(:work_package1) do
     create(:work_package,

@@ -35,7 +35,7 @@ RSpec.describe "Show the date of a Work Package", :js do
   let(:work_package) do
     create(:work_package,
            project:,
-           due_date: Date.yesterday,
+           due_date: (Time.current.in_time_zone("Etc/UTC") - 1.day).to_date,
            type:,
            status: open_status)
   end

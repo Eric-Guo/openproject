@@ -49,6 +49,8 @@ RSpec.describe "baseline query saving",
            member_with_permissions: { project => %i[view_work_packages save_queries manage_public_queries] })
   end
 
+  shared_let(:berlin_yesterday) { (Time.current.in_time_zone(berlin_user.time_zone) - 1.day).to_date }
+
   # 1 or 2 depending on daylight saving time
   shared_let(:berlin_hours_offset) { berlin_user.time_zone.tzinfo.observed_utc_offset / 3600 }
   # "+01:00" or "+02:00" depending on daylight saving time
@@ -163,7 +165,7 @@ RSpec.describe "baseline query saving",
     baseline_modal.toggle_drop_modal
     baseline_modal.expect_closed
     baseline.expect_legends
-    baseline.expect_legend_text "Changes since yesterday (#{Date.yesterday.iso8601} 9:00 AM #{berlin_utc_offset})"
+    baseline.expect_legend_text "Changes since yesterday (#{berlin_yesterday.iso8601} 9:00 AM #{berlin_utc_offset})"
     expect(page).to have_css(".op-baseline-legends--details-added", text: "Now meets filter criteria (1)")
     expect(page).to have_css(".op-baseline-legends--details-removed", text: "No longer meets filter criteria (0)")
     expect(page).to have_css(".op-baseline-legends--details-changed", text: "Maintained with changes (0)")
@@ -177,10 +179,10 @@ RSpec.describe "baseline query saving",
 
     login_as tokyo_user
     wp_table.visit_query query
-    baseline.expect_legend_text "Changes since yesterday (#{Date.yesterday.iso8601} 9:00 AM #{berlin_utc_offset})"
+    baseline.expect_legend_text "Changes since yesterday (#{berlin_yesterday.iso8601} 9:00 AM #{berlin_utc_offset})"
     expected_tokyo_time = berlin_user.time_zone.tzinfo.dst? ? "4:00" : "5:00"
     baseline.expect_legend_tooltip "In your local timezone: " \
-                                   "#{Date.yesterday.iso8601} #{expected_tokyo_time} PM #{tokyo_utc_offset}"
+                                   "#{berlin_yesterday.iso8601} #{expected_tokyo_time} PM #{tokyo_utc_offset}"
 
     baseline_modal.expect_closed
     baseline_modal.toggle_drop_modal
