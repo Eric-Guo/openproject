@@ -70,7 +70,7 @@ RSpec.describe Reminders::NotificationMailer do
     it "sets the expected message_id header" do
       freeze_time do
         expect(mail.message_id)
-          .to eql "op.reminder.#{Time.current.strftime('%Y%m%d%H%M%S')}.#{recipient.id}@example.net"
+          .to eql "op.reminder.#{Time.current.in_time_zone(recipient.time_zone).strftime('%Y%m%d%H%M%S')}.#{recipient.id}@example.net"
       end
     end
 
