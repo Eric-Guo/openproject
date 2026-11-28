@@ -45,7 +45,7 @@ RSpec.describe "Team planner create new work package",
 
   shared_examples "can create a new work package" do
     it "creates a new work package for the given user" do
-      start_of_week = Time.zone.today.beginning_of_week(:sunday)
+      start_of_week = Time.current.in_time_zone("Etc/UTC").to_date.beginning_of_week(:sunday)
       team_planner.expect_assignee(user)
       split_create = team_planner.add_item "/api/v3/users/#{user.id}",
                                            start_of_week.iso8601,
