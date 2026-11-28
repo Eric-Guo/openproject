@@ -913,7 +913,7 @@ RSpec.describe ResourceAllocation do
 
     it "checks any number of allocations in a fixed number of queries" do
       loaded_allocations = allocations.map(&:reload)
-      user
+      user.allowed_globally?(:view_all_project_info)
 
       expect { described_class.editable_ids(loaded_allocations, user, project: nil) }.to have_a_query_limit(2)
     end
