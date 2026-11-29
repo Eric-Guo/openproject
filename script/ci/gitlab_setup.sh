@@ -51,6 +51,8 @@ setup_node() {
   fi
   export PATH="$tools_dir/bin:$PATH"
   export pnpm_config_store_dir=/tmp/openproject-pnpm-store
+  export pnpm_config_fetch_timeout=300000
+  export pnpm_config_network_concurrency=8
   npm install --global --prefix "$tools_dir" "pnpm@$PNPM_VERSION"
 }
 
