@@ -110,9 +110,11 @@ rails:assets:
   stage: prepare
   variables:
     NODE_VERSION: "26.13.1"
+    NG_BUILD_MAX_WORKERS: "1"
   script:
     - setup_node
     - pnpm install --frozen-lockfile
+    - sed -i 's/--source-map/--source-map=false/' frontend/package.json
     - bundle exec rails assets:precompile
   artifacts:
     expire_in: 2 days
@@ -203,6 +205,7 @@ rails:upstream-controls:
   variables:
     GIT_DEPTH: "0"
     CORE_REVISION: "021306533761e04e4c75b05aa4539e54f2d525d7"
+    NG_BUILD_MAX_WORKERS: "1"
   before_script:
     - source script/ci/gitlab_setup.sh
     - git clone --shared --no-checkout . /tmp/openproject-core
@@ -213,6 +216,7 @@ rails:upstream-controls:
   script:
     - npm ci --ignore-scripts
     - npm --prefix frontend ci
+    - sed -i 's/--source-map/--source-map=false/' frontend/package.json
     - bundle exec rails db:migrate db:schema:dump
     - bundle exec rails db:drop db:create db:schema:load assets:precompile
     - >-
