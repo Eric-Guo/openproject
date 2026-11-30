@@ -32,9 +32,9 @@ require "spec_helper"
 RSpec.describe User, "default time zone" do
   let(:user) { create(:user) }
 
-  context "with no system default set" do
-    it "is still set to Etc/UTC as that will be calculated with internally" do
-      expect(user.pref.time_zone).to eq "Etc/UTC"
+  context "with the application default" do
+    it "is set to Chongqing time" do
+      expect(user.pref.time_zone).to eq "Asia/Shanghai"
     end
   end
 
