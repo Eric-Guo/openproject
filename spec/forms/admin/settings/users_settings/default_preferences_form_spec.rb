@@ -39,7 +39,11 @@ RSpec.describe Admin::Settings::UsersSettings::DefaultPreferencesForm, type: :fo
     expect(page).to have_select "Default language", fieldset: "Default preferences", selected: "English" do |field|
       expect(field["name"]).to eq "settings[default_language]"
     end
-    expect(page).to have_select "Users default time zone", fieldset: "Default preferences", selected: [] do |field|
+    expect(page).to have_select(
+      "Users default time zone",
+      fieldset: "Default preferences",
+      selected: "(UTC+08:00) Beijing, Chongqing"
+    ) do |field|
       expect(field["name"]).to eq "settings[user_default_timezone]"
     end
     expect(page).to have_field "Automatically hide success banners", type: :checkbox, fieldset: "Default preferences" do |field|
