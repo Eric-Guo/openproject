@@ -78,7 +78,7 @@ RSpec.describe "User settings administration", :js do
 
       within_fieldset "Default preferences" do
         expect(page).to have_select "Default language", selected: "English"
-        expect(page).to have_field "Users default time zone", with: ""
+        expect(page).to have_field "Users default time zone", with: "Asia/Shanghai"
         expect(page).to have_unchecked_field "Automatically hide success banners"
 
         select "Deutsch", from: "Default language"

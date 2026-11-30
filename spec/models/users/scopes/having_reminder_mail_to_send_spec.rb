@@ -584,7 +584,7 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without a time zone" do
+  context "for a user without a time zone", with_settings: { user_default_timezone: nil } do
     let(:paris_user) do
       create(
         :user,
@@ -604,7 +604,7 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without a blank time zone" do
+  context "for a user without a blank time zone", with_settings: { user_default_timezone: nil } do
     let(:paris_user) do
       create(
         :user,
@@ -625,7 +625,8 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without a time zone and daily_reminders at 08:00" do
+  context "for a user without a time zone and daily_reminders at 08:00",
+          with_settings: { user_default_timezone: nil } do
     let(:paris_user) do
       create(
         :user,
@@ -641,7 +642,8 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without a time zone and daily_reminders at 10:00" do
+  context "for a user without a time zone and daily_reminders at 10:00",
+          with_settings: { user_default_timezone: nil } do
     let(:paris_user) do
       create(
         :user,
@@ -694,7 +696,7 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without preferences at 08:00" do
+  context "for a user without preferences at 08:00", with_settings: { user_default_timezone: nil } do
     let(:scope_upper_boundary_time) { ActiveSupport::TimeZone["Etc/UTC"].parse("2021-09-30T08:00").utc }
     let(:scope_lower_boundary_time) { ActiveSupport::TimeZone["Etc/UTC"].parse("2021-09-30T08:00").utc }
 
@@ -708,7 +710,7 @@ RSpec.describe User, ".having_reminder_mail_to_send" do
     end
   end
 
-  context "for a user without preferences at 10:00" do
+  context "for a user without preferences at 10:00", with_settings: { user_default_timezone: nil } do
     let(:scope_upper_boundary_time) { ActiveSupport::TimeZone["Etc/UTC"].parse("2021-09-30T10:00").utc }
     let(:scope_lower_boundary_time) { ActiveSupport::TimeZone["Etc/UTC"].parse("2021-09-30T10:00").utc }
 
