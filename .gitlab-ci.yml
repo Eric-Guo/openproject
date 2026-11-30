@@ -147,6 +147,7 @@ rails:features:
   script:
     - setup_node
     - start_hocuspocus
+    - setup_chrome
     - bundle exec parallel_rspec -n "$CI_NODE_TOTAL" --only-group "$CI_NODE_INDEX" --pattern '/features/' spec modules/*/spec
 
 rails:th-plugins:
