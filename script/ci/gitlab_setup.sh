@@ -82,6 +82,22 @@ setup_rails() {
   printf '%s:\n  url: <%%= ENV.fetch("DATABASE_URL") %%>\n' "$RAILS_ENV" > config/database.yml
 }
 
+setup_chrome() {
+  local arch
+  arch=$(uname -m)
+  [[ "$arch" == aarch64 ]] && arch=arm64
+  local selenium_manager
+  selenium_manager="$(bundle show selenium-webdriver)/bin/linux-${arch}/selenium-manager"
+
+  for _ in {1..3}; do
+    if "$selenium_manager" --browser chrome --debug; then
+      return 0
+    fi
+    sleep 5
+  done
+  return 1
+}
+
 start_hocuspocus() {
   pnpm -C extensions/op-blocknote-hocuspocus install --frozen-lockfile --prod
   SECRET="$OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET" \
