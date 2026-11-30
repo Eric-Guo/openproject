@@ -250,6 +250,9 @@ frontend:units:
   script:
     - test "$(node -p 'require("playwright/package.json").version')" = "$PLAYWRIGHT_VERSION"
     - echo '{}' > src/locales/en.json
+    # WebKit can suspend animation frames in parallel test pages until tests time out.
+    # https://github.com/microsoft/playwright/issues/43989
+    - if [ "$BROWSER" = "webkit" ]; then export VITEST_MAX_WORKERS=1; fi
     - VITEST_SHARD="$SHARD" pnpm test --browsers "$BROWSER" --reporters dot
 
 blocknote:
