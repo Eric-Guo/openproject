@@ -61,7 +61,7 @@ RSpec.describe "Projects::Settings::CreationWizard",
 
     def toggle(custom_field)
       post toggle_project_custom_field_project_settings_creation_wizard_path(project),
-           params: { project_custom_field_project_mapping: { custom_field_id: custom_field.id } }
+           params: { project_custom_field_project_mapping: { custom_field_id: custom_field.id }, value: true }
     end
 
     def creation_wizard_enabled?(custom_field)
@@ -69,7 +69,7 @@ RSpec.describe "Projects::Settings::CreationWizard",
     end
 
     it "toggles a visible project custom field" do
-      expect { toggle(visible_cf) }.to change { creation_wizard_enabled?(visible_cf) }
+      expect { toggle(visible_cf) }.to change { creation_wizard_enabled?(visible_cf) }.to(true)
 
       expect(response).to have_http_status(:ok)
     end
