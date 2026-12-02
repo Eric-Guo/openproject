@@ -274,9 +274,13 @@ describe('Query filter template resource contracts', () => {
       removed(resource);
     });
     const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('input')!;
+
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
     input.value = '';
     input.dispatchEvent(new Event('input'));
-    await vi.waitFor(() => expect(filters.current).toEqual([]));
+    vi.runOnlyPendingTimers();
+
+    expect(filters.current).toHaveLength(0);
     expect(removed).toHaveBeenCalledExactlyOnceWith(filter);
   });
 });
