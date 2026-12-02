@@ -50,7 +50,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
     create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: sprint_start)
   end
 
-  current_user { create(:user, member_with_roles: { project => role }) }
+  current_user { create(:user, member_with_roles: { project => role }, preferences: { time_zone: Time.zone.tzinfo.name }) }
 
   def chart_data
     JSON.parse(rendered_component.at("opce-created-resolved-chart")["chart-data"])
