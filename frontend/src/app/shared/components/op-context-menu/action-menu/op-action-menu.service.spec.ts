@@ -73,6 +73,18 @@ describe('OpActionMenuService', () => {
   const overlay = () => menu().closest<AnchoredPositionElement>('anchored-position')!;
   const subMenu = () => within(document.body).getByRole('menu', { name: 'Move', hidden: true });
 
+  const openSubMenu = async () => {
+    await waitFor(() => expect(within(menu()).getByRole('menuitem', { name: 'Open' })).toHaveFocus());
+    within(menu()).getByRole('menuitem', { name: 'Move' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    return waitFor(() => {
+      const item = within(subMenu()).getByRole('menuitem', { name: 'Move up' });
+      expect(item).toHaveFocus();
+      return item;
+    });
+  };
+
   beforeEach(() => {
     service = TestBed.inject(OpActionMenuService);
     anchor = document.createElement('button');
@@ -224,12 +236,9 @@ describe('OpActionMenuService', () => {
     const handler = new RecordingHandler(items());
     anchor.addEventListener('keydown', (event) => service.show(handler, event, { anchor }), { once: true });
     fireEvent.keyDown(anchor, { key: 'ContextMenu' });
-    await settle();
-    within(menu()).getByRole('menuitem', { name: 'Move' }).focus();
-    await userEvent.keyboard('{ArrowRight}');
-    await settle();
+    const subMenuItem = await openSubMenu();
 
-    fireEvent.keyDown(within(subMenu()).getByRole('menuitem', { name: 'Move up' }), { key: 'Escape' });
+    fireEvent.keyDown(subMenuItem, { key: 'Escape' });
 
     expect(subMenu().closest('anchored-position')!.matches(':popover-open')).toBe(false);
     expect(overlay().matches(':popover-open')).toBe(true);
@@ -263,13 +272,10 @@ describe('OpActionMenuService', () => {
   it('closes the whole menu when Escape follows a submenu Escape before focus returns', async () => {
     const handler = new RecordingHandler(items());
     service.show(handler, new KeyboardEvent('keydown'), { anchor });
-    await settle();
-    within(menu()).getByRole('menuitem', { name: 'Move' }).focus();
-    await userEvent.keyboard('{ArrowRight}');
-    await settle();
-    const subMenuItem = within(subMenu()).getByRole('menuitem', { name: 'Move up' });
+    const subMenuItem = await openSubMenu();
 
     fireEvent.keyDown(subMenuItem, { key: 'Escape' });
+    expect(service.active).toBe(handler);
     fireEvent.keyDown(subMenuItem, { key: 'Escape' });
 
     expect(service.active).toBeNull();
