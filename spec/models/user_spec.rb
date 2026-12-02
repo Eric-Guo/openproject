@@ -1027,12 +1027,11 @@ RSpec.describe User do
     end
 
     context "without a time zone" do
-      # Would need to be Etc/UTC or UTC to be valid
       let(:preferences) { {} }
 
-      it "returns the utc ActiveSupport::TimeZone" do
+      it "returns the configured default time zone" do
         expect(user.time_zone)
-          .to eql ActiveSupport::TimeZone["Etc/UTC"]
+          .to eql ActiveSupport::TimeZone[Setting.user_default_timezone]
       end
     end
   end
