@@ -52,7 +52,7 @@ module OpenProject
         end
       end
 
-      describe "without user time zone" do
+      describe "without user time zone", with_settings: { user_default_timezone: nil } do
         let(:user_time_zone) { "" }
 
         it "returns a date string in the utc timezone for a utc timestamp" do
@@ -471,7 +471,7 @@ module OpenProject
       time_format: "%H %M",
       date_format: "%d %m %Y"
     } do
-      let(:user_time_zone) { "" }
+      let(:user_time_zone) { "UTC" }
       let(:now) { Time.utc(2011, 2, 20, 15, 45, 22) }
 
       current_user { build_stubbed(:user, preferences: { time_zone: user_time_zone }) }
@@ -642,7 +642,8 @@ module OpenProject
         end
       end
 
-      context "without the current user having a time zone and no default one configured" do
+      context "without the current user having a time zone and no default one configured",
+              with_settings: { user_default_timezone: nil } do
         let(:user_time_zone) { "" }
 
         it "renders the UTC time zone" do
