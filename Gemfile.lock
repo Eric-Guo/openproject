@@ -1,7 +1,7 @@
 GIT
   remote: https://git.thape.com.cn/rails/openproject-labour_tracking.git
-  revision: fa0c78cbb0e154806bf284828f78e68c8fac350d
-  branch: main
+  revision: db5c4821ced2adba903548a6b55b69f6da49eb45
+  ref: db5c4821ced2adba903548a6b55b69f6da49eb45
   specs:
     openproject-labour_tracking (0.0.2)
       jbuilder
@@ -23,8 +23,8 @@ GIT
 
 GIT
   remote: https://git.thape.com.cn/rails/openproject-th_plugin.git
-  revision: a506035d05461c60b50157bfd9cdf382c07f1b83
-  branch: th_plugins
+  revision: 7cd11d97f2512a3bd7b87b815861cc6f246b7781
+  ref: 7cd11d97f2512a3bd7b87b815861cc6f246b7781
   specs:
     openproject-th_plugin (7.1.0)
       gruf
@@ -33,8 +33,8 @@ GIT
 
 GIT
   remote: https://git.thape.com.cn/rails/openproject-th_projects.git
-  revision: 97e894909fdd1c4c8c48a77d4cbb485f91a6a3e6
-  branch: main
+  revision: 2cb9afcd22d5fc144db57b946c48625186031099
+  ref: 2cb9afcd22d5fc144db57b946c48625186031099
   specs:
     openproject-th_projects (1.0.0)
 
@@ -54,8 +54,8 @@ GIT
 
 GIT
   remote: https://git.thape.com.cn/rails/openproject-th_work_packages.git
-  revision: 5fcfb720c9f09a62b944bcf895ff10fddf4c3280
-  branch: main
+  revision: e72033286abe9e04b8bb31bdbedcb52c2b7fb973
+  ref: e72033286abe9e04b8bb31bdbedcb52c2b7fb973
   specs:
     openproject-th_work_packages (1.0.0)
       http

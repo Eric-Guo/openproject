@@ -48,13 +48,13 @@ group :opf_plugins do
   gem 'openproject-bim',                       path: 'modules/bim'
 
   # bundle config local.openproject-th_plugin /Users/$(whoami)/git/sso/openproject-th_plugin/
-  gem 'openproject-th_plugin', git: "https://git.thape.com.cn/rails/openproject-th_plugin.git", branch: "th_plugins"
+  gem 'openproject-th_plugin', git: "https://git.thape.com.cn/rails/openproject-th_plugin.git", ref: "7cd11d97f2512a3bd7b87b815861cc6f246b7781"
   # bundle config local.openproject-labour_tracking /Users/$(whoami)/git/sso/openproject-labour_tracking/
-  gem 'openproject-labour_tracking', git: "https://git.thape.com.cn/rails/openproject-labour_tracking.git", branch: "main"
+  gem 'openproject-labour_tracking', git: "https://git.thape.com.cn/rails/openproject-labour_tracking.git", ref: "db5c4821ced2adba903548a6b55b69f6da49eb45"
   # bundle config local.openproject-th_projects /Users/$(whoami)/git/sso/openproject-th_projects/
-  gem 'openproject-th_projects', git: "https://git.thape.com.cn/rails/openproject-th_projects.git", branch: "main"
+  gem 'openproject-th_projects', git: "https://git.thape.com.cn/rails/openproject-th_projects.git", ref: "2cb9afcd22d5fc144db57b946c48625186031099"
   # bundle config local.openproject-th_work_packages /Users/$(whoami)/git/sso/openproject-th_work_packages/
-  gem 'openproject-th_work_packages', git: "https://git.thape.com.cn/rails/openproject-th_work_packages.git", branch: "main"
+  gem 'openproject-th_work_packages', git: "https://git.thape.com.cn/rails/openproject-th_work_packages.git", ref: "e72033286abe9e04b8bb31bdbedcb52c2b7fb973"
   # bundle config local.openproject-th_user_auth /Users/$(whoami)/git/sso/openproject-th_user_auth/
   gem 'openproject-th_user_auth', git: "https://git.thape.com.cn/rails/openproject-th_user_auth.git", branch: "main"
   # bundle config local.openproject-th_notifications /Users/$(whoami)/git/sso/openproject-th_notifications/
