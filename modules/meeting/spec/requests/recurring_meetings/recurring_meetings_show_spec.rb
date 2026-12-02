@@ -428,11 +428,14 @@ RSpec.describe "Recurring meetings show",
     end
 
     describe "limit parameter" do
+      let(:first_start) { Time.zone.tomorrow.in_time_zone("UTC") }
+
       let(:recurring_meeting) do
         create :recurring_meeting,
                project:,
                author: user,
-               start_time: Time.zone.today + 1.day,
+               start_time: first_start,
+               time_zone: first_start.time_zone.name,
                frequency: "daily",
                end_after: "iterations",
                iterations: 15
@@ -442,11 +445,11 @@ RSpec.describe "Recurring meetings show",
         get project_recurring_meeting_path(project, recurring_meeting, limit: 10)
 
         (1..10).each do |i|
-          expect(page).to have_text format_time(Time.zone.today + i.days)
+          expect(page).to have_text format_time(first_start + (i - 1).days)
         end
 
         (11..15).each do |i|
-          expect(page).to have_no_text format_time(Time.zone.today + i.days)
+          expect(page).to have_no_text format_time(first_start + (i - 1).days)
         end
       end
 
@@ -454,11 +457,11 @@ RSpec.describe "Recurring meetings show",
         get project_recurring_meeting_path(project, recurring_meeting)
 
         (1..5).each do |i|
-          expect(page).to have_text format_time(Time.zone.today + i.days)
+          expect(page).to have_text format_time(first_start + (i - 1).days)
         end
 
         (6..15).each do |i|
-          expect(page).to have_no_text format_time(Time.zone.today + i.days)
+          expect(page).to have_no_text format_time(first_start + (i - 1).days)
         end
       end
     end
