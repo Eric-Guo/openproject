@@ -251,10 +251,25 @@ frontend:units:
   script:
     - test "$(node -p 'require("playwright/package.json").version')" = "$PLAYWRIGHT_VERSION"
     - echo '{}' > src/locales/en.json
-    # WebKit can suspend animation frames in parallel test pages until tests time out.
-    # https://github.com/microsoft/playwright/issues/43989
-    - if [ "$BROWSER" = "webkit" ]; then export VITEST_MAX_WORKERS=1; fi
-    - VITEST_SHARD="$SHARD" pnpm test --browsers "$BROWSER" --reporters dot
+    - |
+      shards=("$SHARD")
+      if [ "$BROWSER" = "webkit" ]; then
+        # WebKit can suspend animation frames in parallel test pages until tests time out.
+        # https://github.com/microsoft/playwright/issues/43989
+        export VITEST_MAX_WORKERS=1
+
+        # WebKit retains memory from spec iframes until the browser exits.
+        index=${SHARD%/*}
+        count=${SHARD#*/}
+        shards=("$((2 * index - 1))/$((2 * count))" "$((2 * index))/$((2 * count))")
+      fi
+
+      status=0
+      for vitest_shard in "${shards[@]}"; do
+        printf 'Running Vitest shard %s\n' "$vitest_shard"
+        VITEST_SHARD="$vitest_shard" pnpm test --browsers "$BROWSER" --reporters dot || status=1
+      done
+      exit "$status"
 
 blocknote:
   extends: .node
