@@ -150,8 +150,8 @@ importers:
         specifier: ^6.0.22
         version: 6.0.22(react@19.3.1)
       '@mixtint/primer-view-components':
-        specifier: ^0.91.4
-        version: 0.91.4(@primer/primitives@11.10.0)
+        specifier: ^0.97.0
+        version: 0.97.0(@primer/primitives@11.10.0)
       '@ng-select/ng-option-highlight':
         specifier: ^23.6.0
         version: 23.6.0(@angular/common@22.2.4(@angular/core@22.2.4(@angular/compiler@22.2.4)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.2.4(@angular/compiler@22.2.4)(rxjs@7.8.2)(zone.js@0.15.1))
@@ -183,8 +183,8 @@ importers:
         specifier: ^11.10.0
         version: 11.10.0
       '@primer/view-components':
-        specifier: npm:@mixtint/primer-view-components@^0.91.4
-        version: '@mixtint/primer-view-components@0.91.4(@primer/primitives@11.10.0)'
+        specifier: npm:@mixtint/primer-view-components@^0.97.0
+        version: '@mixtint/primer-view-components@0.97.0(@primer/primitives@11.10.0)'
       '@rails/request.js':
         specifier: ^0.0.13
         version: 0.0.13
@@ -1489,8 +1489,8 @@ packages:
   '@github/mini-throttle@2.1.1':
     resolution: {integrity: sha512-KtOPaB+FiKJ6jcKm9UKyaM5fPURHGf+xcp+b4Mzoi81hOc6M1sIGpMZMAVbNzfa2lW5+RPGKq888Px0j76OZ/A==}
 
-  '@github/relative-time-element@5.3.1':
-    resolution: {integrity: sha512-f++QCIXxGH7rMbpTASRfLyCyPydd4HqwOmATBb/sAUCq72HEZN0MX9znmJSp7NKYxuQxF8j0Mv3ez9P32c70vw==}
+  '@github/relative-time-element@5.5.0':
+    resolution: {integrity: sha512-26CRhNinOPFb9D3/VJ3qk5J4K6i/f/pa42ijphWsC5Wa6iC3EKQWP4O83f11znzn1LcDMtKOiEcJ8D/LqP78Xg==}
 
   '@github/remote-input-element@0.4.0':
     resolution: {integrity: sha512-apsMwsFW24F+w2wzT8oKoBi9lpm6GeFOmtuL+1YwDVmIiwixfHOD3MnEsEOv0RwmHsMdWmIjP9mxWyTWPKZHGg==}
@@ -1908,10 +1908,10 @@ packages:
   '@mdx-js/util@1.6.22':
     resolution: {integrity: sha512-H1rQc1ZOHANWBvPcW+JpGwr+juXSxM8Q8YCkm3GhZd8REu1fHR3z99CErO1p9pkcfcxZnMdIZdIsXkOHY0NilA==}
 
-  '@mixtint/primer-view-components@0.91.4':
-    resolution: {integrity: sha512-9UenbSA5YiXSRRJugBbYWbXKuzN7e6yKPp5en2lXXMRXcFIzV7zt7AGWXCby/Ixfi8uxaJ0TN4TiT+zOwD7HUg==}
+  '@mixtint/primer-view-components@0.97.0':
+    resolution: {integrity: sha512-n91ogTThxqIC6tUAdKnDz7uVZgBwvJunBsD+sZyXJLXnCIzAc84Gn8maufZxIgy81zXIrfoqTrnC4QTffsnF/Q==}
     peerDependencies:
-      '@primer/primitives': 10.x || 11.x
+      '@primer/primitives': ^11.5.1
 
   '@modelcontextprotocol/core@2.3.1':
     resolution: {integrity: sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==}
@@ -2472,6 +2472,9 @@ packages:
 
   '@primer/live-region-element@0.8.1':
     resolution: {integrity: sha512-g7bNs9R2A2LfETMOWYsvtT0b5Q/QLM1Fz1vrTcWa5r2LbEhrPm7cZV5pEOleFKiGybrYWmdXteV2sBAQLXuxvg==}
+
+  '@primer/live-region-element@0.8.2':
+    resolution: {integrity: sha512-eVEw6wSpLSaJqMrSQkX7RtZVZ3OTfZmsurFjM8Uj8YrJUGeWTrd2aMtWyhTAt0iKBqRbp+Z3sKxJL9MM3IVDLw==}
 
   '@primer/octicons-react@19.42.0':
     resolution: {integrity: sha512-KLGHFBK28ubfEhRf1+B4OzfLDO3ItXwqYsPAdrfOPPzN3uD2Jp7rYdE5rLkdCHCzkyjh14eH5vL0pHq8dyJmsA==}
@@ -8323,7 +8326,7 @@ snapshots:
 
   '@github/mini-throttle@2.1.1': {}
 
-  '@github/relative-time-element@5.3.1': {}
+  '@github/relative-time-element@5.5.0': {}
 
   '@github/remote-input-element@0.4.0': {}
 
@@ -8774,7 +8777,7 @@ snapshots:
 
   '@mdx-js/util@1.6.22': {}
 
-  '@mixtint/primer-view-components@0.91.4(@primer/primitives@11.10.0)':
+  '@mixtint/primer-view-components@0.97.0(@primer/primitives@11.10.0)':
     dependencies:
       '@github/auto-check-element': 6.0.0
       '@github/auto-complete-element': 3.8.0
@@ -8783,13 +8786,14 @@ snapshots:
       '@github/details-menu-element': 1.0.13
       '@github/image-crop-element': 5.0.0
       '@github/include-fragment-element': 6.4.1
-      '@github/relative-time-element': 5.3.1
+      '@github/relative-time-element': 5.5.0
       '@github/remote-input-element': 0.4.0
       '@github/tab-container-element': 3.4.0
       '@oddbird/popover-polyfill': 0.5.2
       '@primer/behaviors': 1.11.0
-      '@primer/live-region-element': 0.8.1
+      '@primer/live-region-element': 0.8.2
       '@primer/primitives': 11.10.0
+      lit-html: 3.3.3
 
   '@modelcontextprotocol/core@2.3.1':
     dependencies:
@@ -9137,6 +9141,10 @@ snapshots:
       '@primer/primitives': 11.10.0
 
   '@primer/live-region-element@0.8.1':
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.6.0
+
+  '@primer/live-region-element@0.8.2':
     dependencies:
       '@lit-labs/ssr-dom-shim': 1.6.0
 
