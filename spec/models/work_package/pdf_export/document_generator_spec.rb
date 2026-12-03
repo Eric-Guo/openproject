@@ -35,7 +35,7 @@ RSpec.describe WorkPackage::PDFExport::DocumentGenerator do
   include PDFExportSpecUtils
 
   let(:project) { create(:project, name: "PDF Project") }
-  let(:user) { create(:admin) }
+  let(:user) { create(:admin, preferences: { time_zone: "Asia/Tokyo" }) }
   let(:description) do
     "This is a test description with an macro: workPackageValue:assignee"
   end
@@ -63,9 +63,8 @@ RSpec.describe WorkPackage::PDFExport::DocumentGenerator do
     login_as(user)
     exporter
   end
-  let(:export_time) { DateTime.new(2023, 6, 30, 23, 59) }
-  let(:export_time_formatted) { format_time(export_time, include_date: true) }
-  let(:export_date_formatted) { format_date(export_time) }
+  let(:export_time) { Time.utc(2023, 6, 30, 23, 59) }
+  let(:export_date_formatted) { format_date(export_time, time_zone: user.time_zone) }
   let(:export_pdf) do
     Timecop.freeze(export_time) do
       export.export!
@@ -83,7 +82,7 @@ RSpec.describe WorkPackage::PDFExport::DocumentGenerator do
     context "in classic mode",
             with_settings: { work_packages_identifier: "classic" } do
       it "uses the numeric id in the filename" do
-        expected_title = "PDF_Project_Feature_#{work_package.id}_Document_Generator_Specs_2023-06-30_23-59.pdf"
+        expected_title = "PDF_Project_Feature_#{work_package.id}_Document_Generator_Specs_2023-07-01_08-59.pdf"
         expect(export_pdf.title).to eql(expected_title)
       end
     end
@@ -91,7 +90,7 @@ RSpec.describe WorkPackage::PDFExport::DocumentGenerator do
     context "in semantic mode",
             with_settings: { work_packages_identifier: "semantic" } do
       it "uses the semantic identifier in the filename" do
-        expected_title = "PDF_Project_Feature_#{work_package.identifier}_Document_Generator_Specs_2023-06-30_23-59.pdf"
+        expected_title = "PDF_Project_Feature_#{work_package.identifier}_Document_Generator_Specs_2023-07-01_08-59.pdf"
         expect(export_pdf.title).to eql(expected_title)
       end
     end
