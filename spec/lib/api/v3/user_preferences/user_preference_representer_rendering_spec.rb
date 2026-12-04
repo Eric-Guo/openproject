@@ -63,11 +63,11 @@ RSpec.describe API::V3::UserPreferences::UserPreferenceRepresenter,
   it { expect(subject).to have_json_path("requireDoubleClickForInlineEdit") }
 
   describe "timeZone" do
-    context "without a timezone set" do
+    context "without a timezone set", with_settings: { user_default_timezone: "Europe/Berlin" } do
       let(:preference) { build(:user_preference, time_zone: "") }
 
-      it "shows the timeZone as utc" do
-        expect(subject).to be_json_eql("Etc/UTC".to_json).at_path("timeZone")
+      it "shows the configured default time zone" do
+        expect(subject).to be_json_eql("Europe/Berlin".to_json).at_path("timeZone")
       end
     end
 
