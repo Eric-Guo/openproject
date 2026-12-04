@@ -211,6 +211,8 @@ RSpec.describe API::V3::TimeEntries::TimeEntryRepresenter, "parsing" do
 
     describe "endTime" do
       context "when tracking start and end time" do
+        let(:user) { build_stubbed(:user, preferences: { time_zone: "Asia/Tokyo" }) }
+
         before do
           allow(TimeEntry).to receive_messages(
             can_track_start_and_end_time?: true,
@@ -226,9 +228,7 @@ RSpec.describe API::V3::TimeEntries::TimeEntryRepresenter, "parsing" do
           parsed = nil
           expect { parsed = representer.from_hash(hash) }.not_to raise_error
 
-          # Normally set via the SetAttribute service; set manually here so end_timestamp
-          # can be computed, same as the analogous startTime spec above.
-          parsed.time_zone = "UTC"
+          parsed.time_zone = user.time_zone.name
 
           expect(parsed.end_timestamp).to eq(DateTime.parse("2017-07-28T17:30:00Z"))
         end
