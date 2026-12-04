@@ -302,6 +302,7 @@ RSpec.describe UserMailer do
 
   describe "#incoming_email_error" do
     let(:logs) { ["info: foo", "error: bar"] }
+    let(:user) { build_stubbed(:user, preferences: { time_zone: "Asia/Tokyo" }) }
     let(:recipient) { user }
     let(:current_time) { Time.utc(2022, 11, 3, 9, 15) }
     let(:mail_subject) { "New work package 42" }
@@ -341,8 +342,8 @@ RSpec.describe UserMailer do
         expect(html_body).to include body
       end
 
-      it "contains the date the mail was received" do
-        expect(html_body).to include "11/03/2022 09:15 AM"
+      it "contains the received time in the recipient's time zone" do
+        expect(html_body).to include "11/03/2022 06:15 PM"
       end
 
       it "contains the email address from which the email was sent" do
