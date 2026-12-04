@@ -48,7 +48,7 @@ RSpec.describe Backlogs::SprintReports::HeaderInfolineComponent, type: :componen
     let(:started_at) { Time.utc(2025, 1, 16, 9, 30) }
     let(:completed_at) { Time.utc(2025, 1, 30, 17, 45) }
 
-    current_user { build_stubbed(:user) }
+    current_user { build_stubbed(:user, preferences: { time_zone: "Etc/UTC" }) }
 
     context "when the sprint is in planning" do
       let(:sprint) { build_stubbed(:sprint, :in_planning, start_date:, finish_date:) }
