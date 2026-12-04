@@ -33,7 +33,11 @@ RSpec.describe "Meeting index",
                :skip_csrf,
                type: :rails_request do
   shared_let(:project) { create(:project, enabled_module_names: %i[meetings]) }
-  shared_let(:user) { create(:user, member_with_permissions: { project => %i[view_meetings] }) }
+  shared_let(:user) do
+    create(:user,
+           preferences: { time_zone: "Etc/UTC" },
+           member_with_permissions: { project => %i[view_meetings] })
+  end
 
   shared_let(:past) do
     create(:meeting,
