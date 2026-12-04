@@ -181,13 +181,9 @@ RSpec.describe MeetingMailer do
         new_title: "New title" }
     end
     let(:mail) { described_class.updated(meeting, watcher1, author, changes:) }
-    # this is needed to call module functions from Redmine::I18n
-    let(:i18n) do
-      Class.new do
-        include Redmine::I18n
 
-        public :format_date, :format_time
-      end
+    before do
+      watcher1.pref.update!(time_zone: "Asia/Tokyo")
     end
 
     it "renders the headers" do
@@ -203,10 +199,7 @@ RSpec.describe MeetingMailer do
       it "renders the text body" do
         expect(body).to include("has been updated")
         expect(body).to include(meeting.title)
-        expect(body).to include(i18n.format_date(meeting.start_time))
-        expect(body).to include(i18n.format_time(meeting.start_time, include_date: false))
-        expect(body).to include(i18n.format_date(new_start))
-        expect(body).to include(i18n.format_time(new_start, include_date: false))
+        expect(body).to include("11/10/2021 07:00 AM", "11/13/2021 07:00 AM")
         expect(body).to include("-")
         expect(body).to include("Some new location")
         expect(body).to include("Old title")
@@ -214,16 +207,13 @@ RSpec.describe MeetingMailer do
       end
     end
 
-    describe "renders the html body" do
+    describe "html body" do
       subject(:body) { mail.html_part.body }
 
-      it "renders the text body" do
+      it "renders the html body" do
         expect(body).to include("has been updated")
         expect(body).to include(meeting.title)
-        expect(body).to include(i18n.format_date(meeting.start_time))
-        expect(body).to include(i18n.format_time(meeting.start_time, include_date: false))
-        expect(body).to include(i18n.format_date(new_start))
-        expect(body).to include(i18n.format_time(new_start, include_date: false))
+        expect(body).to include("11/10/2021 07:00 AM", "11/13/2021 07:00 AM")
         expect(body).to include("-")
         expect(body).to include("Some new location")
         expect(body).to include("Old title")
