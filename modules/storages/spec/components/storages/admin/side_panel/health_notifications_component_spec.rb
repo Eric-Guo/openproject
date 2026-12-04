@@ -44,6 +44,8 @@ RSpec.describe Storages::Admin::SidePanel::HealthNotificationsComponent, type: :
   end
 
   describe "storage with automatically managed project folders" do
+    current_user { build_stubbed(:admin, preferences: { time_zone: "Etc/UTC" }) }
+
     before do
       render_inline(described_class.new(storage:))
     end

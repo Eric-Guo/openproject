@@ -142,7 +142,7 @@ RSpec.describe Meeting do
       end
     end
 
-    context "with default zone" do
+    context "without a configured default time zone", with_settings: { user_default_timezone: nil } do
       it_behaves_like "uses that zone", "UTC"
     end
 
