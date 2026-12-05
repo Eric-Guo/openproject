@@ -5248,6 +5248,7 @@ zh-TW:
     format:
       delimiter: ","
       precision: 3
+      round_mode: default
       separator: "."
     human:
       format:
