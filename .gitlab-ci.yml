@@ -257,8 +257,12 @@ frontend:units:
         # WebKit can suspend animation frames in parallel test pages until tests time out.
         # https://github.com/microsoft/playwright/issues/43989
         export VITEST_MAX_WORKERS=1
+      elif [ "$BROWSER" = "firefox" ]; then
+        export VITEST_MAX_WORKERS=2
+      fi
 
-        # WebKit retains memory from spec iframes until the browser exits.
+      if [ "$BROWSER" = "webkit" ] || [ "$BROWSER" = "firefox" ]; then
+        # Both browsers can retain memory between spec files until the browser exits.
         index=${SHARD%/*}
         count=${SHARD#*/}
         shards=("$((2 * index - 1))/$((2 * count))" "$((2 * index))/$((2 * count))")
