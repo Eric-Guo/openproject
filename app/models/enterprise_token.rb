@@ -156,14 +156,11 @@ class EnterpriseToken < ApplicationRecord
            :starts_at,
            :expires_at,
            :reprieve_days,
-           :reprieve_days_left,
            :restrictions,
            :plan,
            :features,
            :version,
-           :started?,
            :trial?,
-           :active?,
            to: :token_object
 
   def token_object
@@ -178,18 +175,33 @@ class EnterpriseToken < ApplicationRecord
   delegate :clear_current_tokens_cache, to: :EnterpriseToken
 
   def expiring_soon?
-    token_object.will_expire? \
-      && token_object.active?(reprieve: false) \
-      && token_object.expires_at <= EXPIRING_SOON_DAYS.days.from_now
+    will_expire? &&
+      active?(reprieve: false) &&
+      expires_at <= Date.current.next_day(EXPIRING_SOON_DAYS)
   end
 
   def in_grace_period?
-    token_object.expired?(reprieve: false) \
-      && !token_object.expired?(reprieve: true)
+    expired?(reprieve: false) && !expired?(reprieve: true)
   end
 
   def expired?(reprieve: true)
-    token_object.expired?(reprieve:)
+    offset = reprieve ? reprieve_days.to_i : 0
+
+    will_expire? && Date.current > expires_at.next_day(offset)
+  end
+
+  def started?
+    starts_at.nil? || Date.current >= starts_at
+  end
+
+  def active?(reprieve: true)
+    started? && !expired?(reprieve:)
+  end
+
+  def reprieve_days_left
+    return nil unless reprieve_days.to_i > 0 && expired?(reprieve: false)
+
+    (expires_at.next_day(reprieve_days.to_i) - Date.current).to_i
   end
 
   def statuses

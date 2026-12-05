@@ -34,6 +34,10 @@ RSpec.describe Admin::EnterpriseTokens::TableComponent, type: :component do
   include EnterpriseTokenFactory
   include Redmine::I18n
 
+  around do |example|
+    travel_to(Time.utc(2026, 12, 4, 23)) { example.run }
+  end
+
   let(:token) { create_enterprise_token }
   let(:tokens) { [token] }
 
