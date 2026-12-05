@@ -334,6 +334,22 @@ RSpec.describe EnterpriseToken do
     end
   end
 
+  describe "token validity across time zones" do
+    around do |example|
+      travel_to(Time.utc(2026, 12, 4, 23)) { example.run }
+    end
+
+    it "uses the application date consistently" do
+      token = create_enterprise_token(starts_at: Date.current,
+                                      expires_at: Date.yesterday,
+                                      reprieve_days: 1)
+
+      expect(token).to be_active
+      expect(token).to be_in_grace_period
+      expect(described_class.active).to contain_exactly(token)
+    end
+  end
+
   describe ".available_features" do
     let(:installation_features) do
       %i[baseline_comparison calculated_values custom_actions placeholder_users portfolio_management date_alerts
