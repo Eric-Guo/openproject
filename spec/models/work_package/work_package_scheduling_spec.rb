@@ -49,19 +49,19 @@ RSpec.describe WorkPackage do
     end
 
     context "one day ago" do
-      let(:due_date) { 1.day.ago.to_date }
+      let(:due_date) { Date.current - 1.day }
 
       it_behaves_like "overdue"
     end
 
     context "today" do
-      let(:due_date) { Date.today.to_date }
+      let(:due_date) { Date.current }
 
       it_behaves_like "on time"
     end
 
     context "next day" do
-      let(:due_date) { 1.day.from_now.to_date }
+      let(:due_date) { Date.current + 1.day }
 
       it_behaves_like "on time"
     end
