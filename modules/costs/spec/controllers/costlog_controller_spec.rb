@@ -423,7 +423,7 @@ RSpec.describe CostlogController do
 
     describe "WHEN the user is allowed to create cost_entries " \
              "WHEN no date is specified" do
-      let(:expected_spent_on) { Date.today }
+      let(:expected_spent_on) { Time.zone.today }
 
       before do
         grant_current_user_permissions user, %i[view_project view_work_packages log_costs]
