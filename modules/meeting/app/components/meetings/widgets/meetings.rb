@@ -38,7 +38,7 @@ module Meetings
       option :limit, default: -> { MEETINGS_LIMIT }
 
       def next_meetings
-        @next_meetings ||= meetings.limit(limit).to_a
+        @next_meetings ||= meetings.order(:start_time).limit(limit).to_a
       end
 
       def meetings
