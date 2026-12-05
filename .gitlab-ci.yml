@@ -144,10 +144,17 @@ rails:units:
 rails:features:
   extends: .rails_specs
   parallel: 6
+  variables:
+    BROWSER_PATH: "/usr/bin/google-chrome"
+    MOZ_CRASHREPORTER_DISABLE: "1"
+    SE_CHROME_PATH: "/usr/bin/google-chrome"
+    SE_FIREFOX_PATH: "/usr/bin/firefox"
+    SE_AVOID_BROWSER_DOWNLOAD: "true"
   script:
     - setup_node
     - start_hocuspocus
-    - setup_chrome
+    - setup_browser_driver firefox
+    - setup_browser_driver chrome
     - bundle exec parallel_rspec -n "$CI_NODE_TOTAL" --only-group "$CI_NODE_INDEX" --pattern '/features/' spec modules/*/spec
 
 rails:th-plugins:

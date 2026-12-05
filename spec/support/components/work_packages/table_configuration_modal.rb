@@ -119,6 +119,7 @@ module Components
       def switch_to(target)
         SeleniumHubWaiter.wait unless using_cuprite?
 
+        expect(page).to have_no_css("#{selector} > .loading-indicator--background", wait: 30)
         find("#{selector} .op-tab-row--link", text: target.upcase, wait: 10).click
         selected_tab(target)
       end

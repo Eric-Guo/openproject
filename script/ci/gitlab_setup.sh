@@ -82,7 +82,8 @@ setup_rails() {
   printf '%s:\n  url: <%%= ENV.fetch("DATABASE_URL") %%>\n' "$RAILS_ENV" > config/database.yml
 }
 
-setup_chrome() {
+setup_browser_driver() {
+  local browser=$1
   local arch
   arch=$(uname -m)
   [[ "$arch" == aarch64 ]] && arch=arm64
@@ -90,7 +91,7 @@ setup_chrome() {
   selenium_manager="$(bundle show selenium-webdriver)/bin/linux-${arch}/selenium-manager"
 
   for _ in {1..3}; do
-    if "$selenium_manager" --browser chrome --debug; then
+    if "$selenium_manager" --browser "$browser" --debug; then
       return 0
     fi
     sleep 5
