@@ -74,12 +74,12 @@ RSpec.describe Meetings::Widgets::Meetings, type: :component do
 
     context "with meetings" do
       let!(:meeting_red) do
-        create(:meeting, project: project_red, author:, start_time: 1.week.from_now, duration: 1).tap do |meeting|
+        create(:meeting, project: project_red, author:, start_time: 2.weeks.from_now, duration: 1).tap do |meeting|
           create(:meeting_participant, meeting:, user: admin, invited: true)
         end
       end
       let!(:meeting_blue) do
-        create(:meeting, project: project_blue, author:, start_time: 2.weeks.from_now, duration: 2).tap do |meeting|
+        create(:meeting, project: project_blue, author:, start_time: 1.week.from_now, duration: 2).tap do |meeting|
           create(:meeting_participant, meeting:, user: admin, invited: true)
         end
       end
@@ -93,18 +93,27 @@ RSpec.describe Meetings::Widgets::Meetings, type: :component do
         end
       end
 
-      it "renders meetings items from all projects", :aggregate_failures do
+      it "renders meetings from all projects in chronological order", :aggregate_failures do
         expect(rendered_component).to have_list_item(count: 2)
-        expect(rendered_component).to have_link href: project_meeting_path(project_red, meeting_red)
-        expect(rendered_component).to have_list_item(position: 2) do |item|
+        expect(rendered_component).to have_list_item(position: 1) do |item|
           expect(item).to have_link href: project_meeting_path(project_blue, meeting_blue)
           expect(item).to have_text("2 hrs")
           expect(item).to have_text("Project: #{project_blue.name}")
+        end
+        expect(rendered_component).to have_list_item(position: 2) do |item|
+          expect(item).to have_link href: project_meeting_path(project_red, meeting_red)
         end
 
         expect(rendered_component).to have_css(".op-widget-box--footer") do |footer|
           expect(footer).to have_link "View all meetings", href: meetings_path
         end
+      end
+
+      it "renders the earliest meeting when limited to one row" do
+        component = render_component(project, limit: 1)
+
+        expect(component).to have_list_item(count: 1)
+        expect(component).to have_link href: project_meeting_path(project_blue, meeting_blue)
       end
     end
   end
