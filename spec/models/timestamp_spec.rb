@@ -211,6 +211,10 @@ RSpec.describe Timestamp do
     end
 
     describe "when providing relative date keywords" do
+      around do |example|
+        Time.use_zone("Etc/UTC", &example)
+      end
+
       describe "oneDayAgo@12:00" do
         subject { described_class.parse("oneDayAgo@12:00+00:00") }
 
