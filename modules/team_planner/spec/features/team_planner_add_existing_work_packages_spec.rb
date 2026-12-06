@@ -290,7 +290,7 @@ RSpec.describe "Team planner add existing work packages",
     end
   end
 
-  context "without permission to edit" do
+  context "without permission to edit", with_ee: %i[team_planner_view] do
     current_user { other_user }
 
     before do
@@ -298,6 +298,7 @@ RSpec.describe "Team planner add existing work packages",
     end
 
     it "does not show the button to add existing work packages" do
+      expect(page).to have_test_selector("op-team-planner--view-select-dropdown")
       expect(page).not_to have_test_selector("op-team-planner--add-existing-toggle")
       add_existing_pane.expect_closed
     end
