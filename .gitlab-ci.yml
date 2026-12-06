@@ -147,12 +147,10 @@ rails:features:
   variables:
     BROWSER_PATH: "/usr/bin/google-chrome"
     MOZ_CRASHREPORTER_DISABLE: "1"
-    SE_CHROME_PATH: "/usr/bin/google-chrome"
     SE_GECKODRIVER: "/usr/bin/geckodriver"
-    SE_AVOID_BROWSER_DOWNLOAD: "true"
   script:
     - sudo apt-get install -y --no-install-recommends firefox-geckodriver
-    - setup_browser_driver chrome
+    - setup_chromedriver
     - setup_node
     - start_hocuspocus
     - bundle exec parallel_rspec -n "$CI_NODE_TOTAL" --only-group "$CI_NODE_INDEX" --pattern '/features/' spec modules/*/spec

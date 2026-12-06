@@ -82,21 +82,25 @@ setup_rails() {
   printf '%s:\n  url: <%%= ENV.fetch("DATABASE_URL") %%>\n' "$RAILS_ENV" > config/database.yml
 }
 
-setup_browser_driver() {
-  local browser=$1
-  local arch
+setup_chromedriver() {
+  local arch platform version tools_dir
   arch=$(uname -m)
-  [[ "$arch" == aarch64 ]] && arch=arm64
-  local selenium_manager
-  selenium_manager="$(bundle show selenium-webdriver)/bin/linux-${arch}/selenium-manager"
+  case "$arch" in
+    x86_64) platform=linux64 ;;
+    aarch64) platform=linux-arm64 ;;
+    *) printf 'ChromeDriver is unavailable for %s\n' "$arch" >&2; return 1 ;;
+  esac
+  version=$("$BROWSER_PATH" --product-version) || return 1
+  tools_dir=$(mktemp -d) || return 1
+  local driver_dir="chromedriver-$platform"
+  local archive="$driver_dir.zip"
 
-  for _ in {1..3}; do
-    if "$selenium_manager" --browser "$browser" --debug; then
-      return 0
-    fi
-    sleep 5
-  done
-  return 1
+  printf 'Downloading ChromeDriver %s for %s\n' "$version" "$platform"
+  curl -fsSL --retry 3 --connect-timeout 15 -o "$tools_dir/$archive" \
+    "https://storage.googleapis.com/chrome-for-testing-public/$version/$platform/$archive" || return 1
+  unzip -q "$tools_dir/$archive" "$driver_dir/chromedriver" -d "$tools_dir" || return 1
+  export SE_CHROMEDRIVER="$tools_dir/$driver_dir/chromedriver"
+  "$SE_CHROMEDRIVER" --version
 }
 
 start_hocuspocus() {
