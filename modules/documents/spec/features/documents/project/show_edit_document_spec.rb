@@ -52,15 +52,18 @@ RSpec.describe "Show/Edit Document View",
     expect(page).to have_text("Active editors")
   end
 
-  def open_title_editor
-    edit_title = page.document.synchronize(10) do
-      button = find(:button, accessible_name: "Document actions")
+  def open_document_menu(button_name)
+    page.document.synchronize(10) do
+      button = find(:button, accessible_name: button_name)
       menu = button.ancestor('action-menu[data-ready="true"]')
       overlay = "##{button['popovertarget']}:popover-open"
       button.click unless menu.has_css?(overlay, visible: :all, wait: 0)
-      menu.find(:menuitem, "Edit title", wait: 1)
+      menu.find(overlay, visible: :all, wait: 1)
     end
+  end
 
+  def open_title_editor
+    edit_title = open_document_menu("Document actions").find(:menuitem, "Edit title")
     wait_for_turbo_stream { edit_title.click }
   end
 
@@ -83,12 +86,12 @@ RSpec.describe "Show/Edit Document View",
     aggregate_failures "closes the active editors list on an outside click, Escape and the close button" do
       open_active_editors_list
 
-      find("body").click
+      find(:heading, "Collaborative document", exact: true).click
       expect(page).to have_no_text("Active editors")
 
       open_active_editors_list
 
-      page.send_keys(:escape)
+      send_keys_without_click(find_link("1 active editor"), :escape)
       expect(page).to have_no_text("Active editors")
 
       open_active_editors_list
@@ -120,8 +123,8 @@ RSpec.describe "Show/Edit Document View",
 
     aggregate_failures "can change document type" do
       within_test_selector("document-info-line") do
-        click_button "Specification"
-        click_on "Report"
+        report = open_document_menu("Specification").find(:role, "menuitemradio", text: "Report", exact_text: true)
+        wait_for_turbo_stream { report.click }
         expect(page).to have_button("Report")
       end
       expect(document.reload.type).to eq(document_types[1])
@@ -132,6 +135,21 @@ RSpec.describe "Show/Edit Document View",
       editor.fill_in("This is the new **content**.")
 
       expect(editor.element).to have_text("This is the new content.") # bold is applied
+    end
+  end
+
+  it "keeps the active editors list open when editor presence updates",
+     with_settings: { real_time_text_collaboration_enabled: true } do
+    hold_requests(render_avatars_document_path(document)) do |requests|
+      visit document_path(document)
+      wait_for_stimulus_controller('[data-test-selector="live-events"]', "documents--live-events")
+      open_active_editors_list
+
+      request = requests.pop(timeout: 10)
+      expect(request).to be_present
+      wait_for_turbo_stream { request.continue }
+
+      expect(page).to have_heading("Active editors")
     end
   end
 
