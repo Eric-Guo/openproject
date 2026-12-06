@@ -64,6 +64,7 @@ describe('IFCViewerComponent keyboard warning', () => {
             useValue: {
               inspectorVisible$: new BehaviorSubject(false),
               viewerVisible$: NEVER,
+              prepareViewer: vi.fn(),
               setKeyboardEnabled,
               destroy: vi.fn(),
             },
@@ -161,6 +162,7 @@ describe('IFCViewerComponent keys for page shortcuts', () => {
             useValue: {
               inspectorVisible$: new BehaviorSubject(false),
               viewerVisible$: new BehaviorSubject(false),
+              prepareViewer: vi.fn(),
               setKeyboardEnabled: vi.fn(),
               handlesKey: (event:KeyboardEvent) => event.key === 's',
               releaseHeldKeys,
@@ -276,6 +278,7 @@ describe('IFCViewerComponent viewer creation', () => {
             useValue: {
               inspectorVisible$: new BehaviorSubject(false),
               viewerVisible$: new BehaviorSubject(false),
+              prepareViewer: vi.fn(),
               newViewer: () => Promise.resolve(),
               setKeyboardEnabled,
               destroy: vi.fn(),

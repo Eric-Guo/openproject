@@ -25,7 +25,8 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IFCViewerService } from 'core-app/features/bim/ifc_models/ifc-viewer/ifc-viewer.service';
 import { IfcModelsDataService } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-models-data.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -58,6 +59,7 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
   private ifcViewerService = inject(IFCViewerService);
   private currentUserService = inject(CurrentUserService);
   private currentProjectService = inject(CurrentProjectService);
+  private destroyRef = inject(DestroyRef);
 
   private viewInitialized$ = new Subject<void>();
 
@@ -94,6 +96,8 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
       return;
     }
 
+    this.ifcViewerService.prepareViewer();
+
     // we have to wait until view is initialized before constructing the ifc viewer,
     // as it needs all view children ready and rendered
     combineLatest([
@@ -109,7 +113,7 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
         ),
       this.viewInitialized$,
     ])
-      .pipe(take(1))
+      .pipe(take(1), takeUntilDestroyed(this.destroyRef))
       .subscribe(([manageIfcModelsAllowed]) => {
         const explorerElement = document.querySelector<HTMLElement>('.op-ifc-viewer--tree-panel');
         invariant(explorerElement, 'Expected IFC viewer tree panel element to be present');
@@ -128,8 +132,13 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
           },
           this.ifcData.projects,
         ).then(() => {
-          this.ifcViewerService.setKeyboardEnabled(this.keyboardEnabled);
+          if (!this.destroyRef.destroyed) {
+            this.ifcViewerService.setKeyboardEnabled(this.keyboardEnabled);
+          }
         }).catch((error:unknown) => {
+          if (!this.destroyRef.destroyed) {
+            this.ifcViewerService.destroy();
+          }
           // The viewer chunk is loaded on demand; surface a download/init failure.
           console.error('Failed to initialize the IFC viewer:', error);
         });
@@ -150,6 +159,7 @@ export class IFCViewerComponent implements OnInit, OnDestroy, AfterViewInit {
       .pipe(
         filter((visible) => visible),
         take(1),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => {
         const toolbarIcons = this.xeokitToolbarIcons.nativeElement;
