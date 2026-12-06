@@ -70,85 +70,55 @@ RSpec.describe "Copy work packages through Rails view", :js, with_config: { edit
     wp_table.switch_view "Cards"
     loading_indicator_saveguard
 
-    # Select all work packages
-    Pages::WorkPackageCards.new(project).select_all_work_packages
+    cards = Pages::WorkPackageCards.new(project)
+    cards.select_all_work_packages
+    cards.expect_work_package_selected(work_package, true)
+    cards.expect_work_package_selected(work_package2, true)
   end
 
-  describe "accessing the bulk duplicate from the card view" do
-    context "with permissions" do
-      let(:current_user) { mover }
+  context "with bulk action permissions" do
+    let(:current_user) { mover }
 
-      it "does allow to copy" do
-        context_menu.open_for work_package, card_view: true
-        context_menu.expect_options "Bulk duplicate"
-      end
+    it "offers bulk duplication" do
+      context_menu.open_for work_package, card_view: true
+      context_menu.expect_options "Bulk duplicate"
     end
 
-    context "without permission" do
-      let(:current_user) { dev }
-
-      it "does not allow to copy" do
-        context_menu.open_for work_package, card_view: true
-        context_menu.expect_no_options "Bulk duplicate"
-      end
-    end
-  end
-
-  describe "accessing the bulk move from the card view" do
-    context "with permissions" do
-      let(:current_user) { mover }
-
-      it "does allow to move" do
-        context_menu.open_for work_package, card_view: true
-        context_menu.expect_options "Bulk change of project"
-      end
+    it "offers bulk change of project" do
+      context_menu.open_for work_package, card_view: true
+      context_menu.expect_options "Bulk change of project"
     end
 
-    context "without permission" do
-      let(:current_user) { dev }
+    it "offers bulk editing" do
+      context_menu.open_for work_package, card_view: true
+      context_menu.expect_options "Bulk edit"
+    end
 
-      it "does not allow to move" do
+    context "with a project budget" do
+      let!(:budget) { create(:budget, project:) }
+
+      it "updates all the work packages" do
         context_menu.open_for work_package, card_view: true
-        context_menu.expect_no_options "Bulk change of project"
+        context_menu.choose "Bulk edit"
+
+        select budget.subject, from: "work_package_budget_id"
+        wait_for_network_idle
+
+        click_on "Submit"
+        expect_and_dismiss_flash message: "Successful update."
+
+        expect(work_package.reload.budget_id).to eq(budget.id)
+        expect(work_package2.reload.budget_id).to eq(budget.id)
       end
     end
   end
 
-  describe "accessing the bulk edit from the card view" do
-    context "with permissions" do
-      let(:current_user) { mover }
+  context "without any bulk action permissions" do
+    let(:current_user) { dev }
 
-      it "does allow to edit" do
-        context_menu.open_for work_package, card_view: true
-        context_menu.expect_options "Bulk edit"
-      end
-
-      context "with a project budget" do
-        let!(:budget) { create(:budget, project:) }
-
-        it "updates all the work packages" do
-          context_menu.open_for work_package, card_view: true
-          context_menu.choose "Bulk edit"
-
-          select budget.subject, from: "work_package_budget_id"
-          wait_for_network_idle
-
-          click_on "Submit"
-          expect_and_dismiss_flash message: "Successful update."
-
-          expect(work_package.reload.budget_id).to eq(budget.id)
-          expect(work_package2.reload.budget_id).to eq(budget.id)
-        end
-      end
-    end
-
-    context "without permission" do
-      let(:current_user) { dev }
-
-      it "does not allow to edit" do
-        context_menu.open_for work_package, card_view: true
-        context_menu.expect_no_options "Bulk edit"
-      end
+    it "does not open a bulk action menu" do
+      context_menu.open_for work_package, card_view: true, check_if_open: false
+      context_menu.expect_closed
     end
   end
 end

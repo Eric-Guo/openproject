@@ -42,6 +42,7 @@ export default class extends ApplicationController {
   private provider:HocuspocusProvider|null = null;
   private readyCallback:((provider:HocuspocusProvider) => void) | null = null;
   private currentUsers = new Map<number, LiveUser>();
+  private popoverOpen = false;
 
   connect() {
     this.readyCallback = (provider:HocuspocusProvider) => {
@@ -69,18 +70,28 @@ export default class extends ApplicationController {
     this.provider = null;
   }
 
+  popoverTargetConnected() {
+    this.renderPopoverVisibility();
+  }
+
   togglePopover() {
-    this.popoverTarget.classList.toggle('d-none');
+    this.popoverOpen = !this.popoverOpen;
+    this.renderPopoverVisibility();
   }
 
   closePopover() {
-    this.popoverTarget.classList.add('d-none');
+    this.popoverOpen = false;
+    this.renderPopoverVisibility();
   }
 
   closeOnClickOutside(event:MouseEvent) {
     if (!this.element.contains(event.target as Node)) {
       this.closePopover();
     }
+  }
+
+  private renderPopoverVisibility() {
+    this.popoverTarget.classList.toggle('d-none', !this.popoverOpen);
   }
 
   private onAwarenessUpdate = (data:onAwarenessUpdateParameters) => {

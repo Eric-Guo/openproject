@@ -33,7 +33,7 @@ require_relative "support/components/cost_reports_base_table"
 
 RSpec.describe "Cost report showing time entries with start & end times", :js do
   shared_let(:project) { create(:project) }
-  shared_let(:user) { create(:admin) }
+  shared_let(:user) { create(:admin, preferences: { time_zone: "UTC" }) }
   shared_let(:work_package) { create(:work_package, project:) }
   shared_let(:time_entry) do
     create :time_entry, user:, entity: work_package, project:,
