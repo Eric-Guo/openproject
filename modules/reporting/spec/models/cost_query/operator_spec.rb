@@ -147,15 +147,35 @@ RSpec.describe CostQuery::Operator, :reporting_query_helper do
     expect(WorkPackage.count).to eq(a + b)
   end
 
-  it "does w (this week)" do
-    # somehow this test doesn't work on sundays
-    n = cost_query("projects", "created_at", "w").size
-    day_in_this_week = Time.zone.now.at_beginning_of_week + 1.day
-    create(:project, created_at: day_in_this_week)
-    expect(cost_query("projects", "created_at", "w").size).to eq(n + 1)
-    create(:project, created_at: day_in_this_week + 7.days)
-    create(:project, created_at: day_in_this_week - 7.days)
-    expect(cost_query("projects", "created_at", "w").size).to eq(n + 1)
+  describe "w (this week)", with_env: { "TZ" => "UTC" } do
+    around do |example|
+      Time.use_zone("Asia/Shanghai") do
+        travel_to(Time.utc(2026, 12, 6, 20, 40)) { example.run }
+      end
+    end
+
+    it "filters timestamps within the local week", with_settings: { start_of_week: nil } do
+      week_start = Time.zone.local(2026, 12, 6)
+      next_week_start = week_start + 1.week
+      first_project = create(:project, created_at: week_start)
+      last_project = create(:project, created_at: next_week_start - 1.second)
+      create(:project, created_at: week_start - 1.second)
+      create(:project, created_at: next_week_start)
+
+      matches = cost_query("projects", "created_at", "w")
+      expect(matches.pluck("id")).to contain_exactly(project1.id, project2.id, first_project.id, last_project.id)
+    end
+
+    it "filters spent dates within the configured week", with_settings: { start_of_week: 1 } do
+      week_start = Date.new(2026, 12, 7)
+      first_entry = create(:time_entry, spent_on: week_start)
+      last_entry = create(:time_entry, spent_on: week_start + 6)
+      create(:time_entry, spent_on: week_start - 1)
+      create(:time_entry, spent_on: week_start + 7)
+
+      matches = cost_query("time_entries", "spent_on", "w")
+      expect(matches.pluck("id")).to contain_exactly(first_entry.id, last_entry.id)
+    end
   end
 
   it "does t (today)" do

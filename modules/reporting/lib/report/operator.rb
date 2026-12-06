@@ -66,17 +66,12 @@ class Report::Operator
     end
 
     new "w", arity: 0, label: :label_this_week do
-      def modify(query, field, offset = nil)
-        offset  ||= 0
-        first_day = begin
-          Integer I18n.t(:general_first_day_of_week)
-        rescue ArgumentError
-          1 # assume mondays
-        end
+      include DateRange
 
-        from  = Time.now.at_beginning_of_week + ((first_day % 7) - 1).days
-        from -= offset.days
-        "<>d".to_operator.modify query, field, from, from + 7.days
+      def modify(query, field, offset = nil)
+        week_start = OpenProject::Internationalization::Date.time_at_beginning_of_week.to_date
+        from = week_start - (offset || 0)
+        apply_date_range(query, field, from:, before: from + 7)
       end
     end
 
@@ -378,12 +373,18 @@ class Report::Operator
   module DateRange
     def modify(query, field, from, to)
       today = Time.zone.today
-      query.where ["#{field} >= '%s'", quoted_day_boundary(field, today + from)] if from
-      query.where ["#{field} < '%s'", quoted_day_boundary(field, today + to + 1)] if to
-      query
+      start_date = today + from if from
+      end_date = today + to + 1 if to
+      apply_date_range(query, field, from: start_date, before: end_date)
     end
 
     private
+
+    def apply_date_range(query, field, from:, before:)
+      query.where ["#{field} >= '%s'", quoted_day_boundary(field, from)] if from
+      query.where ["#{field} < '%s'", quoted_day_boundary(field, before)] if before
+      query
+    end
 
     def quoted_day_boundary(field, date)
       quoted_date(field.to_s.end_with?("_at") ? date.beginning_of_day : date)
