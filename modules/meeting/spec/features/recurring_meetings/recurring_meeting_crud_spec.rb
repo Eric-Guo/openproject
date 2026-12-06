@@ -47,6 +47,7 @@ RSpec.describe "Recurring meetings CRUD",
   shared_let(:other_user) do
     create(:user,
            lastname: "Second",
+           preferences: { time_zone: "Etc/UTC" },
            member_with_permissions: { project => %i[view_meetings] })
   end
   shared_let(:no_member_user) do
