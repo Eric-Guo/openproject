@@ -33,21 +33,22 @@ setup_git() {
 setup_node() {
   local tools_dir=/tmp/openproject-node
   if [[ "$(node --version)" != "v$NODE_VERSION" ]]; then
-    local arch archive
+    local arch archive release_url
     case "$(uname -m)" in
       x86_64) arch=x64 ;;
       aarch64) arch=arm64 ;;
       *) return 1 ;;
     esac
     archive="node-v${NODE_VERSION}-linux-${arch}.tar.gz"
-    mkdir -p "$tools_dir"
+    release_url="https://nodejs.org/dist/v${NODE_VERSION}"
+    mkdir -p "$tools_dir" || return $?
     (
       cd "$tools_dir" || exit 1
-      curl -fsSLO --retry 3 "https://nodejs.org/dist/v${NODE_VERSION}/$archive"
-      curl -fsSL --retry 3 "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" |
-        grep -F "  $archive" | sha256sum --check -
+      curl -fsSLO --retry 3 --retry-all-errors --connect-timeout 15 "$release_url/$archive" || exit $?
+      curl -fsSLO --retry 3 --retry-all-errors --connect-timeout 15 "$release_url/SHASUMS256.txt" || exit $?
+      grep -F "  $archive" SHASUMS256.txt | sha256sum --check - || exit $?
       tar -xzf "$archive" --strip-components=1
-    )
+    ) || return $?
   fi
   export PATH="$tools_dir/bin:$PATH"
   export pnpm_config_store_dir=/tmp/openproject-pnpm-store
