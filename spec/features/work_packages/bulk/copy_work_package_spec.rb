@@ -359,11 +359,14 @@ RSpec.describe "Duplicate work packages through Rails view", :js do
       end
     end
 
-    context "without permission" do
-      let(:current_user) { dev }
+    context "without copy permission" do
+      let(:current_user) do
+        create(:user, member_with_permissions: { project => %i[view_work_packages edit_work_packages] })
+      end
 
       it "does not allow to duplicate work packages" do
         context_menu.open_for work_package
+        context_menu.expect_options "Bulk edit"
         context_menu.expect_no_options "Bulk duplicate"
       end
     end
