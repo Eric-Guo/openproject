@@ -59,20 +59,15 @@ RSpec.describe "BCF list keyboard navigation", :js, with_config: { edition: "bim
     wp_table.expect_selected_rows(*selected, among: rows)
   end
 
-  def wait_for_list_to_settle
-    expect(page).to have_css(".loading-indicator--background")
-    expect(page).to have_no_css(".loading-indicator--background", wait: 10)
-  end
-
   before do
     ifc_models
     login_as user
     bcf_page.visit!
     bcf_page.expect_work_package_listed(*rows)
     bcf_page.switch_view view_name
-    wait_for_list_to_settle
     wp_table.expect_work_package_listed(*rows)
     wp_table.expect_inline_create_button
+    page.assert_no_selector(:css, ".loading-indicator--background", wait: 10)
   end
 
   it_behaves_like "an embedded keyboard table", editable: true do
