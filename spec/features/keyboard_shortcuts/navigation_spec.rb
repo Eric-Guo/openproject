@@ -188,8 +188,8 @@ RSpec.describe "Navigation keyboard shortcuts", :js do
     it "uses the global fallbacks" do
       visit project_path(project)
       wait_for_network_idle
-      find(:button, accessible_name: "Global modules").click
-      click_link "My page"
+      Components::UserMenu.new.open
+      wait_for_turbo { click_link I18n.t("my_page.label"), href: my_page_path }
       expect(page).to have_current_path(my_page_path)
       wait_for_network_idle
 
