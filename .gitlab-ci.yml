@@ -109,7 +109,7 @@ rails:assets:
   extends: .rails_with_schema
   stage: prepare
   variables:
-    NODE_VERSION: "26.13.1"
+    NODE_VERSION: &rails_node_version "26.13.1"
     NG_BUILD_MAX_WORKERS: "1"
   script:
     - setup_node
@@ -145,6 +145,7 @@ rails:features:
   extends: .rails_specs
   parallel: 6
   variables:
+    NODE_VERSION: *rails_node_version
     BROWSER_PATH: "/usr/bin/google-chrome"
     MOZ_CRASHREPORTER_DISABLE: "1"
     SE_GECKODRIVER: "/usr/bin/geckodriver"
