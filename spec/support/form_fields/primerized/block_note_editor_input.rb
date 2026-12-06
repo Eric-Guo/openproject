@@ -82,9 +82,12 @@ module FormFields
         send_keys(:enter)
       end
 
-      def open_table_row_menu
-        shadow_root.first("table td, table th").hover
-        shadow_root.find(".bn-table-handle:not([style*='rotate'])").click
+      def open_table_row_menu(cell)
+        handle = page.document.synchronize do
+          cell.hover
+          shadow_root.find(".bn-table-handle:not([style*='rotate'])", wait: 0)
+        end
+        handle.click
       end
 
       def open_table_cell_menu(cell)

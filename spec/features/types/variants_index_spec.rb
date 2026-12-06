@@ -186,7 +186,7 @@ RSpec.describe "Work package variants index", :js do
 
     expect(bug_type.position).to be < feature_type.position
 
-    wait_for_turbo_stream { index_page.drag(feature_type, before: bug_type) }
+    index_page.drag(feature_type, before: bug_type)
 
     wait_for { feature_type.reload.position }.to be < bug_type.reload.position
   end
