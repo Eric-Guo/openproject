@@ -25,7 +25,8 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "representable"
+require "multi_json"
+require "representable/json"
 require "open_project/patches"
 
 module OpenProject::Patches::Representable
@@ -69,14 +70,24 @@ module OpenProject::Patches::Representable
       end
     end
   end
+
+  module JSONGenerationPatch
+    def generate(object)
+      MultiJSON.dump(object)
+    end
+  end
 end
 
-OpenProject::Patches.patch_gem_version "representable", "3.3.1" do
+OpenProject::Patches.patch_gem_version "representable", "3.4.0" do
   unless Representable::Decorator.included_modules.include?(OpenProject::Patches::Representable::DecoratorPatch)
     Representable::Decorator.include OpenProject::Patches::Representable::DecoratorPatch
   end
 
   unless Representable::Decorator.included_modules.include?(OpenProject::Patches::Representable::OverwriteOnNilPatch)
     Representable.include OpenProject::Patches::Representable::OverwriteOnNilPatch
+  end
+
+  if Representable::JSON.respond_to?(:generate)
+    Representable::JSON.singleton_class.prepend(OpenProject::Patches::Representable::JSONGenerationPatch)
   end
 end
