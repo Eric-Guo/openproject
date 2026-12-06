@@ -136,6 +136,8 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
 
   galleryImages:NgxGalleryImage[] = [];
 
+  private previewOpen = false;
+
   // Store whether viewing is allowed
   viewAllowed = false;
 
@@ -238,7 +240,7 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
       .deleteViewPoint$(workPackage, index)
       .subscribe(() => {
         this.toastService.addSuccess(this.text.notice_successful_delete);
-        this.gallery.preview.close();
+        this.closeGalleryPreview();
       });
   }
 
@@ -258,7 +260,13 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
       return;
     }
 
-    this.showViewpoint(workPackage, index);
+    this.viewerBridge.viewerVisible$
+      .pipe(
+        filter((visible) => visible),
+        take(1),
+        this.untilDestroyed(),
+      )
+      .subscribe(() => this.showViewpoint(workPackage, index));
     this.showIndex = index;
     this.selectViewpointInGallery();
 
@@ -280,7 +288,7 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
         icon: 'icon-view-model',
         onClick: (evt:Event, index:number) => {
           this.showViewpoint(this.workPackage, index);
-          this.gallery.preview.close();
+          this.closeGalleryPreview();
         },
         titleText: this.text.show_viewpoint,
       },
@@ -293,11 +301,19 @@ export class BcfWpAttributeGroupComponent extends UntilDestroyedMixin implements
   }
 
   public galleryPreviewOpen():void {
+    this.previewOpen = true;
     document.querySelector('.op-app-header')?.classList.add('-no-z-index');
   }
 
   public galleryPreviewClose():void {
+    this.previewOpen = false;
     document.querySelector('.op-app-header')?.classList.remove('-no-z-index');
+  }
+
+  private closeGalleryPreview():void {
+    if (this.previewOpen) {
+      this.gallery?.preview.close();
+    }
   }
 
   public selectViewpointInGallery() {

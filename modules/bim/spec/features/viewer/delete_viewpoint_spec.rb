@@ -55,6 +55,7 @@ RSpec.describe "Delete viewpoint in model viewer", :js, with_config: { edition: 
   it "can delete the viewpoint through the gallery" do
     bcf_details.ensure_page_loaded
     bcf_details.expect_viewpoint_count 1
+    details_path = page.current_path
     bcf_details.show_current_viewpoint
 
     # Delete but don't confirm alert
@@ -65,6 +66,7 @@ RSpec.describe "Delete viewpoint in model viewer", :js, with_config: { edition: 
     # Delete for real now
     bcf_details.delete_current_viewpoint confirm: true
     bcf_details.expect_viewpoint_count 0
+    expect(page).to have_current_path(details_path)
 
     bcf.reload
     expect(bcf.viewpoints).to be_empty
