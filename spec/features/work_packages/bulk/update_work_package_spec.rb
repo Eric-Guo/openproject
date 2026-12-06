@@ -46,7 +46,7 @@ RSpec.describe "Bulk update work packages through Rails view", :js do
   end
   shared_let(:dev_role) do
     create(:project_role,
-           permissions: %i[view_work_packages])
+           permissions: %i[view_work_packages add_work_packages])
   end
   shared_let(:mover_role) do
     create(:project_role,
@@ -319,12 +319,13 @@ RSpec.describe "Bulk update work packages through Rails view", :js do
     end
   end
 
-  context "without permission" do
+  context "without edit permission" do
     let(:current_user) { dev }
 
     it "does not allow bulk editing" do
       context_menu.open_for work_package
-      context_menu.expect_no_options "Bulk edit"
+      context_menu.expect_options I18n.t("js.work_packages.bulk_actions.duplicate")
+      context_menu.expect_no_options I18n.t("js.work_packages.bulk_actions.edit")
     end
   end
 end
