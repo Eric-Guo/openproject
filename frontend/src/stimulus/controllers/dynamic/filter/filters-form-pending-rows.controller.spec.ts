@@ -470,11 +470,11 @@ describe('Filters form pending rows', () => {
       await ctx.mount(`<div id="subheader">${subheader(UNKNOWN_TO_SERVER)}</div>`);
       const controller = ctx.getController<FiltersFormControllerType>('filter--filters-form');
       window.history.replaceState(window.history.state, '', `${window.location.pathname}?filters=[]`);
+      controller.currentFiltersValue = [{ title: { operator: '~', values: ['x'] } }];
 
       addStatusFilter(controller);
-      // Adding the empty row alone changes nothing the server would receive, so sendForm()
-      // returns early; an unrelated (unowned) filter change forces the request.
-      controller.currentFiltersValue = [{ title: { operator: '~', values: ['x'] } }];
+      expect(fetchSpy).not.toHaveBeenCalled();
+
       controller.sendForm();
 
       await vi.waitFor(() => expect(ctx.container.querySelector('[data-rendered]')).not.toBeNull());

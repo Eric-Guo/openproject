@@ -219,6 +219,11 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
   projectIdentifier:string|undefined = undefined;
 
+  protected canEditWorkPackages$ = this.querySpace.results.values$().pipe(
+    map((results) => 'editWorkPackage' in results.$links),
+    distinctUntilChanged(),
+  );
+
   showAddExistingPane = new BehaviorSubject<boolean>(false);
 
   showAddAssignee$ = new BehaviorSubject<boolean>(false);

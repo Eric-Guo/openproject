@@ -1,27 +1,31 @@
+@let canEditWorkPackages = canEditWorkPackages$ | async;
+@let addExistingPaneOpen = showAddExistingPane | async;
 <div
   class="op-team-planner"
-  [ngClass]="{'op-team-planner_with_left_side_pane' : (showAddExistingPane | async)}"
+  [ngClass]="{'op-team-planner_with_left_side_pane' : canEditWorkPackages && addExistingPaneOpen}"
   >
   @if ((calendarOptions$ | async) && !isMobile) {
-    <button
-      #addExistingToggle
-      class="button op-team-planner--add-existing-toggle"
-      [ngClass]="{'-active': (showAddExistingPane | async)}"
-      opTooltip
-      [description]="text.add_existing_title"
-      data-test-selector="op-team-planner--add-existing-toggle"
-      data-tour-selector="op-team-planner--add-existing-toggle"
-      (click)="toggleAddExistingPane()">
-      <op-icon icon-classes="icon-add button--icon" />
-      <span
-        class="button--text"
-        [textContent]="text.add_existing">
-      </span>
-    </button>
-    @if ((showAddExistingPane | async)) {
-      <op-add-existing-pane class="op-team-planner--add-existing-pane"
-        data-test-selector="add-existing-pane"
-         />
+    @if (canEditWorkPackages) {
+      <button
+        #addExistingToggle
+        class="button op-team-planner--add-existing-toggle"
+        [ngClass]="{'-active': addExistingPaneOpen}"
+        opTooltip
+        [description]="text.add_existing_title"
+        data-test-selector="op-team-planner--add-existing-toggle"
+        data-tour-selector="op-team-planner--add-existing-toggle"
+        (click)="toggleAddExistingPane()">
+        <op-icon icon-classes="icon-add button--icon" />
+        <span
+          class="button--text"
+          [textContent]="text.add_existing">
+        </span>
+      </button>
+      @if (addExistingPaneOpen) {
+        <op-add-existing-pane class="op-team-planner--add-existing-pane"
+          data-test-selector="add-existing-pane"
+           />
+      }
     }
     <button
       type="button"

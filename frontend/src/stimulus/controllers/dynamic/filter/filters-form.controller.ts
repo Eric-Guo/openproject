@@ -384,7 +384,9 @@ export default class FiltersFormController extends Controller {
 
     this.focusFilterValueIfPossible(selectedFilter);
 
-    this.sendFormLive();
+    if (this.parseAdvancedFilters().some(({ name }) => name === filterName)) {
+      this.sendFormLive();
+    }
   }
 
   private async loadFilterRow(filterName:string):Promise<HTMLElement|undefined> {
