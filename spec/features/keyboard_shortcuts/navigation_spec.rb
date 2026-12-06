@@ -42,6 +42,7 @@ RSpec.describe "Navigation keyboard shortcuts", :js do
     before do
       create(:wiki_page, wiki: project.wiki, title: project.wiki.start_page, text: "# Start page heading")
       visit project_work_packages_path(project)
+      expect_angular_frontend_initialized
       wait_for_network_idle
     end
 

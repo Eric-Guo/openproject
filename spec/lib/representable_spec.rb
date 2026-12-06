@@ -49,6 +49,16 @@ RSpec.describe Representable do
     end
 
     it { expect(UpcaseRepresenter.new(object).to_json).to eql('{"TITLE":"test"}') }
+
+    it "serializes property values through as_json" do
+      object.title = Class.new do
+        def as_json(*)
+          "serialized title"
+        end
+      end.new
+
+      expect(UpcaseRepresenter.new(object).to_json).to eq('{"TITLE":"serialized title"}')
+    end
   end
 
   describe "as_strategy with class responding to #call?" do
