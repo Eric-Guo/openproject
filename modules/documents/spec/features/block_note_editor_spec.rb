@@ -85,7 +85,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     editor.insert_table
     send_keys("Name", :tab, "Status", :tab, "Owner")
 
-    editor.open_table_row_menu
+    editor.open_table_row_menu(editor.element.find("table td", text: "Name", exact_text: true))
     editor.click_table_menu_item("Header row")
     expect(editor.element).to have_css("table th", count: 3)
 
