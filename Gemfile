@@ -240,8 +240,8 @@ gem "opentelemetry-exporter-otlp", "~> 0.37.0", require: false
 gem "opentelemetry-instrumentation-all", "~> 0.102.0", require: false
 gem "opentelemetry-sdk", "~> 1.13", require: false
 
-gem "openproject-octicons", "~>19.38.0"
-gem "openproject-octicons_helper", "~>19.38.0"
+gem "openproject-octicons", "~>19.39.0"
+gem "openproject-octicons_helper", "~>19.39.0"
 gem "openproject-primer_view_components", "0.97.0", git: "https://git.thape.com.cn/rails/primer_view_components.git", branch: "thape"
 gem "view_component", "~> 4.25.0"
 
