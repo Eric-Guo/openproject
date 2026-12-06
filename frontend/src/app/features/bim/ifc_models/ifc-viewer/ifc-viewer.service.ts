@@ -27,7 +27,7 @@
 
 import { Injectable } from '@angular/core';
 import { ViewerBridgeService } from 'core-app/features/bim/bcf/bcf-viewer-bridge/viewer-bridge.service';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, distinctUntilChanged, filter, map, of, switchMap, take, takeUntil } from 'rxjs';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { BcfApiService } from 'core-app/features/bim/bcf/api/bcf-api.service';
@@ -111,7 +111,12 @@ type BimViewerConstructor = new (server:unknown, elements:XeokitElements) => Xeo
 export class IFCViewerService extends ViewerBridgeService {
   public shouldShowViewer = true;
 
-  public viewerVisible$ = new BehaviorSubject<boolean>(false);
+  private readonly viewerState = new BehaviorSubject<'absent'|'loading'|'ready'>('absent');
+
+  public readonly viewerVisible$ = this.viewerState.pipe(
+    map((state) => state === 'ready'),
+    distinctUntilChanged(),
+  );
 
   public inspectorVisible$ = new BehaviorSubject<boolean>(false);
 
@@ -129,6 +134,10 @@ export class IFCViewerService extends ViewerBridgeService {
 
   @LazyInject() httpClient:HttpClient;
 
+  public prepareViewer():void {
+    this.viewerState.next('loading');
+  }
+
   public async newViewer(elements:XeokitElements, projects:IfcProjectDefinition[]):Promise<void> {
     // Load the heavy xeokit SDK and BIM viewer on demand so they are split into
     // their own chunk instead of bloating the eager bundle (see OP-19600).
@@ -138,10 +147,19 @@ export class IFCViewerService extends ViewerBridgeService {
       import('@xeokit/xeokit-bim-viewer/dist/xeokit-bim-viewer.es') as Promise<{ BIMViewer:BimViewerConstructor }>,
     ]);
 
+    if (!elements.canvasElement.isConnected) {
+      return;
+    }
+
     const server = new XeokitServer(this.pathHelper, this.ifcModelsDataService);
     const viewerUI = new BIMViewer(server, elements);
+    this.viewer = viewerUI;
 
-    viewerUI.on('modelLoaded', () => this.viewerVisible$.next(true));
+    viewerUI.on('modelLoaded', () => {
+      if (this.viewer === viewerUI) {
+        this.viewerState.next('ready');
+      }
+    });
 
     viewerUI.loadProject(projects[0].id);
 
@@ -181,19 +199,13 @@ export class IFCViewerService extends ViewerBridgeService {
           window.location.reload();
         });
     });
-
-    this.viewer = viewerUI;
   }
 
   public destroy():void {
-    this.viewerVisible$.next(false);
-
-    if (!this.viewer) {
-      return;
-    }
-
-    this.viewer.destroy();
+    const viewer = this.viewer;
     this.viewer = undefined;
+    this.viewerState.next('absent');
+    viewer?.destroy();
   }
 
   public get viewer():XeokitBimViewer|undefined {
@@ -262,13 +274,16 @@ export class IFCViewerService extends ViewerBridgeService {
   }
 
   public showViewpoint(workPackage:WorkPackageResource, index:number):void {
-    if (this.viewerVisible()) {
+    if (this.viewerState.value !== 'absent') {
       const opts:BCFLoadOptions = { updateCompositeObjects: true, reverseClippingPlanes: true };
-      this.viewpointsService
-        .getViewPoint$(workPackage, index)
-        .subscribe((viewpoint) => {
-          this.viewer?.loadBCFViewpoint(viewpoint, opts);
-        });
+      this.viewerVisible$
+        .pipe(
+          filter((visible) => visible),
+          take(1),
+          switchMap(() => this.viewpointsService.getViewPoint$(workPackage, index)),
+          takeUntil(this.viewerState.pipe(filter((state) => state === 'absent'))),
+        )
+        .subscribe((viewpoint) => this.viewer?.loadBCFViewpoint(viewpoint, opts));
     } else {
       // FIXME: When triggering showViewpoint from anywhere outside BCF module, there is no viewer shown and we have
       //  no means of setting it from here. Hence we must make a hard transition to bcf details route of the
