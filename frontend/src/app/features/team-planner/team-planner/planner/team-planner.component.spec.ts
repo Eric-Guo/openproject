@@ -87,7 +87,7 @@ describe('TeamPlannerComponent resource and event contracts', () => {
         { provide: LoadingIndicatorService, useValue: { table: { stop: () => {} } } },
         { provide: ConfigurationService, useValue: {} },
         { provide: CapabilitiesResourceService, useValue: {} },
-        { provide: IsolatedQuerySpace, useValue: {} },
+        IsolatedQuerySpace,
         { provide: CurrentProjectService, useValue: {} },
         { provide: UrlParamsService, useValue: {} },
         { provide: OpCalendarService, useValue: { resizeObserver: () => {} } },
