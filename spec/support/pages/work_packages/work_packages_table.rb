@@ -423,7 +423,7 @@ module Pages
 
     # @return [Capybara::Node::Element] The work package table exposed as a treegrid.
     def treegrid
-      container.find(:table, role: "treegrid", accessible_name: table_name, exact: true)
+      container.find(:table, role: "treegrid", accessible_name: table_name, exact: true, wait: 20)
     end
 
     def container

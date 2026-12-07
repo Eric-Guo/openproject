@@ -56,8 +56,15 @@ RSpec.configure do |config|
     config.retry_callback = proc do |example|
       next unless example.metadata[:js]
 
-      driver = Capybara.current_session.driver
-      driver.restart if driver.is_a?(Capybara::Cuprite::Driver)
+      session = Capybara.current_session
+      driver = session.driver
+
+      case driver
+      when Capybara::Cuprite::Driver
+        driver.restart
+      when Capybara::Selenium::Driver
+        session.quit
+      end
     end
   end
 end

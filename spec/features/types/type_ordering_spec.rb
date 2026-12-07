@@ -38,20 +38,22 @@ RSpec.describe "Paginated type ordering", :js, :selenium,
 
   before { login_as(admin) }
 
-  def drag(name, before:)
-    wait_for_turbo_stream { index_page.drag(name, before:) }
+  def drag(name, before:, order:)
+    index_page.drag(name, before:)
+    page.using_wait_time(20) do
+      index_page.expect_page_order(*order)
+      expect(page).to have_no_css("[data-sortable-lists-busy]")
+    end
   end
 
   it "reorders twice on page two across morphs and persists on reload" do
     visit types_path(page: 2, per_page: 2)
     index_page.expect_page_order("C", "D")
 
-    drag("D", before: "C")
-    index_page.expect_page_order("D", "C")
+    drag("D", before: "C", order: %w[D C])
     index_page.expect_db_order("A", "B", "D", "C", "E")
 
-    drag("C", before: "D")
-    index_page.expect_page_order("C", "D")
+    drag("C", before: "D", order: %w[C D])
     index_page.expect_db_order("A", "B", "C", "D", "E")
 
     page.refresh
@@ -68,8 +70,7 @@ RSpec.describe "Paginated type ordering", :js, :selenium,
     visit types_path(page: 2, per_page: 2, expand: bug.id)
     index_page.expect_page_order("Bug", "Bugfix")
 
-    drag("Bugfix", before: "Bug")
-    index_page.expect_page_order("Bugfix", "Bug")
+    drag("Bugfix", before: "Bug", order: %w[Bugfix Bug])
     index_page.expect_db_order("A", "B", "Bugfix", "Bug", "E")
     within(index_page.type_group("Bug")) do
       expect(page).to have_link("Alpha")
