@@ -135,12 +135,12 @@ RSpec.describe "Work Package table hierarchy and sorting", :js do
 
     subject = wp_table.edit_field(wp_child3, :subject)
     subject.update "First edit"
-    wait_for_network_idle
     wp_table.expect_and_dismiss_toaster message: "Successful update."
+    wp_table.expect_work_package_with_attributes(wp_child3, subject: "First edit")
+    wp_table.expect_focus_on_cell(wp_child3, :subject)
 
-    # Indent last child
-    hierarchy.indent! wp_child3
-    wait_for_network_idle
+    wp_table.press_keys(%i[shift alt f10])
+    context_menu.choose("Indent hierarchy")
     wp_table.expect_and_dismiss_toaster message: "Successful update."
 
     # Expect changed
@@ -149,7 +149,6 @@ RSpec.describe "Work Package table hierarchy and sorting", :js do
 
     subject = wp_table.edit_field(wp_child3, :subject)
     subject.update "Second edit"
-    wait_for_network_idle
     wp_table.expect_and_dismiss_toaster message: "Successful update."
 
     wp_table.visit!
