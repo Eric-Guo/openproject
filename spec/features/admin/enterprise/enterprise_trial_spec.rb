@@ -32,8 +32,6 @@ require "spec_helper"
 RSpec.describe "Enterprise trial management",
                :js,
                :webmock, with_ee: false do
-  include Redmine::I18n
-
   let(:admin) { create(:admin) }
 
   let(:trial_id) { "1b6486b4-5a30-4042-8714-99d7c8e6b637" }
@@ -233,6 +231,12 @@ RSpec.describe "Enterprise trial management",
   end
 
   context "with a waiting request pending" do
+    let(:admin) { create(:admin, preferences: { time_zone: "Asia/Shanghai" }) }
+
+    around do |example|
+      travel_to(Time.utc(2026, 12, 7, 22, 20)) { example.run }
+    end
+
     before do
       stub_request(:post, "https://start.openproject-edge.com:443/public/v1/trials")
         .to_return(status: 202, headers: { "Content-Type" => "application/json" }, body: created_body.to_json)
@@ -270,7 +274,7 @@ RSpec.describe "Enterprise trial management",
     end
 
     it "can confirm that trial regularly" do
-      expect(page).to have_text "We sent you an email on #{format_date(Time.zone.now.in_time_zone('Etc/UTC').to_date)} to foo@foocorp.example"
+      expect(page).to have_text("We sent you an email on 12/08/2026 to foo@foocorp.example")
       # Stub the proxy to a successful return
       # which marks the user has confirmed the mail link
       stub_request(:get, "https://start.openproject-edge.com:443/public/v1/trials/#{trial_id}")

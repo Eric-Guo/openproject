@@ -178,6 +178,25 @@ RSpec.describe CostQuery::Operator, :reporting_query_helper do
     end
   end
 
+  describe ">=d (during the last days)", with_env: { "TZ" => "UTC" } do
+    around do |example|
+      Time.use_zone("Asia/Shanghai") do
+        travel_to(Time.utc(2026, 12, 7, 22, 20)) { example.run }
+      end
+    end
+
+    it "filters timestamps from the local start of day through the current time" do
+      first_day = Time.zone.local(2026, 12, 3)
+      first_project = create(:project, created_at: first_day)
+      last_project = create(:project, created_at: Time.current)
+      create(:project, created_at: 1.second.before(first_day))
+      create(:project, created_at: 1.second.from_now)
+
+      matches = cost_query("projects", "created_at", ">=d", 5)
+      expect(matches.pluck("id")).to contain_exactly(project1.id, project2.id, first_project.id, last_project.id)
+    end
+  end
+
   it "does t (today)" do
     s = cost_query("projects", "created_at", "t").size
     create(:project, created_at: Date.yesterday)

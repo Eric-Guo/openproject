@@ -213,12 +213,16 @@ class Report::Operator
     end
 
     new ">=d", label: :label_days_ago, validate: :integers do
+      include DateRange
+
       force! :integers
 
       def modify(query, field, value)
-        now = Time.now
+        return super(query, field, -value.to_i, 0) unless timestamp_field?(field)
+
+        now = Time.current
         from = (now - value.to_i.days).beginning_of_day
-        "<>d".to_operator.modify query, field, from, now
+        "<>d".to_operator.modify(query, field, from, now)
       end
     end
 
@@ -387,7 +391,11 @@ class Report::Operator
     end
 
     def quoted_day_boundary(field, date)
-      quoted_date(field.to_s.end_with?("_at") ? date.beginning_of_day : date)
+      quoted_date(timestamp_field?(field) ? date.beginning_of_day : date)
+    end
+
+    def timestamp_field?(field)
+      field.to_s.end_with?("_at")
     end
   end
 
