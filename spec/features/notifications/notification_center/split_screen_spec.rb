@@ -90,7 +90,7 @@ RSpec.describe "Split screen in the notification center", :js do
       # Activity is selected as default
       split_screen.expect_tab "Activity"
       activity_tab = Components::WorkPackages::Activities.new(work_package)
-      activity_tab.expect_wp_has_been_created_activity work_package
+      activity_tab.expect_wp_has_been_created_activity(user: recipient)
 
       # Navigate to the relations tab
       split_screen.switch_to_tab tab: "relations"

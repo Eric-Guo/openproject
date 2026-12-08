@@ -33,25 +33,25 @@ module Queries::Operators
 
     # Returns a SQL clause for a date or datetime field for a relative range from
     # the end of the day of yesterday + from until the end of today + to.
-    def relative_date_range_clause(table, field, from, to)
-      today = Time.zone.today
+    def relative_date_range_clause(table, field, from, to, time_zone: nil)
+      today = (time_zone || Time.zone).today
 
       from_date = today + from if from
       to_date = today + to if to
 
-      date_range_clause(table, field, from_date, to_date)
+      date_range_clause(table, field, from_date, to_date, time_zone:)
     end
 
     # Returns a SQL clause for date or datetime field for an exact range starting
     # at the beginning of the day of from until the end of the day of to
-    def date_range_clause(table, field, from, to)
+    def date_range_clause(table, field, from, to, time_zone: nil)
       s = []
 
       if from
         return "1 <> 1" if date_too_big?(from)
 
         unless date_too_small?(from)
-          s << "#{table}.#{field} > '#{quoted_date_from_utc(from.yesterday)}'"
+          s << "#{table}.#{field} > '#{quoted_date_from_utc(from.yesterday, time_zone:)}'"
         end
       end
 
@@ -59,7 +59,7 @@ module Queries::Operators
         return "1 <> 1" if date_too_small?(to)
 
         unless date_too_big?(to)
-          s << "#{table}.#{field} <= '#{quoted_date_from_utc(to)}'"
+          s << "#{table}.#{field} <= '#{quoted_date_from_utc(to, time_zone:)}'"
         end
       end
 
@@ -68,8 +68,9 @@ module Queries::Operators
 
     private
 
-    def quoted_date_from_utc(value)
-      connection.quoted_date(value.to_time.end_of_day)
+    def quoted_date_from_utc(value, time_zone: nil)
+      time = time_zone ? value.in_time_zone(time_zone) : value.to_time
+      connection.quoted_date(time.end_of_day)
     end
   end
 end
