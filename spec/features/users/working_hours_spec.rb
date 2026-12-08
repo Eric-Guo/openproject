@@ -92,7 +92,7 @@ RSpec.describe "User working hours", :js do
       wh_page.submit_dialog
 
       expect(managed_user.working_hours.count).to eq(1)
-      expect(managed_user.working_hours.current.valid_from).to eq(Time.current.in_time_zone("Etc/UTC").to_date)
+      expect(managed_user.working_hours.current.valid_from).to eq(Date.current)
     end
   end
 
