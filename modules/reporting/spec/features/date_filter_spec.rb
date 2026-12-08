@@ -30,18 +30,23 @@
 
 require "spec_helper"
 
-RSpec.describe "Cost report date filter", :js do
+RSpec.describe "Cost report date filter", :js, with_env: { "TZ" => "UTC" } do
   let(:project) { create(:project) }
+  let(:today) { current_user.today }
 
   let(:work_package1) { create(:work_package, project:) }
   let(:work_package2) { create(:work_package, project:) }
   let(:work_package3) { create(:work_package, project:) }
 
-  let!(:today_time_entry) { create(:time_entry, entity: work_package1, hours: 5) }
-  let!(:five_days_ago_time_entry) { create(:time_entry, entity: work_package2, hours: 10, spent_on: 5.days.ago) }
-  let!(:five_days_from_now_time_entry) { create(:time_entry, entity: work_package3, hours: 15, spent_on: 5.days.from_now) }
+  let!(:today_time_entry) { create(:time_entry, entity: work_package1, hours: 5, spent_on: today) }
+  let!(:five_days_ago_time_entry) { create(:time_entry, entity: work_package2, hours: 10, spent_on: today - 5) }
+  let!(:five_days_from_now_time_entry) { create(:time_entry, entity: work_package3, hours: 15, spent_on: today + 5) }
 
-  current_user { create(:admin) }
+  current_user { create(:admin, preferences: { time_zone: "Asia/Shanghai" }) }
+
+  around do |example|
+    travel_to(Time.utc(2026, 12, 7, 22, 20)) { example.run }
+  end
 
   before do
     visit project_reporting_cost_reports_path(project)
@@ -62,7 +67,7 @@ RSpec.describe "Cost report date filter", :js do
     expect(page).to have_no_text(five_days_from_now_time_entry.entity.subject)
 
     select "<=", from: "operators[spent_on]"
-    fill_in "spent_on_arg_1_val", with: 4.days.ago.iso8601
+    fill_in "spent_on_arg_1_val", with: (today - 4).iso8601
     click_on "Apply"
 
     expect(page).to have_text(five_days_ago_time_entry.hours)
@@ -81,7 +86,7 @@ RSpec.describe "Cost report date filter", :js do
     expect(page).to have_no_text(five_days_from_now_time_entry.entity.subject)
 
     select ">=", from: "operators[spent_on]"
-    fill_in "spent_on_arg_1_val", with: 4.days.from_now.iso8601
+    fill_in "spent_on_arg_1_val", with: (today + 4).iso8601
     click_on "Apply"
 
     expect(page).to have_text(five_days_from_now_time_entry.hours)
@@ -90,8 +95,8 @@ RSpec.describe "Cost report date filter", :js do
     expect(page).to have_no_text(today_time_entry.entity.subject)
 
     select "between", from: "operators[spent_on]"
-    fill_in "spent_on_arg_1_val", with: 4.days.ago.iso8601
-    fill_in "spent_on_arg_2_val", with: 4.days.from_now.iso8601
+    fill_in "spent_on_arg_1_val", with: (today - 4).iso8601
+    fill_in "spent_on_arg_2_val", with: (today + 4).iso8601
     click_on "Apply"
 
     expect(page).to have_text(today_time_entry.hours)
