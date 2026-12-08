@@ -192,13 +192,11 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
     end
 
     context "for admins" do
-      before do
-        project.update(created_at: 7.days.ago, description: "I am a nice project")
+      specify "all projects are visible", with_settings: { user_default_timezone: "Asia/Shanghai" } do
+        news_time = Time.utc(2026, 12, 7, 22, 40)
+        project.update!(created_at: news_time - 7.days, updated_at: news_time - 1.day, description: "I am a nice project")
+        latest_news = create(:news, project:, created_at: news_time, updated_at: news_time)
 
-        news
-      end
-
-      specify "all projects are visible" do
         login_as(admin)
         visit projects_path
 
@@ -215,13 +213,14 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
         end
 
         # Test visibility of admin only properties
+        latest_activity_date = latest_news.updated_at.in_time_zone(admin.time_zone).strftime("%m/%d/%Y")
         within("#project-table") do
           expect(page)
             .to have_css("th", text: "REQUIRED DISK STORAGE")
           expect(page)
             .to have_css("th", text: "LATEST ACTIVITY AT")
           expect(page)
-            .to have_css("td", text: news.created_at.in_time_zone("Etc/UTC").strftime("%m/%d/%Y"))
+            .to have_css("#project-#{project.id} td.latest_activity_at", exact_text: latest_activity_date)
         end
       end
 
