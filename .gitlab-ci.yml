@@ -260,24 +260,26 @@ frontend:units:
     - test "$(node -p 'require("playwright/package.json").version')" = "$PLAYWRIGHT_VERSION"
     - echo '{}' > src/locales/en.json
     - |
-      shards=("$SHARD")
-      if [ "$BROWSER" = "webkit" ]; then
-        # WebKit can suspend animation frames in parallel test pages until tests time out.
-        # https://github.com/microsoft/playwright/issues/43989
-        export VITEST_MAX_WORKERS=1
-      elif [ "$BROWSER" = "firefox" ]; then
-        export VITEST_MAX_WORKERS=2
-      fi
+      batches=1
+      case "$BROWSER" in
+        webkit)
+          # WebKit can suspend animation frames in parallel test pages until tests time out.
+          # https://github.com/microsoft/playwright/issues/43989
+          export VITEST_MAX_WORKERS=1
+          batches=2
+          ;;
+        firefox)
+          # Firefox can exhaust CI memory between browser restarts even with one worker.
+          export VITEST_MAX_WORKERS=1
+          batches=4
+          ;;
+      esac
 
-      if [ "$BROWSER" = "webkit" ] || [ "$BROWSER" = "firefox" ]; then
-        # Both browsers can retain memory between spec files until the browser exits.
-        index=${SHARD%/*}
-        count=${SHARD#*/}
-        shards=("$((2 * index - 1))/$((2 * count))" "$((2 * index))/$((2 * count))")
-      fi
-
+      index=${SHARD%/*}
+      count=${SHARD#*/}
       status=0
-      for vitest_shard in "${shards[@]}"; do
+      for ((batch = 1; batch <= batches; batch++)); do
+        vitest_shard="$((batches * (index - 1) + batch))/$((batches * count))"
         printf 'Running Vitest shard %s\n' "$vitest_shard"
         VITEST_SHARD="$vitest_shard" pnpm test --browsers "$BROWSER" --reporters dot || status=1
       done
