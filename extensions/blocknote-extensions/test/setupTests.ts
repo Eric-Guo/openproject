@@ -22,7 +22,7 @@ beforeEach(async () => {
 });
 
 beforeAll(async () => {
-  await worker.start({ onUnhandledRequest: 'bypass' });
+  await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
   initializeOpBlockNoteExtensions({ baseUrl: 'http://localhost:3000', locale: 'en' });
   await whenCreateWorkPackagePermissionKnown();
 });
