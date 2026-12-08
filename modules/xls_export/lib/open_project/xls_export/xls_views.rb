@@ -85,9 +85,8 @@ class OpenProject::XlsExport::XlsViews
   end
 
   def set_title
-    spreadsheet.add_title(
-      "#{@project.name + ' >> ' if @project}#{I18n.t(:label_cost_report_plural)} (#{format_date(Date.today)})"
-    )
+    project_prefix = "#{@project.name} >> " if @project
+    spreadsheet.add_title("#{project_prefix}#{I18n.t(:label_cost_report_plural)} (#{format_date(Time.current)})")
   end
 
   def currency_format
