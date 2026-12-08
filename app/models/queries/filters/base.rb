@@ -135,7 +135,7 @@ class Queries::Filters::Base
   delegate :key, to: :class
 
   def where
-    operator_strategy.sql_for_field(values, self.class.model.table_name, key)
+    sql_for_field(self.class.model.table_name, key)
   end
 
   def from
@@ -197,6 +197,16 @@ class Queries::Filters::Base
   end
 
   protected
+
+  def sql_for_field(table, field)
+    strategy = operator_strategy
+
+    if type == :datetime_past && strategy.is_a?(Queries::Operators::DateRangeClauses)
+      strategy.sql_for_field(values, table, field, time_zone: Time.zone)
+    else
+      strategy.sql_for_field(values, table, field)
+    end
+  end
 
   def type_strategy
     @type_strategy ||= Queries::Filters::STRATEGIES[type].new(self)

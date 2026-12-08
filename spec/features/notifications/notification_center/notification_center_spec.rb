@@ -98,7 +98,7 @@ RSpec.describe "Notification center",
       center.click_item notification
       split_screen.expect_open
 
-      activity_tab.expect_wp_has_been_created_activity work_package
+      activity_tab.expect_wp_has_been_created_activity(user: recipient)
     end
   end
 
