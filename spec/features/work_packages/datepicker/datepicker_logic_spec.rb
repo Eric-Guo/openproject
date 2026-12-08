@@ -49,6 +49,7 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
   let(:date_attribute) { :combinedDate }
   let(:date_field) { work_packages_page.edit_field(date_attribute) }
   let(:datepicker) { date_field.datepicker }
+  let(:today_utc) { Time.now.utc.to_date }
 
   let(:current_user) { user }
   let(:work_package) { bug_wp }
@@ -271,7 +272,7 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
     describe "when only start date set, changing the finish date to the past with today (Scenario 13a)" do
       let(:current_attributes) do
         {
-          start_date: 2.days.from_now,
+          start_date: today_utc + 2,
           due_date: nil,
           duration: nil,
           ignore_non_working_days: true
@@ -279,7 +280,7 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
       end
 
       it "unsets the other two values" do
-        datepicker.expect_start_date 2.days.from_now.to_date.iso8601
+        datepicker.expect_start_date current_attributes.fetch(:start_date).iso8601
         datepicker.expect_due_date "", visible: false
 
         datepicker.enable_due_date
@@ -287,7 +288,7 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
         datepicker.set_today :due
 
         datepicker.expect_start_date ""
-        datepicker.expect_due_date Time.zone.today.iso8601
+        datepicker.expect_due_date today_utc.iso8601
         datepicker.expect_duration ""
       end
     end
@@ -296,20 +297,20 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
   describe "when all values set, changing the finish date to the past with today (Scenario 13a)" do
     let(:current_attributes) do
       {
-        start_date: 2.days.from_now,
-        due_date: 3.days.from_now,
+        start_date: today_utc + 2,
+        due_date: today_utc + 3,
         ignore_non_working_days: true
       }
     end
 
     it "unsets the other two values" do
-      datepicker.expect_start_date 2.days.from_now.to_date.iso8601
-      datepicker.expect_due_date 3.days.from_now.to_date.iso8601
+      datepicker.expect_start_date current_attributes.fetch(:start_date).iso8601
+      datepicker.expect_due_date current_attributes.fetch(:due_date).iso8601
 
       datepicker.set_today :due
 
       datepicker.expect_start_date ""
-      datepicker.expect_due_date Time.zone.today.iso8601
+      datepicker.expect_due_date today_utc.iso8601
       datepicker.expect_duration ""
     end
   end
@@ -818,8 +819,7 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
         datepicker.expect_due_date ""
         datepicker.expect_duration ""
 
-        today = Time.zone.today
-        today_str = today.iso8601
+        today_str = today_utc.iso8601
 
         datepicker.enable_start_date
 
@@ -834,8 +834,8 @@ RSpec.describe "Datepicker modal logic test cases (WP #43539)", :js, with_settin
 
         datepicker.expect_duration 1
 
-        apply_and_expect_saved start_date: today,
-                               due_date: today,
+        apply_and_expect_saved start_date: today_utc,
+                               due_date: today_utc,
                                duration: 1
       end
     end
