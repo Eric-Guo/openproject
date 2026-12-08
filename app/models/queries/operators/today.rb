@@ -35,8 +35,8 @@ module Queries::Operators
 
     extend DateRangeClauses
 
-    def self.sql_for_field(_values, db_table, db_field)
-      relative_date_range_clause(db_table, db_field, 0, 0)
+    def self.sql_for_field(_values, db_table, db_field, time_zone: nil)
+      relative_date_range_clause(db_table, db_field, 0, 0, time_zone:)
     end
   end
 end

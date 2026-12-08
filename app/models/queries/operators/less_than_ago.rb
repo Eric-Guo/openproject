@@ -34,10 +34,10 @@ module Queries::Operators
 
     extend DateRangeClauses
 
-    def self.sql_for_field(values, db_table, db_field)
+    def self.sql_for_field(values, db_table, db_field, time_zone: nil)
       days = values.first.to_i
 
-      relative_date_range_clause(db_table, db_field, -days, 0)
+      relative_date_range_clause(db_table, db_field, -days, 0, time_zone:)
     end
   end
 end

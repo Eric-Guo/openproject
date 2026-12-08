@@ -42,9 +42,9 @@ module Components
         @work_package = work_package
       end
 
-      def expect_wp_has_been_created_activity(work_package)
+      def expect_wp_has_been_created_activity(user:)
         within "#work-package-activites-container" do
-          created_date = work_package.created_at.in_time_zone("Etc/UTC").strftime("%m/%d/%Y")
+          created_date = work_package.created_at.in_time_zone(user.time_zone).strftime("%m/%d/%Y")
           expect(page).to have_text("created this on", wait: 10)
           expect(page).to have_text(created_date, wait: 10)
         end

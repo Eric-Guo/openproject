@@ -63,4 +63,22 @@ RSpec.describe Queries::Projects::Filters::CreatedAtFilter do
       end
     end
   end
+
+  it "filters for today from midnight to midnight in the user's time zone", with_env: { "TZ" => "UTC" } do
+    Time.use_zone("Asia/Shanghai") do
+      travel_to(Time.utc(2026, 12, 7, 22, 55)) do
+        midnight = Time.zone.today.beginning_of_day
+        next_midnight = midnight + 1.day
+
+        create(:project, created_at: midnight - 1.second)
+        first_today = create(:project, created_at: midnight)
+        last_today = create(:project, created_at: next_midnight - 1.second)
+        create(:project, created_at: next_midnight)
+
+        filter = described_class.create!(operator: "t", values: [])
+
+        expect(filter.apply_to(Project.all)).to contain_exactly(first_today, last_today)
+      end
+    end
+  end
 end

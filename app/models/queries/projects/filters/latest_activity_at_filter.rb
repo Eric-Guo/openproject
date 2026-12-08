@@ -53,6 +53,6 @@ class Queries::Projects::Filters::LatestActivityAtFilter < Queries::Projects::Fi
   end
 
   def where
-    operator_strategy.sql_for_field(values, "activity", self.class.key)
+    sql_for_field("activity", self.class.key)
   end
 end
