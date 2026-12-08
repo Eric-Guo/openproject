@@ -30,7 +30,7 @@
 require_relative "../spec_helper"
 require_relative "support/pages/cost_report_page"
 
-RSpec.describe "Cost reports XLS export", :js do
+RSpec.describe "Cost reports XLS export", :js, with_env: { "TZ" => "Asia/Shanghai" } do
   shared_let(:project) { create(:project) }
   shared_let(:user) { create(:admin, preferences: { time_zone: "UTC" }) }
   shared_let(:cost_type) { create(:cost_type, name: "Post-war", unit: "cap", unit_plural: "caps") }
@@ -63,6 +63,7 @@ RSpec.describe "Cost reports XLS export", :js do
   end
 
   before do
+    travel_to(Time.current.utc.change(hour: 22))
     @download_list = DownloadList.new
     login_as(user)
   end
@@ -108,7 +109,7 @@ RSpec.describe "Cost reports XLS export", :js do
   end
 
   def expect_sheet_title(title)
-    expect(title.first).to include("Cost reports (#{Time.zone.today.strftime('%m/%d/%Y')})")
+    expect(title.first).to include("#{I18n.t(:label_cost_report_plural)} (#{user.today.strftime('%m/%d/%Y')})")
   end
 
   def expect_cost_entries_sheet
