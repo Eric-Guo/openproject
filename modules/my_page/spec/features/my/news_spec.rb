@@ -36,6 +36,7 @@ RSpec.describe "My page news widget spec",
   let!(:visible_news) do
     create(:news,
            project:,
+           created_at: Time.utc(2026, 12, 7, 22, 40),
            description: "blubs")
   end
   let!(:invisible_news) do
@@ -47,7 +48,8 @@ RSpec.describe "My page news widget spec",
   end
   let(:user) do
     create(:user,
-           member_with_permissions: { project => %i[] })
+           member_with_permissions: { project => %i[] },
+           preferences: { time_zone: "Asia/Shanghai" })
   end
   let(:my_page) do
     Pages::My::Page.new
@@ -78,7 +80,7 @@ RSpec.describe "My page news widget spec",
     expect(page)
       .to have_text visible_news.project.name
     expect(page)
-      .to have_text visible_news.created_at.in_time_zone("Etc/UTC").strftime("%m/%d/%Y")
+      .to have_text visible_news.created_at.in_time_zone(user.time_zone).strftime("%m/%d/%Y")
 
     expect(page)
       .to have_no_text invisible_news.title
