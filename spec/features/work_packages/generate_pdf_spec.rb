@@ -28,7 +28,6 @@
 #++
 
 require "spec_helper"
-require "features/work_packages/work_packages_page"
 
 RSpec::Matchers.define :has_mandatory_params do |expected|
   match do |actual|
@@ -54,10 +53,7 @@ RSpec.describe "work package generate PDF dialog", :js do
   let(:wp_exporter) { instance_double(WorkPackage::PDFExport::WorkPackageToPdf) }
   let(:artefact_exporter) { instance_double(WorkPackage::PDFExport::Artefact) }
   let(:expected_params) { {} }
-
-  def visit_work_package_page!
-    Pages::FullWorkPackage.new(work_package).visit!
-  end
+  let(:work_package_page) { Pages::FullWorkPackage.new(work_package) }
 
   def mock_generating_pdf
     allow(WorkPackage::PDFExport::DocumentGenerator)
@@ -85,8 +81,7 @@ RSpec.describe "work package generate PDF dialog", :js do
   end
 
   def open_generate_pdf_dialog!
-    click_on accessible_name: "More", exact: true
-    click_link_or_button "Generate PDF"
+    work_package_page.select_from_context_menu("Generate PDF")
     wait_for_size_animation_completion("##{WorkPackages::Exports::Generate::ModalDialogComponent::MODAL_ID}")
   end
 
@@ -99,7 +94,7 @@ RSpec.describe "work package generate PDF dialog", :js do
     mock_generating_pdf
     login_as(user)
     work_package.save!
-    visit_work_package_page!
+    work_package_page.visit!
     open_generate_pdf_dialog!
   end
 
