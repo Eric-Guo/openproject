@@ -32,6 +32,7 @@ setup_git() {
 
 setup_node() {
   local tools_dir=/tmp/openproject-node
+  mkdir -p "$tools_dir" || return $?
   if [[ "$(node --version)" != "v$NODE_VERSION" ]]; then
     local arch archive release_url
     case "$(uname -m)" in
@@ -41,7 +42,6 @@ setup_node() {
     esac
     archive="node-v${NODE_VERSION}-linux-${arch}.tar.gz"
     release_url="https://nodejs.org/dist/v${NODE_VERSION}"
-    mkdir -p "$tools_dir" || return $?
     (
       cd "$tools_dir" || exit 1
       curl -fsSLO --retry 3 --retry-all-errors --connect-timeout 15 "$release_url/$archive" || exit $?
@@ -54,7 +54,13 @@ setup_node() {
   export pnpm_config_store_dir=/tmp/openproject-pnpm-store
   export pnpm_config_fetch_timeout=300000
   export pnpm_config_network_concurrency=8
-  npm install --global --prefix "$tools_dir" "pnpm@$PNPM_VERSION"
+
+  local registry pnpm_archive
+  registry=$(npm config get registry --global) || return $?
+  pnpm_archive="$tools_dir/pnpm-$PNPM_VERSION.tgz"
+  curl -fsSL --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 \
+    -o "$pnpm_archive" "${registry%/}/pnpm/-/pnpm-$PNPM_VERSION.tgz" || return $?
+  npm install --global --prefix "$tools_dir" --no-update-notifier "$pnpm_archive"
 }
 
 install_bundle() {
