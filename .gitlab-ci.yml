@@ -143,7 +143,7 @@ rails:units:
 
 rails:features:
   extends: .rails_specs
-  parallel: 6
+  parallel: 12
   variables:
     NODE_VERSION: *rails_node_version
     BROWSER_PATH: "/usr/bin/google-chrome"
