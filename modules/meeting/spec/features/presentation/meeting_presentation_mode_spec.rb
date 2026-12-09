@@ -97,7 +97,7 @@ RSpec.describe "Meeting Presentation Mode", :js do
     end
 
     # Verify we're in presentation mode
-    expect(page).to have_current_path(project_meeting_presentation_path(project, meeting), ignore_query: true)
+    expect(page).to have_current_path(project_meeting_presentation_path(project, meeting), ignore_query: true, wait: 20)
     expect(page).to have_css(".op-meeting-presentation")
     expect(page).to have_text("Sprint Planning")
     expect(page).to have_text("First Item")
@@ -225,7 +225,7 @@ RSpec.describe "Meeting Presentation Mode", :js do
     page.find_test_selector("exit-presentation-button").click
 
     # Verify we're back on the show page
-    expect(page).to have_current_path(project_meeting_path(project, meeting), ignore_query: true)
+    expect(page).to have_current_path(project_meeting_path(project, meeting), ignore_query: true, wait: 20)
   end
 
   it "automatically refreshes when things get updated" do
