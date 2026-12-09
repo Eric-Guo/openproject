@@ -194,7 +194,7 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
     context "for admins" do
       specify "all projects are visible", with_settings: { user_default_timezone: "Asia/Shanghai" } do
         news_time = Time.utc(2026, 12, 7, 22, 40)
-        project.update!(created_at: news_time - 7.days, updated_at: news_time - 1.day, description: "I am a nice project")
+        project.update_columns(created_at: news_time - 7.days, updated_at: news_time - 1.day)
         latest_news = create(:news, project:, created_at: news_time, updated_at: news_time)
 
         login_as(admin)
