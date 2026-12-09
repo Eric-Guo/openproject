@@ -139,6 +139,7 @@ RSpec.describe "Work package table treegrid semantics", :js do
 
     it "updates the committed name after keyboard save and restores it after cancellation" do
       wp_table.visit_query(query)
+      wp_table.expect_work_package_listed(work_package)
       wp_table.focus_cell_by_keyboard(work_package, :subject)
       wp_table.press_keys(:enter)
       field = wp_table.edit_field(work_package, :subject)
@@ -154,6 +155,9 @@ RSpec.describe "Work package table treegrid semantics", :js do
       expect(wp_table.treegrid).to have_no_selector(:role, "rowheader", accessible_name: "Alpha row",
                                                                         exact: true, visible: :all)
 
+      wp_table.visit_query(query)
+      wp_table.expect_work_package_subject("Renamed row")
+      wp_table.focus_cell_by_keyboard(work_package, :subject)
       wp_table.press_keys(:enter)
       field.expect_active!
 

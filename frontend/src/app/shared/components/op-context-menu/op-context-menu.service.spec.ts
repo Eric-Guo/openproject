@@ -191,12 +191,23 @@ describe('OPContextMenuService', () => {
       expect(onClose).toHaveBeenCalledWith(false, 'outside');
     });
 
-    it('is scroll for a scroll outside the menu', async () => {
+    it('is scroll when a container of the trigger scrolls', async () => {
       const onClose = await openAndSpy();
 
-      fireEvent.scroll(trigger);
+      fireEvent.scroll(wrapper);
 
       expect(onClose).toHaveBeenCalledWith(false, 'scroll');
+    });
+
+    it('keeps the menu open when an unrelated container scrolls', async () => {
+      const scroller = document.createElement('div');
+      wrapper.append(scroller);
+      const onClose = await openAndSpy();
+
+      fireEvent.scroll(scroller);
+
+      expect(onClose).not.toHaveBeenCalled();
+      expect(overlay()).toBeVisible();
     });
   });
 });

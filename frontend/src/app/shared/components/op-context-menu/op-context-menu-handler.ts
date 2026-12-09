@@ -67,6 +67,10 @@ export abstract class OpContextMenuHandler extends UntilDestroyedMixin {
     menu.querySelector<HTMLElement>('.menu-item')?.focus();
   }
 
+  public shouldCloseOnScroll(scroller:Node):boolean {
+    return !this.element || scroller.contains(this.element);
+  }
+
   /**
    * Compute position for Floating UI.
    *

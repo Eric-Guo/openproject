@@ -199,33 +199,26 @@ RSpec.describe "Upload attachment to work package", :js, :selenium do
 
         before do
           visit new_project_work_packages_path(project.identifier, type: type.id)
+          new_page.expect_fully_loaded
         end
 
         it "can upload an image via drag & drop (Regression #28189)" do |_example|
           subject = new_page.edit_field :subject
           subject.set_value "My subject"
 
-          target = find(".ck-content")
-          attachments.drag_and_drop_file(target, image_fixture.path)
-
-          sleep 2 unless using_cuprite? # rubocop:disable OpenProject/NoSleepInFeatureSpecs
-          editor.wait_until_upload_progress_toaster_cleared
-
-          editor.in_editor do |_container, editable|
-            expect(editable).to have_css('img[src*="/api/v3/attachments/"]', wait: 20)
-            expect(editable).to have_no_css(".ck-upload-placeholder-loader")
-          end
-
-          sleep 2 unless using_cuprite? # rubocop:disable OpenProject/NoSleepInFeatureSpecs
+          editable = editor.editor_element
+          attachments.drag_and_drop_file(editable, image_fixture.path)
+          expect(editable).to have_css('img[src*="/api/v3/attachments/"]', wait: 20)
+          expect(editable).to have_no_css(".ck-upload-placeholder-loader")
+          expect(page).to have_no_css("op-toasters-upload-progress")
 
           scroll_to_and_click find_by_id("work-packages--edit-actions-save")
 
-          wp_page.expect_toast(
-            message: "Successful creation."
-          )
+          wp_page.expect_toast(message: "Successful creation.")
+          wp_page.ensure_loaded
 
           field = wp_page.edit_field :description
-          expect(field.display_element).to have_css("img")
+          expect(field.display_element).to have_css("img", wait: 20)
 
           wp = WorkPackage.last
           expect(wp.subject).to eq("My subject")
