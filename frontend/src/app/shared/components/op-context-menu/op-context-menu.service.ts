@@ -95,9 +95,9 @@ export class OPContextMenuService {
           this.close(false, 'outside');
         }
       });
-      // Listen if it scrolles then close the active context menu
       wrapper.addEventListener('scroll', (evt:Event) => {
-        if (this.active && !this.portalHostElement.contains(evt.target as Element)) {
+        const scroller = evt.target;
+        if (scroller instanceof Node && this.active?.shouldCloseOnScroll(scroller)) {
           this.close(false, 'scroll');
         }
       }, true);

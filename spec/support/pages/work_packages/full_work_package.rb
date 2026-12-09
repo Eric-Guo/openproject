@@ -32,7 +32,7 @@ require "support/pages/work_packages/abstract_work_package"
 module Pages
   class FullWorkPackage < Pages::AbstractWorkPackage
     def ensure_loaded
-      first(".work-packages--details--subject")
+      first(".work-packages--details--subject", wait: 20)
     end
 
     def toolbar
