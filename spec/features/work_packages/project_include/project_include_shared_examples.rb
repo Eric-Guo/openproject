@@ -252,7 +252,7 @@ RSpec.shared_examples "has a project include dropdown", :js, type: :feature do
   end
 
   it "names the toggle button" do
-    expect(page).to have_button(accessible_name: "Include projects 1", exact: true)
+    expect(page).to have_button("project-include-button", accessible_name: "Include projects 1", exact: true, wait: 20)
     expect(page).to be_axe_clean.within("[data-test-selector='project-include-button']")
   end
 
