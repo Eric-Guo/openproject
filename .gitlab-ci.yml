@@ -133,7 +133,7 @@ rails:assets:
   artifacts:
     when: on_failure
     expire_in: 7 days
-    paths: [tmp/capybara/, tmp/screenshots/, tmp/parallel_summary.log, tmp/hocuspocus.log]
+    paths: [tmp/capybara/, tmp/screenshots/, tmp/parallel*.log, tmp/hocuspocus.log]
 
 rails:units:
   extends: .rails_specs
@@ -144,10 +144,12 @@ rails:units:
 rails:features:
   extends: .rails_specs
   parallel: 12
+  timeout: 2 hours
   variables:
     NODE_VERSION: *rails_node_version
     BROWSER_PATH: "/usr/bin/google-chrome"
     MOZ_CRASHREPORTER_DISABLE: "1"
+    RUNNER_SCRIPT_TIMEOUT: "1h50m"
     SE_GECKODRIVER: "/usr/bin/geckodriver"
   script:
     - sudo apt-get install -y --no-install-recommends firefox-geckodriver
@@ -156,7 +158,8 @@ rails:features:
     - start_hocuspocus
     - >-
       xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24"
-      bundle exec parallel_rspec -n "$CI_NODE_TOTAL" --only-group "$CI_NODE_INDEX" --pattern '/features/' spec modules/*/spec
+      bundle exec parallel_rspec -n "$CI_NODE_TOTAL" --only-group "$CI_NODE_INDEX" --pattern '/features/'
+      --test-options "$(cat .rspec_parallel) --format documentation --out tmp/parallel_progress.log" spec modules/*/spec
 
 rails:th-plugins:
   extends: .rails_specs

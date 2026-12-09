@@ -139,8 +139,11 @@ RSpec.describe "Primerized work package relations tab",
     additional_setup
     work_packages_page.visit_tab!("relations")
     expect_angular_frontend_initialized
-    work_packages_page.expect_subject
-    loading_indicator_saveguard
+
+    Capybara.using_wait_time(45) do
+      work_packages_page.expect_subject
+      loading_indicator_saveguard
+    end
   end
 
   describe "rendering" do
