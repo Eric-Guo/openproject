@@ -66,8 +66,20 @@ install_bundle() {
   bundle "_${version}_" install --retry 3
 }
 
+update_apt_indexes() {
+  local delay
+  for delay in 10 20 40; do
+    if sudo apt-get update -qq --error-on=any; then
+      return 0
+    fi
+    printf 'APT index refresh failed. Retrying in %s seconds.\n' "$delay" >&2
+    sleep "$delay"
+  done
+  sudo apt-get update -qq --error-on=any
+}
+
 setup_rails() {
-  sudo apt-get update -qq
+  update_apt_indexes || return $?
   if ! apt-cache show postgresql-client-17 >/dev/null 2>&1; then
     local codename
     codename=$(lsb_release -cs)
@@ -75,7 +87,7 @@ setup_rails() {
       sudo tee /usr/share/keyrings/pgdg.asc >/dev/null
     echo "deb [signed-by=/usr/share/keyrings/pgdg.asc] https://apt.postgresql.org/pub/repos/apt $codename-pgdg main" |
       sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
-    sudo apt-get update -qq
+    update_apt_indexes || return $?
   fi
   sudo apt-get install -y --no-install-recommends postgresql-client-17 imagemagick libclang-dev libpq-dev subversion
   export PATH="/usr/lib/postgresql/17/bin:$PATH"
