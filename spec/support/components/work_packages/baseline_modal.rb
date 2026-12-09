@@ -35,7 +35,7 @@ module Components
       include RSpec::Matchers
 
       def toggle_drop_modal
-        page.click_on(accessible_name: I18n.t("js.baseline.toggle_title"), exact: true)
+        page.find_test_selector("baseline-button", wait: 20).click
       end
 
       def expect_closed
