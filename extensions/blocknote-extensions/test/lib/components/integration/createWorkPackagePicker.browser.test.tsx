@@ -1,20 +1,25 @@
-import { afterEach, describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, onTestFinished, vi } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
-import { recordFrames } from '../../../helpers/animationHelpers';
+import { ascending, descending, untilStill } from '../../../helpers/animationHelpers';
 import {
   colorChannelsOf,
+  DESKTOP,
   fillRequiredFields,
+  modalPanel,
   openCreateModal,
   pickProject,
   selectOptionNamed,
 } from '../../../helpers/createWorkPackageHelpers';
+import { standInVisualViewport } from '../../../helpers/visualViewport';
 import { worker } from '../../../mocks/browser';
 
 afterEach(() => worker.resetHandlers());
 
 const TYPE_LIST = '[data-testid="op-bn-create-wp-type-list-popover"]';
+const TALL_SCREEN_HEIGHT = 900;
+const ROOM_BELOW_FIELD = 30;
 const typeOption = (index:number) => `op-bn-create-wp-type-list-option-${index}`;
 const MANY_TYPES = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot',
   'Golf', 'Hotel', 'India', 'Juliett', 'Kilo', 'Lima'];
@@ -51,10 +56,32 @@ function coverOf(clipPath:string):Cover | null {
   return { top: sides[0], bottom: sides.length >= 3 ? sides[2] : sides[0] };
 }
 
-const recordCover = () => recordFrames<Cover>(() => {
-  const list = typeList();
-  return list ? coverOf(getComputedStyle(list).clipPath) : null;
-});
+function pauseTypeListAnimations():Animation[] {
+  const animate = Reflect.get<Element, 'animate'>(Element.prototype, 'animate');
+  const animations:Animation[] = [];
+  const spy = vi.spyOn(Element.prototype, 'animate').mockImplementation(function (this:Element, keyframes, options) {
+    const animation = animate.call(this, keyframes, options);
+    if (this.matches(TYPE_LIST)) {
+      animation.pause();
+      animations.push(animation);
+    }
+    return animation;
+  });
+  onTestFinished(() => spy.mockRestore());
+  return animations;
+}
+
+function sampleCover(list:HTMLElement, animation:Animation):Cover[] {
+  const duration = Number(animation.effect?.getComputedTiming().activeDuration);
+  expect(duration).toBeGreaterThan(0);
+
+  return [0, 0.5, 0.9].map((progress) => {
+    animation.currentTime = duration * progress;
+    const cover = coverOf(getComputedStyle(list).clipPath);
+    expect(cover).not.toBeNull();
+    return cover!;
+  });
+}
 
 function formOfferingTypes(titles:string[]) {
   return http.post('http://localhost:3000/api/v3/work_packages/form', () => HttpResponse.json({
@@ -88,36 +115,50 @@ async function openModalOnTypeField():Promise<HTMLInputElement> {
 }
 
 describe('Create work package - the list a fixed set of values is picked from', () => {
-  it('rolls open downwards from the field and shut upwards back to it', async () => {
+  it.each(['below', 'above'] as const)('rolls away from and back to the field when placed %s', async (side) => {
+    await page.viewport(DESKTOP.width, TALL_SCREEN_HEIGHT);
     const trigger = await openModalOnTypeField();
+    await expect.element(page.getByLabelText('Supervisor *')).toBeVisible();
+    await untilStill(modalPanel());
+    const field = trigger.getBoundingClientRect();
+    if (side === 'above') standInVisualViewport().raiseKeyboard(window.innerHeight - field.bottom - ROOM_BELOW_FIELD);
 
-    const opening = recordCover();
+    const animations = pauseTypeListAnimations();
     await userEvent.click(page.getByLabelText('Type *'));
     await expect.element(page.getByRole('option', { name: 'Task' })).toBeVisible();
-    await expect.poll(() => typeList()?.getAnimations().length).toBe(0);
-    opening.stop();
+    expect(animations).toHaveLength(1);
 
-    const height = typeList()!.getBoundingClientRect().height;
-    const uncovering = opening.frames.map(({ bottom }) => bottom);
+    const list = typeList()!;
+    const bounds = list.getBoundingClientRect();
+    const gap = side === 'above' ? field.top - bounds.bottom : bounds.top - field.bottom;
+    expect(gap).toBeGreaterThanOrEqual(0);
+    const anchoredEdge = side === 'above' ? 'bottom' : 'top';
+    const coveredEdge = side === 'above' ? 'top' : 'bottom';
 
-    expect(opening.frames.every(({ top }) => top === 0)).toBe(true);
-    expect(new Set(uncovering).size).toBeGreaterThan(2);
-    expect(Math.max(...uncovering)).toBeGreaterThan(height / 2);
-    expect(uncovering).toEqual([...uncovering].sort((a, b) => b - a));
-    expect(getComputedStyle(typeList()!).clipPath).toBe('none');
+    const [opening] = animations;
+    await opening.ready;
+    const openingCover = sampleCover(list, opening);
+    const uncovering = openingCover.map((cover) => cover[coveredEdge]);
+    expect(openingCover.map((cover) => cover[anchoredEdge])).toEqual([0, 0, 0]);
+    expect(new Set(uncovering).size).toBe(3);
+    expect(uncovering[0]).toBeGreaterThan(bounds.height / 2);
+    expect(uncovering).toEqual(descending(uncovering));
+    opening.finish();
+    expect(getComputedStyle(list).clipPath).toBe('none');
 
-    const closing = recordCover();
     await userEvent.keyboard('{Escape}');
+    await expect.poll(() => animations.length).toBe(2);
+    const closing = animations[1];
+    await closing.ready;
+    const closingCover = sampleCover(list, closing);
+    const covering = closingCover.map((cover) => cover[coveredEdge]);
+    expect(closingCover.map((cover) => cover[anchoredEdge])).toEqual([0, 0, 0]);
+    expect(new Set(covering).size).toBe(3);
+    expect(covering[2]).toBeGreaterThan(bounds.height / 2);
+    expect(covering).toEqual(ascending(covering));
+
+    closing.finish();
     await expect.poll(typeList).toBeNull();
-    closing.stop();
-
-    const covering = closing.frames.map(({ bottom }) => bottom);
-
-    expect(closing.frames.every(({ top }) => top === 0)).toBe(true);
-    expect(new Set(covering).size).toBeGreaterThan(2);
-    expect(Math.max(...covering)).toBeGreaterThan(height / 2);
-    expect(covering).toEqual([...covering].sort((a, b) => a - b));
-
     await expect.element(page.getByTestId('create-wp-modal')).toBeVisible();
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
   });
