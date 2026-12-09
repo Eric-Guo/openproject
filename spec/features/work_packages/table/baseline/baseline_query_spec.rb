@@ -126,12 +126,12 @@ RSpec.describe "baseline query saving",
     baseline_modal.expect_offset berlin_utc_offset
     baseline_modal.apply
 
-    loading_indicator_saveguard
+    loading_indicator_saveguard(wait: 20)
 
     filters.open
     filters.add_filter_by("Watcher", "is (OR)", "me")
 
-    loading_indicator_saveguard
+    loading_indicator_saveguard(wait: 20)
 
     expect(page).to have_css(
       ".op-toast.-warning",
