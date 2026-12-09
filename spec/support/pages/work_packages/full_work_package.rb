@@ -39,6 +39,10 @@ module Pages
       find_by_id("toolbar-items", wait: 20)
     end
 
+    def open_more_menu
+      within("#action-show-more-dropdown-menu", wait: 20) { super }
+    end
+
     def click_share_button
       within toolbar do
         find_button(accessible_name: "Share", wait: 10)
