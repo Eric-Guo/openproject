@@ -252,6 +252,9 @@ frontend:typecheck:
 frontend:units:
   extends: .frontend
   image: &playwright_image "mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble"
+  timeout: 90 minutes
+  variables:
+    NODE_VERSION: "26.13.1" # Preinstalled in the Playwright image.
   parallel:
     matrix:
       - BROWSER: [chromium, firefox, webkit]
@@ -266,7 +269,9 @@ frontend:units:
           # WebKit can suspend animation frames in parallel test pages until tests time out.
           # https://github.com/microsoft/playwright/issues/43989
           export VITEST_MAX_WORKERS=1
-          batches=2
+          # WebKit retains memory from removed spec iframes until the browser exits.
+          # https://github.com/microsoft/playwright/issues/44290
+          batches=6
           ;;
         firefox)
           # Firefox can exhaust CI memory between browser restarts even with one worker.
