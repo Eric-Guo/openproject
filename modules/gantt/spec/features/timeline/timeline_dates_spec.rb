@@ -127,13 +127,19 @@ RSpec.describe "Work package timeline date formatting",
            with_settings: { start_of_week: "7", first_week_of_year: "6" } do
     let(:current_user) { create(:admin) }
 
+    def week_label(week)
+      XPath.descendant(:div)[
+        XPath.attr(:class).contains_word("wp-timeline--header-element") & XPath.string.n.equals(week.to_s)
+      ]
+    end
+
     before do
       wp_timeline.expect_timeline!
     end
 
     it "shows english ISO dates" do
-      expect(page).to have_css(".wp-timeline--header-element", text: "01")
-      expect(page).to have_css(".wp-timeline--header-element", text: "02")
+      expect(page).to have_xpath(week_label("01"))
+      expect(page).to have_xpath(week_label("02"))
 
       # The last weekday determines whether there are 52 or 53 weeks
       # Only if the last day in the year is exactly the day before the day configured to be
@@ -145,8 +151,8 @@ RSpec.describe "Work package timeline date formatting",
                           53
                         end
 
-      expect(page).to have_css(".wp-timeline--header-element", text: number_of_weeks)
-      expect(page).to have_no_css(".wp-timeline--header-element", text: number_of_weeks + 1)
+      expect(page).to have_xpath(week_label(number_of_weeks))
+      expect(page).to have_no_xpath(week_label(number_of_weeks + 1))
 
       # expect moment to return week 01 for start date and due date
       expect_date_week work_package.start_date.iso8601, "01"
