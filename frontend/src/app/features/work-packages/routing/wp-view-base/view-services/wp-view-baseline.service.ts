@@ -89,15 +89,15 @@ export class WorkPackageViewBaselineService extends WorkPackageQueryStateService
   }
 
   public yesterdayDate():string {
-    return moment().subtract(1, 'days').format('YYYY-MM-DD');
+    return this.nowInUserTimezone().subtract(1, 'days').format('YYYY-MM-DD');
   }
 
   public lastMonthDate():string {
-    return moment().subtract(1, 'month').format('YYYY-MM-DD');
+    return this.nowInUserTimezone().subtract(1, 'month').format('YYYY-MM-DD');
   }
 
   public lastweekDate():string {
-    return moment().subtract(1, 'week').format('YYYY-MM-DD');
+    return this.nowInUserTimezone().subtract(1, 'week').format('YYYY-MM-DD');
   }
 
   requireNonWorkingDaysOfTwoYears() {
@@ -121,7 +121,7 @@ export class WorkPackageViewBaselineService extends WorkPackageQueryStateService
   }
 
   public lastWorkingDate():string {
-    const date = moment().subtract(1, 'days');
+    const date = this.nowInUserTimezone().subtract(1, 'days');
     while (true) {
       if (this.isNonWorkingDay(date) || this.weekdaysService.isNonWorkingDay(date)) {
         date.subtract(1, 'days');
@@ -162,5 +162,9 @@ export class WorkPackageViewBaselineService extends WorkPackageQueryStateService
 
   public get current():string[] {
     return this.lastUpdatedState.getValueOr([DEFAULT_TIMESTAMP]);
+  }
+
+  private nowInUserTimezone():Moment {
+    return moment.tz(this.timezoneService.userTimezone());
   }
 }
