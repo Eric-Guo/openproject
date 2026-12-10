@@ -2049,6 +2049,7 @@ describe('Sortable lists controller', () => {
     });
 
     it('clears a stale busy marker when the cached root reconnects after settling', async () => {
+      const hideProgressBar = vi.spyOn(TurboHelpers, 'hideProgressBar');
       const { root } = renderSelectableRoot({ collectionMoveUrl: '/batch/move' });
       await ctx.nextFrame();
       const settle = pendingFetch();
@@ -2057,7 +2058,7 @@ describe('Sortable lists controller', () => {
       root.remove();
       await ctx.nextFrame();
       settle(streamResponse(422));
-      await flushPromises();
+      await vi.waitFor(() => expect(hideProgressBar).toHaveBeenCalledOnce());
 
       expect(root).toHaveAttribute(busyAttribute);
 
