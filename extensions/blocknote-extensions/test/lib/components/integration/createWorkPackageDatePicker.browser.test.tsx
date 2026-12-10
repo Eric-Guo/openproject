@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { useState } from 'react';
 import { cleanup, render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
@@ -149,13 +149,25 @@ describe('the date picker of the create form', () => {
     });
 
     it('opens right below the field', async () => {
+      const style = document.createElement('style');
+      style.textContent = '.flatpickr-calendar.op-bn-create-wp-calendar.animate.open { animation-play-state: paused; }';
+      document.head.append(style);
+      onTestFinished(() => style.remove());
+
       const { input } = renderDateField('date', '2026-10-15');
       await openCalendar();
 
       const fieldBottom = input.element().getBoundingClientRect().bottom;
-      const calendarTop = calendar().element().getBoundingClientRect().top;
-      expect(calendarTop).toBeGreaterThanOrEqual(fieldBottom);
-      expect(calendarTop - fieldBottom).toBeLessThan(8);
+      const popup = calendar().element();
+      const [opening] = popup.getAnimations();
+      await opening.ready;
+      const openingGap = popup.getBoundingClientRect().top - fieldBottom;
+
+      opening.finish();
+      const settledGap = popup.getBoundingClientRect().top - fieldBottom;
+      expect(settledGap).toBeGreaterThanOrEqual(0);
+      expect(settledGap).toBeLessThan(8);
+      expect(openingGap).toBeCloseTo(settledGap);
     });
   });
 

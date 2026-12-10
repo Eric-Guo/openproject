@@ -128,6 +128,10 @@ const calendarRadius = '5px';
 const calendarDayOff = 'var(--bgColor-disabled, var(--op-create-wp-neutral-hover))';
 const calendarChecked = 'var(--control-checked-color, var(--bgColor-accent-emphasis, #0969da))';
 const calendarCheckedHover = 'var(--control-checked-color--major2, var(--fgColor-accent, #0550ae))';
+const calendarFadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
 
 export const CalendarStyles = createGlobalStyle`
   ${flatpickrStyles}
@@ -143,6 +147,10 @@ export const CalendarStyles = createGlobalStyle`
     color: ${textColor};
     font-family: inherit;
     font-size: 0.75rem;
+
+    &.animate.open {
+      animation-name: ${calendarFadeIn};
+    }
 
     &::before, &::after {
       display: none;
