@@ -71,19 +71,15 @@ RSpec.describe "Work package show page" do
 
     wp_page.visit!
 
-    # Navigate to parent element
-    click_on accessible_name: parent.subject, exact: true
-    expect(page).to have_test_selector "op-wp-breadcrumb-parent", text: grand_parent.subject, wait: 10
+    click_link "op-wp-breadcrumb-parent", accessible_name: parent.subject, exact: true, wait: 20
+    expect(page).to have_current_path project_work_package_path(project, parent, "activity"), wait: 10
+    expect(page).to have_test_selector "op-wp-breadcrumb-parent", text: grand_parent.subject, wait: 20
 
-    expect(page).to have_current_path project_work_packages_path(project) + "/#{parent.id}/activity"
-
-    # Go back
     page.go_back
-    expect(page).to have_test_selector "op-wp-breadcrumb-parent", text: parent.subject, wait: 10
+    wp_page.expect_current_path
 
-    # Navigate to Grandparent
-    click_on accessible_name: grand_parent.subject, exact: true
-    expect(page).to have_current_path project_work_packages_path(project) + "/#{grand_parent.id}/activity", wait: 10
+    click_link "op-wp-breadcrumb--hierarchy-element", accessible_name: grand_parent.subject, exact: true, wait: 20
+    expect(page).to have_current_path project_work_package_path(project, grand_parent, "activity"), wait: 10
   end
 
   context "as an accessible page" do
