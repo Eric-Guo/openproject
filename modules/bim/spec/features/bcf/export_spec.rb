@@ -75,7 +75,9 @@ RSpec.describe "bcf export", :js,
 
   def export_into_bcf_extractor
     DownloadList.clear
-    page.find(".export-bcf-button").click
+    page.document.synchronize(10) do
+      page.find("a.export-bcf-button[href]").click
+    end
 
     # Expect to get a response regarding queuing
     expect(page).to have_text(I18n.t("job_status_dialog.generic_messages.in_queue"),
@@ -98,7 +100,7 @@ RSpec.describe "bcf export", :js,
   end
 
   it "can export the open and closed BCF issues (Regression #30953)" do
-    model_page.visit!
+    model_page.visit_and_wait_until_finished_loading!
     wp_cards.expect_work_package_listed(open_work_package)
     wp_cards.expect_work_package_not_listed(closed_work_package)
     filters.expect_filter_count(1)
@@ -108,7 +110,7 @@ RSpec.describe "bcf export", :js,
     expect(extractor_list.length).to eq(1)
     expect(extractor_list.first[:title]).to eq("Open WP")
 
-    model_page.visit!
+    model_page.visit_and_wait_until_finished_loading!
     # Change the query to show all statuses
     filters.open
     filters.remove_filter("status")
