@@ -133,10 +133,11 @@ RSpec.describe "Work Package table hierarchy and sorting", :js do
     hierarchy.expect_hierarchy_at(wp_root)
     hierarchy.expect_leaf_at(wp_child1, wp_child2, wp_child3)
 
+    row_before_edit = wp_table.row(wp_child3)
     subject = wp_table.edit_field(wp_child3, :subject)
     subject.update "First edit"
     wp_table.expect_and_dismiss_toaster message: "Successful update."
-    wp_table.expect_work_package_with_attributes(wp_child3, subject: "First edit")
+    expect(wp_table.treegrid).to have_selector(:row, "First edit", wait: 20) { |row| row != row_before_edit }
     wp_table.expect_focus_on_cell(wp_child3, :subject)
 
     wp_table.press_keys(%i[shift alt f10])
