@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { TestBed } from '@angular/core/testing';
 import { BehaviorSubject, ReplaySubject } from 'rxjs';
-import { fireEvent, waitFor, within } from '@testing-library/dom';
+import { fireEvent, within } from '@testing-library/dom';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -210,13 +210,15 @@ describe('Notification template contracts', () => {
     expect(notPrevented).toBe(true);
   });
 
-  it.each(['Enter', ' '])('opens the selected work-package details on %s without marking records read', async (key) => {
+  it.each(['Enter', ' '])('opens the selected work-package details on %s without marking records read', (key) => {
     const { fixture, openSplitScreen, markAsRead } = entry();
     const row = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.op-ian-item--row')!;
 
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const notPrevented = fireEvent.keyDown(row, { key });
+    vi.runOnlyPendingTimers();
 
-    await waitFor(() => expect(openSplitScreen).toHaveBeenCalledExactlyOnceWith('DEMO-42', 'activity'));
+    expect(openSplitScreen).toHaveBeenCalledExactlyOnceWith('DEMO-42', 'activity');
     expect(notPrevented).toBe(false);
     expect(markAsRead).not.toHaveBeenCalled();
   });
