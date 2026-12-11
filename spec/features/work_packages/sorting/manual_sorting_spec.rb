@@ -569,7 +569,7 @@ RSpec.describe "Manual sorting of WP table", :js, :selenium do
       JS
 
       wp_table.drag_and_drop_work_package from: 0, to: 2
-      loading_indicator_saveguard
+      expect(page).to have_current_path(/query_id=\d+/, wait: 20)
 
       probe = page.evaluate_script(<<~JS)
         (() => { window.opDndProbeObserver.disconnect(); delete window.opDndProbeObserver;
@@ -585,7 +585,7 @@ RSpec.describe "Manual sorting of WP table", :js, :selenium do
       # Drop settled: marker gone, collapsed selection persists
       expect(page).to have_no_css(".wp-table--row[data-dragging]")
       expect(page).to have_css(".wp-table--row.-checked", count: 1)
-      expect(find(".wp-table--row.-checked")["data-work-package-id"]).to eq(work_package1.id.to_s)
+      expect(page).to have_css("#{wp_table.row_selector(work_package1)}.-checked")
     end
 
     it "saves the changed order in a previously saved query" do
