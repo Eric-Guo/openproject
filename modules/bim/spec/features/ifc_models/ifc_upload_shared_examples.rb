@@ -49,7 +49,7 @@ RSpec.shared_examples "can upload an IFC file" do
 
       click_on "Create"
 
-      expect(page).to have_text("Upload succeeded")
+      expect_flash(message: I18n.t("ifc_models.flash_messages.upload_successful"))
 
       expect(Attachment.count).to eq 1
       expect(Attachment.first[:file]).to eq model_name
