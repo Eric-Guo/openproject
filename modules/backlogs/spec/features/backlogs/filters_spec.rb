@@ -97,16 +97,11 @@ RSpec.describe "Backlog quick search and advanced filters", :js do
   end
 
   it "shows the loading spinner while the subject quick search is in flight" do
-    visit backlogs_page.path
-
     backlogs_page.expect_no_loading_spinner
 
-    # Not using `apply_subject_filter`, as it waits for the network to go
-    # idle, which would hide the very state under test here.
-    expand_sub_header_search("Search work packages by subject")
-    fill_in "Search work packages by subject", with: "Needle"
-
-    backlogs_page.expect_loading_spinner
+    backlogs_page.expect_loading_spinner do
+      backlogs_page.apply_subject_filter("Needle", wait: false)
+    end
   end
 
   it "narrows the listings when an advanced filter is applied" do
