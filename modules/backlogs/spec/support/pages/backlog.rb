@@ -645,16 +645,10 @@ module Pages
       expect_turbo_frame_not_reloaded("backlogs_container", wait:)
     end
 
-    def expect_loading_skeleton
-      hold_requests(path, headers: { "Turbo-Frame" => "backlogs_container" }) do |held|
-        yield
-
-        request = held.pop(timeout: Capybara.default_max_wait_time)
-        expect(request).to be_present, "Expected a request for the backlogs container"
+    def expect_loading_skeleton(&action)
+      with_pending_backlogs_request(action) do
         expect(page).to have_test_selector("op-backlogs-skeleton")
         expect(page).to have_no_css("#global-loading-indicator", visible: :visible)
-      ensure
-        request&.continue
       end
 
       expect_no_loading_skeleton
@@ -665,9 +659,11 @@ module Pages
       expect(page).to have_no_css("#global-loading-indicator", visible: :visible)
     end
 
-    def expect_loading_spinner
-      expect(page).to have_css("turbo-frame#backlogs_container[busy]")
-      expect(page).to have_css("#global-loading-indicator", visible: :visible)
+    def expect_loading_spinner(&action)
+      with_pending_backlogs_request(action) do
+        expect(page).to have_css("turbo-frame#backlogs_container[busy]")
+        expect(page).to have_css("#global-loading-indicator", visible: :visible)
+      end
 
       expect_no_loading_spinner
     end
@@ -1094,10 +1090,10 @@ module Pages
       wait_for_network_idle
     end
 
-    def apply_subject_filter(text)
+    def apply_subject_filter(text, wait: true)
       expand_sub_header_search("Search work packages by subject")
       fill_in "Search work packages by subject", with: text
-      wait_for_network_idle
+      wait_for_network_idle if wait
     end
 
     def clear_subject_filter
@@ -1425,6 +1421,18 @@ module Pages
     end
 
     private
+
+    def with_pending_backlogs_request(action)
+      hold_requests(path, headers: { "Turbo-Frame" => "backlogs_container" }) do |held|
+        action.call
+
+        request = held.pop(timeout: Capybara.default_max_wait_time)
+        expect(request).to be_present, "Expected a request for the backlogs container"
+        yield
+      ensure
+        request&.continue
+      end
+    end
 
     def expect_left_backlogs
       expect(page).to have_current_path(project_backlogs_sprints_path(project))
