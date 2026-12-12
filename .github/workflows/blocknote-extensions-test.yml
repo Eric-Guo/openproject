@@ -24,20 +24,23 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: extensions/blocknote-extensions/package.json
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.22.1'
           package-manager-cache: false
-          cache: npm
-          cache-dependency-path: extensions/blocknote-extensions/package-lock.json
+          cache: pnpm
+          cache-dependency-path: extensions/blocknote-extensions/pnpm-lock.yaml
 
       - name: Install Dependencies
-        id: npm-ci
-        run: npm ci
+        id: pnpm-install
+        run: pnpm install --frozen-lockfile
 
       - name: lint
-        id: npm-lint
-        run: npm run lint
+        id: pnpm-lint
+        run: pnpm run lint
 
   tests:
     name: Unit and browser tests
@@ -49,24 +52,27 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: extensions/blocknote-extensions/package.json
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.22.1'
           package-manager-cache: false
-          cache: npm
-          cache-dependency-path: extensions/blocknote-extensions/package-lock.json
+          cache: pnpm
+          cache-dependency-path: extensions/blocknote-extensions/pnpm-lock.yaml
 
       - name: Install Dependencies
-        id: npm-ci
-        run: npm ci
+        id: pnpm-install
+        run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Browsers
         id: install-playwright
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: build
-        id: npm-build
-        run: npm run build
+        id: pnpm-build
+        run: pnpm run build
 
       - name: verify ESM bundle has no raw require of externals
         id: verify-bundle
@@ -80,5 +86,5 @@ jobs:
           fi
 
       - name: run tests
-        id: npm-test
-        run: CI=1 npm test
+        id: pnpm-test
+        run: CI=1 pnpm test

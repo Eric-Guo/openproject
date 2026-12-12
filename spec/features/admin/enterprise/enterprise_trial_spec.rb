@@ -32,6 +32,8 @@ require "spec_helper"
 RSpec.describe "Enterprise trial management",
                :js,
                :webmock, with_ee: false do
+  include_context "with a stubbed Chargebee script"
+
   let(:admin) { create(:admin) }
 
   let(:trial_id) { "1b6486b4-5a30-4042-8714-99d7c8e6b637" }

@@ -1,7 +1,8 @@
 ## Commands
-- run (all) tests: `npm run test` (uses vitest)
-- build: `npm run build` (uses vite)
-- lint & format: `npm run lint` (uses eslint)
+- install dependencies: `pnpm install --frozen-lockfile`
+- run (all) tests: `pnpm test` (uses vitest)
+- build: `pnpm run build` (uses vite)
+- lint & format: `pnpm run lint` (uses eslint)
 Don't try to use prettier!
 
 ## Pull requests and commits
