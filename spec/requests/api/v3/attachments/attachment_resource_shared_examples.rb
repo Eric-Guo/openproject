@@ -346,9 +346,8 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
         }
       end
 
-      it_behaves_like "constraint violation" do
-        let(:message) { "The content type of the file cannot be blank" }
-      end
+      it_behaves_like "format error",
+                      "Invalid format for property 'file': Expected format like 'file upload with a filename'"
     end
 
     context "metadata section is no valid JSON" do
