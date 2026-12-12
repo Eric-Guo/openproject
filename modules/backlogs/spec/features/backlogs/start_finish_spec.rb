@@ -145,9 +145,9 @@ RSpec.describe "Start and finish sprints", :js do
     let!(:task_board) { create(:board_grid_with_query, project:, linked: first_sprint) }
 
     it "completes the sprint and returns to the backlog" do
-      planning_page.click_complete_sprint_button(first_sprint)
-
-      planning_page.expect_loading_skeleton
+      planning_page.expect_loading_skeleton do
+        planning_page.click_complete_sprint_button(first_sprint)
+      end
 
       planning_page.expect_current_path
       expect_and_dismiss_flash type: :success, message: "The sprint was completed."

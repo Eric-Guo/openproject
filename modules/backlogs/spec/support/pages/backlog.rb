@@ -646,8 +646,16 @@ module Pages
     end
 
     def expect_loading_skeleton
-      expect(page).to have_test_selector("op-backlogs-skeleton")
-      expect(page).to have_no_css("#global-loading-indicator", visible: :visible)
+      hold_requests(path, headers: { "Turbo-Frame" => "backlogs_container" }) do |held|
+        yield
+
+        request = held.pop(timeout: Capybara.default_max_wait_time)
+        expect(request).to be_present, "Expected a request for the backlogs container"
+        expect(page).to have_test_selector("op-backlogs-skeleton")
+        expect(page).to have_no_css("#global-loading-indicator", visible: :visible)
+      ensure
+        request&.continue
+      end
 
       expect_no_loading_skeleton
     end
