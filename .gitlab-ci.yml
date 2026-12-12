@@ -297,7 +297,7 @@ blocknote:
   extends: .node
   image: *playwright_image
   variables:
-    PLAYWRIGHT_VERSION: "1.64.1"
+    PLAYWRIGHT_VERSION: "1.65.1"
   script:
     - cd extensions/blocknote-extensions
     - npm ci
