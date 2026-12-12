@@ -107,7 +107,7 @@ module Pages
     private
 
     def container
-      find(".work-packages--show-view")
+      find(".work-packages--show-view", wait: 20)
     end
 
     def path(tab = "activity")
