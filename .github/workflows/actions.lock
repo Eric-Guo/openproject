@@ -9,9 +9,11 @@ workflows:
     '.github/workflows/blocknote-extensions-publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/blocknote-extensions-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/brakeman-scan-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.0'
@@ -175,6 +177,11 @@ dependencies:
         commit: 'sha1-72711239e8f309a29f078b90bd269af6c7db3f70'
         owner_id: 3832785
         repo_id: 808169102
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
+        owner_id: 21320719
+        repo_id: 262289747
     'pullpreview/action@v6.2.1':
         ref: 'v6.2.1'
         commit: 'sha1-7ef9914ea29854d3e9cd60a0cec35ce3f060855a'

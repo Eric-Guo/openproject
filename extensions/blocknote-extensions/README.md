@@ -6,8 +6,8 @@
 
 This repo is split into two parts:
 
-- The library itself, which is located in the `/lib` folder and can be built and packaged with `npm run build`.
-- A demo app, which is located in the `src/App.tsx` file and can be run locally with `npm run dev`.
+- The library itself, which is located in the `/lib` folder and can be built and packaged with `pnpm run build`.
+- A demo app, which is located in the `src/App.tsx` file and can be run locally with `pnpm run dev`.
 
 ## Usage
 
@@ -127,7 +127,8 @@ return (
 There's a working example in the [src/App.tsx](src/App.tsx) in this repository. You can test it locally by running:
 
 ```sh
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Which will start a vite server with a BlockNote editor instance including the available extensions.
@@ -151,7 +152,7 @@ Step 1: Copy `.env.example` to `.env` and fill in:
 
 Step 2: Enable CORS and add the dev origin (`http://localhost:5173`) at `https://openproject.local/admin/settings/api`.
 
-Step 3: Start the development server — `npm run dev`.
+Step 3: Start the development server with `pnpm run dev`.
 
 ## Components in this library
 
@@ -166,17 +167,17 @@ Step 3: Start the development server — `npm run dev`.
 To build the library and generate types and source maps. This will update the `dist` folder.
 
 ```sh
-npm run build
+pnpm run build
 ```
 
 To develop with OpenProject locally
 
 ```sh
-npm run build
-npm pack
+pnpm run build
+pnpm pack
 cp openproject-blocknote-extensions-*.tgz ../../frontend
 cd ../../frontend
-npm i ./openproject-blocknote-extensions-<VERSION>.tgz
+pnpm add ./openproject-blocknote-extensions-<VERSION>.tgz
 ```
 
 This should make sure that the package is available for OpenProject even if running on a container.
@@ -191,7 +192,7 @@ added on release. As no two pull requests share a file, entries never conflict.
 
 ### Releases
 
-Bump `version` in _package.json_ and run `npm run changelog`, which moves the entries from
+Bump `version` in _package.json_ and run `pnpm run changelog`, which moves the entries from
 _changelog/unreleased_ into a section for that version in _CHANGELOG.md_. Then merge to
 `release-blocknote-extensions`. The
 [publish workflow](../../.github/workflows/blocknote-extensions-publish.yml)

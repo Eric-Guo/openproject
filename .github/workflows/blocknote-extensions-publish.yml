@@ -47,13 +47,18 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - uses: pnpm/action-setup@v6.1.1
+        if: steps.check.outputs.publish == 'true'
+        with:
+          package_json_file: extensions/blocknote-extensions/package.json
+
       - name: Install Dependencies
         if: steps.check.outputs.publish == 'true'
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: build
         if: steps.check.outputs.publish == 'true'
-        run: npm run build
+        run: pnpm run build
 
       - name: publish
         if: steps.check.outputs.publish == 'true'

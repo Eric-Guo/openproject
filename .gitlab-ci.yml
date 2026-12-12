@@ -300,9 +300,9 @@ blocknote:
     PLAYWRIGHT_VERSION: "1.65.1"
   script:
     - cd extensions/blocknote-extensions
-    - npm ci
+    - pnpm install --frozen-lockfile
     - test "$(node -p 'require("playwright/package.json").version')" = "$PLAYWRIGHT_VERSION"
-    - npm run build
+    - pnpm run build
     - |
       node --input-type=module <<'JS'
       import { readFileSync } from 'node:fs';
@@ -314,9 +314,9 @@ blocknote:
         }
       }
       JS
-    - npm run test:unit
-    - npm run test:browser -- --maxWorkers=2
-    - npm run lint
+    - pnpm run test:unit
+    - pnpm run test:browser --maxWorkers=2
+    - pnpm run lint
 
 hocuspocus:
   extends: .node

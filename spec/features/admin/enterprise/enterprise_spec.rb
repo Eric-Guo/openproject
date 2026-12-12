@@ -37,6 +37,8 @@ RSpec.describe "Enterprise token", :js do
   let(:enterprise_tokens_page) { Pages::Admin::EnterpriseTokens::Index.new }
 
   describe "EnterpriseToken management" do
+    include_context "with a stubbed Chargebee script"
+
     before do
       login_as admin
       enterprise_tokens_page.visit!
