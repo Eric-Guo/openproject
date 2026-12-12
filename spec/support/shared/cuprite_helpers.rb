@@ -60,17 +60,18 @@ def warn_about_cuprite_helper_misuse(method_name)
   warn "#{method_name} used in spec not using cuprite (#{cause})"
 end
 
-# Holds the first browser request to `path` until the block continues it.
+# Holds the first browser request matching `path` and `headers` until the block continues it.
 # Yields a queue; `held.pop(timeout: ...)` returns the Ferrum request, and
 # `request.continue` releases it. Requests still queued when the block
 # ends are continued.
-def hold_requests(path)
+def hold_requests(path, headers: {})
+  headers = headers.transform_keys(&:downcase)
   held = Queue.new
   holding = Concurrent::AtomicBoolean.new(true)
   begin
     browser = page.driver.browser
     browser.network.intercept
-    browser.on(:request) { |request| hold_or_continue(request, path, holding, held) }
+    browser.on(:request) { |request| hold_or_continue(request, path, headers, holding, held) }
     yield held
   ensure
     holding.make_false
@@ -78,8 +79,8 @@ def hold_requests(path)
   end
 end
 
-def hold_or_continue(request, path, holding, held)
-  if holding.true? && URI(request.url).path == path
+def hold_or_continue(request, path, headers, holding, held)
+  if holding.true? && URI(request.url).path == path && headers <= request.headers.transform_keys(&:downcase)
     holding.make_false
     held << request
   else

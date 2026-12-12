@@ -50,12 +50,12 @@ RSpec.describe "Backlog bucket creation", :js do
     backlogs_page.visit!
     backlogs_page.open_create_bucket_dialog
 
-    within_dialog "New backlog bucket" do
-      fill_in "Name", with: "Discovery work"
-      click_on "Create"
+    backlogs_page.expect_loading_skeleton do
+      within_dialog "New backlog bucket" do
+        fill_in "Name", with: "Discovery work"
+        click_on "Create"
+      end
     end
-
-    backlogs_page.expect_loading_skeleton
 
     expect_and_dismiss_flash type: :success, exact_message: "Successful creation."
     backlogs_page.expect_bucket_names_in_order("Discovery work")

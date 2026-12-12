@@ -77,15 +77,15 @@ RSpec.describe "Create", :js do
 
       planning_page.open_create_sprint_dialog
 
-      within_dialog "New sprint" do
-        page.fill_in "Sprint name", with: "Created sprint"
-        page.fill_in "Start date", with: start_date_fmt
-        page.fill_in "Finish date", with: finish_date_fmt
+      planning_page.expect_loading_skeleton do
+        within_dialog "New sprint" do
+          page.fill_in "Sprint name", with: "Created sprint"
+          page.fill_in "Start date", with: start_date_fmt
+          page.fill_in "Finish date", with: finish_date_fmt
 
-        click_on "Create"
+          click_on "Create"
+        end
       end
-
-      planning_page.expect_loading_skeleton
 
       expect_and_dismiss_flash(exact_message: "Successful creation.")
       planning_page.expect_sprint_names_in_order(initial_sprint.name, "Created sprint")
