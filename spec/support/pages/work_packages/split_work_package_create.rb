@@ -39,7 +39,7 @@ module Pages
     end
 
     def container
-      find(".work-packages--new")
+      find(".work-packages--new", wait: 20)
     end
 
     private
