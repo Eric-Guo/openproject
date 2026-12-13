@@ -64,23 +64,25 @@ RSpec.describe WorkPackages::Reminder::ModalBodyComponent, type: :component do
     end
   end
 
-  describe "Date presets" do
+  describe "Date presets",
+           freeze_time: Time.utc(2026, 12, 13, 16, 1),
+           with_settings: { user_default_timezone: "Asia/Shanghai" } do
     let(:reminder) { Reminder.new }
 
-    shared_examples "Date field with preset value" do |preset_key, preset_value|
+    shared_examples "Date field with preset value" do |preset_key, expected_date|
       context "when the preset is #{preset_key}" do
         let(:preset) { preset_key }
 
-        it "renders the Date field with value #{preset_key}: #{preset_value.to_date}" do
-          expect(page).to have_field("Date", with: preset_value.to_date)
+        it "renders the Date field with the preset date" do
+          expect(page).to have_field("Date", with: expected_date)
         end
       end
     end
 
-    it_behaves_like "Date field with preset value", "tomorrow", 1.day.from_now
-    it_behaves_like "Date field with preset value", "three_days", 3.days.from_now
-    it_behaves_like "Date field with preset value", "week", 7.days.from_now
-    it_behaves_like "Date field with preset value", "month", 1.month.from_now
+    it_behaves_like "Date field with preset value", "tomorrow", "2026-12-15"
+    it_behaves_like "Date field with preset value", "three_days", "2026-12-17"
+    it_behaves_like "Date field with preset value", "week", "2026-12-21"
+    it_behaves_like "Date field with preset value", "month", "2027-01-14"
 
     context "when the preset is custom" do
       let(:preset) { "custom" }
