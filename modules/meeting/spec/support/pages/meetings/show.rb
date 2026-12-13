@@ -318,17 +318,15 @@ module Pages::Meetings
     end
 
     def select_outcome_action(action)
-      overlay = page.document.synchronize(10) do
+      page.document.synchronize(10) do
         button = page.find(
           "action-menu[data-ready='true'] [data-test-selector='op-meeting-outcome-actions']",
           wait: 0
         )
         overlay_selector = "##{button['popovertarget']}:popover-open"
         button.click unless page.has_selector?(overlay_selector, visible: :all, wait: 0)
-        page.find(overlay_selector, visible: :all, wait: 0)
+        page.find("#{overlay_selector} [role='menuitem']", text: action, wait: 0).click
       end
-
-      overlay.find("[role='menuitem']", text: action).click
     end
 
     def expect_no_outcome_actions
