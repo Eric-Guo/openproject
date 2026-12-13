@@ -144,12 +144,12 @@ describe('OpTypesContextMenuDirective', () => {
 
   it('closes when clicked while open', async () => {
     await openedMenu();
-    expect(button()).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'true'));
 
     await userEvent.click(button());
-    await settle();
 
-    expect(button()).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'false'));
+    expect(menus()).toHaveLength(0);
   });
 
   it('opens nothing when the button is aria-disabled', async () => {
