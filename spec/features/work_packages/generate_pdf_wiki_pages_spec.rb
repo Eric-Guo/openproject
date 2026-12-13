@@ -95,9 +95,9 @@ RSpec.describe "Work package generate PDF dialog, wiki pages", :js do
     variant.save!
 
     login_as(user)
-    Pages::FullWorkPackage.new(work_package).visit!
-    click_on accessible_name: "More", exact: true
-    click_link_or_button "Generate PDF"
+    work_package_page = Pages::FullWorkPackage.new(work_package)
+    work_package_page.visit!
+    work_package_page.select_from_context_menu("Generate PDF")
     wait_for_size_animation_completion("##{WorkPackages::Exports::Generate::ModalDialogComponent::MODAL_ID}")
     select I18n.t("pdf_generator.template_artefact.label"), from: "template"
   end
