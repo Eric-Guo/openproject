@@ -50,7 +50,6 @@ class Storages::FileLinks::CreateContract < ModelContract
   validate :validate_storage_presence
   validate :validate_user_allowed_to_manage
   validate :validate_project_storage_link
-  validate :check_for_enterprise_token_requirements
 
   private
 
@@ -80,11 +79,5 @@ class Storages::FileLinks::CreateContract < ModelContract
     return if model.container.nil? || model.project.storages.include?(model.storage)
 
     errors.add(:storage, :not_linked_to_project)
-  end
-
-  def check_for_enterprise_token_requirements
-    if model.storage && !model.storage.allowed_by_enterprise_token?
-      errors.add(:base, I18n.t("api_v3.errors.code_500_missing_enterprise_token"))
-    end
   end
 end

@@ -50,22 +50,6 @@ RSpec.describe CustomStylesHelper do
     context "CustomStyle present" do
       let(:current_theme) { build_stubbed(:custom_style) }
 
-      context "without EE", with_ee: false do
-        context "no BIM edition" do
-          it "is falsey" do
-            expect(subject).to be_falsey
-          end
-        end
-
-        context "BIM edition" do
-          let(:bim_edition?) { true }
-
-          it "is truthy" do
-            expect(subject).to be_truthy
-          end
-        end
-      end
-
       context "with EE", with_ee: %i[define_custom_style] do
         context "no BIM edition" do
           it "is truthy" do
@@ -96,12 +80,6 @@ RSpec.describe CustomStylesHelper do
 
       before do
         allow(current_theme).to receive_messages(favicon: true, touch_icon: true)
-      end
-
-      context "without EE", with_ee: false do
-        it "is falsey" do
-          expect(subject).to be_falsey
-        end
       end
 
       context "with EE", with_ee: %i[define_custom_style] do
@@ -152,14 +130,6 @@ RSpec.describe CustomStylesHelper do
 
       it "hides the mobile logo only where the custom desktop logo is used" do
         expect(helper.mobile_logo_modes).to eq(%i[light light_high_contrast])
-      end
-    end
-
-    context "with a stored dark desktop logo but without EE", with_ee: false do
-      let(:current_theme) { build(:custom_style_with_logo_dark) }
-
-      it "ignores the stored logo and keeps the default mobile logo in every mode" do
-        expect(helper.mobile_logo_modes).to eq(%i[light light_high_contrast dark])
       end
     end
   end

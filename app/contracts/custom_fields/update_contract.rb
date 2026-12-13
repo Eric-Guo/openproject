@@ -29,8 +29,6 @@
 
 module CustomFields
   class UpdateContract < BaseContract
-    include CustomFields::EnterpriseGuard
-
     validate :unique_job, if: -> { model.field_format_calculated_value? }
 
     private

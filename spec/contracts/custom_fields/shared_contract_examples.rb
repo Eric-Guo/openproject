@@ -99,10 +99,6 @@ RSpec.shared_examples_for "custom_field contract" do
     let(:custom_field_is_required) { false }
     let(:custom_field_formula) { "1 + 1" }
 
-    context "without calculated_values enterprise feature", with_ee: %i[] do
-      it_behaves_like "contract is invalid", base: :error_enterprise_only
-    end
-
     context "with calculated_values enterprise feature" do
       it_behaves_like "contract is valid"
     end
@@ -139,30 +135,10 @@ RSpec.shared_examples_for "custom_field contract" do
       it_behaves_like "contract is valid"
     end
 
-    context "when enabling them while the enterprise plan does not include project-specific values", with_ee: false do
-      let(:custom_field_project_specific_value_restriction) { nil }
-
-      before do
-        custom_field.project_specific_value_restriction = "allow"
-      end
-
-      it_behaves_like "contract is invalid", project_specific_value_restriction: :error_enterprise_only
-    end
-
     context "when blocking values", with_ee: %i[project_specific_list_values] do
       let(:custom_field_project_specific_value_restriction) { "block" }
 
       it_behaves_like "contract is valid"
-    end
-
-    context "when blocking values while the enterprise plan does not include project-specific values", with_ee: false do
-      let(:custom_field_project_specific_value_restriction) { nil }
-
-      before do
-        custom_field.project_specific_value_restriction = "block"
-      end
-
-      it_behaves_like "contract is invalid", project_specific_value_restriction: :error_enterprise_only
     end
 
     context "for a format without selectable values" do

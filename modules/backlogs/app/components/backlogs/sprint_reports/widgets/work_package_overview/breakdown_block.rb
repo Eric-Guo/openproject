@@ -64,7 +64,7 @@ module Backlogs
           private
 
           def render_show_all?
-            EnterpriseToken.allows_to?(:baseline_comparison)
+            true
           end
         end
       end

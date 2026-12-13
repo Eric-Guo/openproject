@@ -29,9 +29,6 @@
 
 module PlaceholderUsers
   class CreateContract < BaseContract
-    include RequiresEnterpriseGuard
-    self.enterprise_action = :placeholder_users
-
     attribute :type
 
     validate :type_is_placeholder_user

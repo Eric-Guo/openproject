@@ -44,10 +44,6 @@ module Storages
       super + %i[tenant_id drive_id]
     end
 
-    def self.allowed_by_enterprise_token?
-      true
-    end
-
     def configuration_checks
       {
         storage_oauth_client_configured: oauth_client.present?,

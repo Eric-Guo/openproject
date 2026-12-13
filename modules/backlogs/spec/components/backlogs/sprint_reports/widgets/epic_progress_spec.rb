@@ -57,12 +57,6 @@ RSpec.describe Backlogs::SprintReports::Widgets::EpicProgress, type: :component,
     end
   end
 
-  context "when the enterprise token does not allow the sprint report pro widgets", with_ee: [] do
-    it "renders nothing" do
-      expect(rendered_component.to_s).to be_empty
-    end
-  end
-
   context "when the sprint never received a work package" do
     it "renders a blankslate instead of epic cards" do
       expect(rendered_component).to have_text("Epic progress")

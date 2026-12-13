@@ -57,10 +57,6 @@ RSpec.describe API::V3::WorkPackages::Schema::WorkPackageSchemaRepresenter, with
 
       it { is_expected.not_to have_json_path("allocatedTime") }
     end
-
-    context "without an enterprise token", with_ee: false do
-      it { is_expected.not_to have_json_path("allocatedTime") }
-    end
   end
 
   describe "allocatedPrincipals" do

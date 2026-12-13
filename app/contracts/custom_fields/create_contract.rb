@@ -28,7 +28,5 @@
 #++
 
 module CustomFields
-  class CreateContract < BaseContract
-    include CustomFields::EnterpriseGuard
-  end
+  class CreateContract < BaseContract; end
 end

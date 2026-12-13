@@ -197,8 +197,7 @@ module OpenProject::ResourceManagement
 
       ::WorkPackage::Exports::Attributes
         .add_attribute_visibility_check(:allocated_time, :allocated_principals) do |work_package|
-          EnterpriseToken.allows_to?(:resource_management) &&
-            User.current.allowed_in_project?(:view_resource_planners, work_package.project)
+          User.current.allowed_in_project?(:view_resource_planners, work_package.project)
         end
 
       ::TypeVariant.add_default_mapping(:estimates_and_progress, :allocated_time, :allocated_principals)
@@ -217,8 +216,7 @@ module OpenProject::ResourceManagement
     extend_api_response(:v3, :work_packages, :work_package) do
       link :allocateResource,
            cache_if: -> {
-             EnterpriseToken.allows_to?(:resource_management) &&
-               current_user.allowed_in_project?(:allocate_user_resources, represented.project)
+             current_user.allowed_in_project?(:allocate_user_resources, represented.project)
            } do
         next if represented.new_record? || represented.project.nil?
 
@@ -268,15 +266,13 @@ module OpenProject::ResourceManagement
       end
 
       send(:define_method, :resource_allocations_visible?) do
-        EnterpriseToken.allows_to?(:resource_management) &&
-          current_user.allowed_in_project?(:view_resource_planners, represented.project)
+        current_user.allowed_in_project?(:view_resource_planners, represented.project)
       end
     end
 
     extend_api_response(:v3, :work_packages, :schema, :work_package_schema) do
       resource_allocations_visible = ->(*) {
-        EnterpriseToken.allows_to?(:resource_management) &&
-          current_user.allowed_in_project?(:view_resource_planners, represented.project)
+        current_user.allowed_in_project?(:view_resource_planners, represented.project)
       }
 
       schema :allocated_time,

@@ -73,9 +73,6 @@ module CustomFields
 
       if type != "WorkPackageCustomField" || %w[list hierarchy weighted_item_list].exclude?(field_format)
         errors.add(:project_specific_value_restriction, :not_supported)
-      elsif model.project_specific_value_restriction_changed? && !EnterpriseToken.allows_to?(:project_specific_list_values)
-        errors.add(:project_specific_value_restriction, :error_enterprise_only,
-                   action: I18n.t("ee.features.project_specific_list_values"))
       end
     end
 

@@ -34,8 +34,6 @@ module ::ResourceManagement
 
     helper ResourceManagement::PlannerRoutes
 
-    before_action :ensure_resource_management_licensed
-
     # Loads `@project` from `:project_id` and authorizes a controller whose
     # actions serve a planner both inside a project and globally.
     #
@@ -61,13 +59,6 @@ module ::ResourceManagement
     end
 
     private
-
-    # Named (rather than the `guard_enterprise_feature` macro) so individual
-    # actions can opt out via `skip_before_action` — the planners index renders
-    # an upsell banner instead of a 403 when the feature is not licensed.
-    def ensure_resource_management_licensed
-      perform_enterprise_feature_guard(:resource_management)
-    end
 
     def find_resource_planner(param_key = :resource_planner_id)
       @resource_planner = ResourcePlanner

@@ -19,7 +19,6 @@
         scheme: :primary,
         leading_icon: :sync,
         data: { turbo_method: :post },
-        disabled: !EnterpriseToken.allows_to?(:ldap_groups),
         label: t("ldap_departments.label_synchronize")
       ) do
         t("ldap_departments.label_synchronize")
@@ -34,8 +33,6 @@
         t(:button_edit)
       end
     end %>
-
-<%= render EnterpriseEdition::BannerComponent.new(:ldap_groups, variant: :inline, i18n_scope: "ee.upsell.ldap_departments") %>
 
 <%= render(Primer::Alpha::Layout.new(stacking_breakpoint: :md)) do |layout| %>
   <% layout.with_main do %>

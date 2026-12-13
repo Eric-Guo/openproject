@@ -101,7 +101,7 @@ module Projects
       yield allowed_new_workspace_types
     end
 
-    def workspace_type_enterprise_feature_allowed?(workspace_type)
+    def workspace_type_enterprise_feature_allowed?(*)
       true
     end
 

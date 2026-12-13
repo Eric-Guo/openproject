@@ -97,9 +97,8 @@ module CustomStylesHelper
     ]
   end
 
-  def apply_custom_styles?(skip_ee_check: OpenProject::Configuration.bim?)
-    # Apply custom styles only when the enterprise check is skipped.
-    CustomStyle.current.present? && skip_ee_check
+  def apply_custom_styles?
+    CustomStyle.current.present?
   end
 
   def header_bg_color(color_mode: :light, high_contrast: false)
@@ -172,12 +171,12 @@ module CustomStylesHelper
 
   # The default favicon and touch icons are both the same for normal OP and BIM.
   def apply_custom_favicon?
-    apply_custom_styles?(skip_ee_check: false) && CustomStyle.current.favicon.present?
+    apply_custom_styles? && CustomStyle.current.favicon.present?
   end
 
   # The default favicon and touch icons are both the same for normal OP and BIM.
   def apply_custom_touch_icon?
-    apply_custom_styles?(skip_ee_check: false) && CustomStyle.current.touch_icon.present?
+    apply_custom_styles? && CustomStyle.current.touch_icon.present?
   end
 
   def export_fonts_fields(custom_style)

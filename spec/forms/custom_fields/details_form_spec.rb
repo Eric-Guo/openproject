@@ -157,13 +157,6 @@ RSpec.describe CustomFields::DetailsForm, type: :forms do
       expect(page).to have_checked_field(I18n.t("custom_fields.project_specific_values.allow.label"), with: "allow")
       expect(page).to have_unchecked_field(I18n.t("custom_fields.project_specific_values.all.label"))
     end
-
-    context "when the enterprise plan does not include project-specific values", with_ee: false do
-      it "keeps the selection usable and offers the upsell" do
-        expect(page).to have_field(I18n.t("custom_fields.project_specific_values.allow.label"), disabled: false)
-        expect(page).to have_text(I18n.t("ee.upsell.project_specific_list_values.description"))
-      end
-    end
   end
 
   context "with a WorkPackageCustomField with deactivated values per project" do
@@ -186,14 +179,6 @@ RSpec.describe CustomFields::DetailsForm, type: :forms do
         expect(page).to have_field(I18n.t("custom_fields.project_specific_values.allow.label"), disabled: false)
         expect(page).to have_field(I18n.t("custom_fields.project_specific_values.block.label"), disabled: false)
         expect(page).to have_no_text(I18n.t("ee.upsell.project_specific_list_values.description"))
-      end
-    end
-
-    context "when the enterprise plan does not include project-specific values", with_ee: false do
-      it "does not offer to choose the values for each project and offers the upsell" do
-        expect(page).to have_field(I18n.t("custom_fields.project_specific_values.allow.label"), disabled: true)
-        expect(page).to have_field(I18n.t("custom_fields.project_specific_values.block.label"), disabled: true)
-        expect(page).to have_text(I18n.t("ee.upsell.project_specific_list_values.description"))
       end
     end
   end

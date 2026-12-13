@@ -84,23 +84,6 @@ module Backlogs::Projects
       end
     end
 
-    def validate_sprint_sharing_in_ee_token
-      return if model.not_sharing_sprints?
-
-      errors.add :sprint_sharing,
-                 :enterprise_plan_required,
-                 plan_name: I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:sprint_sharing))
-    end
-
-    def validate_multiple_active_sprints_in_ee_token
-      return
-
-      errors.add :allow_multiple_active_sprints,
-                 :enterprise_plan_required,
-                 plan_name: I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:multiple_active_sprints))
-    end
-
-
     def validate_allow_multiple_active_sprints_requires_no_sharing
       return if model.not_sharing_sprints?
 

@@ -17,14 +17,11 @@
         href: new_ldap_departments_synchronized_tree_path,
         scheme: :primary,
         leading_icon: :plus,
-        disabled: !EnterpriseToken.allows_to?(:ldap_groups),
         label: I18n.t("ldap_departments.synchronized_trees.add_new")
       ) do
         I18n.t("ldap_departments.synchronized_trees.add_new")
       end
     end %>
-
-<%= render EnterpriseEdition::BannerComponent.new(:ldap_groups, variant: :inline, i18n_scope: "ee.upsell.ldap_departments") %>
 
 <div class="op-toast -info">
   <div class="op-toast--content">

@@ -128,18 +128,6 @@ RSpec.shared_context "with a sprint report work package table" do
 end
 
 RSpec.shared_examples "a pro sprint report work package table" do
-  context "without the baseline_comparison entitlement", with_ee: %i[sprint_report_pro_widgets] do
-    it "renders nothing" do
-      expect(rendered_html).to be_blank
-    end
-  end
-
-  context "without the sprint_report_pro_widgets entitlement", with_ee: %i[baseline_comparison] do
-    it "renders nothing" do
-      expect(rendered_html).to be_blank
-    end
-  end
-
   context "without the view_sprints permission" do
     current_user { create(:user) }
 

@@ -221,7 +221,7 @@ class Project < ApplicationRecord
   scope :workspace_type, ->(workspace_type) { workspace_types.key?(workspace_type) ? where(workspace_type:) : none }
   scope :templated, -> { where(templated: true) }
   scope :with_internal_comments_enabled, -> {
-    EnterpriseToken.allows_to?(:internal_comments) ? with_settings(enabled_internal_comments: "true") : none
+    with_settings(enabled_internal_comments: "true")
   }
 
   scopes :activated_time_activity,
@@ -243,7 +243,7 @@ class Project < ApplicationRecord
   end
 
   def internal_comments_enabled?
-    EnterpriseToken.allows_to?(:internal_comments) && enabled_internal_comments.present?
+    enabled_internal_comments.present?
   end
 
   def archived?

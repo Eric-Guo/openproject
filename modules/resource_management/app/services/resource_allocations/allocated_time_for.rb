@@ -36,7 +36,7 @@ module ResourceAllocations
 
     # @return [Array<ResourceAllocations::ScheduledEntry>]
     def items
-      @items ||= EnterpriseToken.allows_to?(:resource_management) ? scheduled_entries : []
+      @items ||= scheduled_entries
     end
 
     def events

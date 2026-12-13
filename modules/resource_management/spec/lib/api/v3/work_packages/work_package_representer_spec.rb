@@ -72,10 +72,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter, with_ee: %i[resour
 
       it { is_expected.not_to have_json_path("_links/allocateResource") }
     end
-
-    context "without an enterprise token", with_ee: false do
-      it { is_expected.not_to have_json_path("_links/allocateResource") }
-    end
   end
 
   describe "_links/showResourceAllocations" do
@@ -95,10 +91,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter, with_ee: %i[resour
     context "without the view_resource_planners permission" do
       let(:permissions) { %i[view_work_packages] }
 
-      it { is_expected.not_to have_json_path("_links/showResourceAllocations") }
-    end
-
-    context "without an enterprise token", with_ee: false do
       it { is_expected.not_to have_json_path("_links/showResourceAllocations") }
     end
   end
@@ -124,10 +116,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter, with_ee: %i[resour
     context "without the view_resource_planners permission" do
       let(:permissions) { %i[view_work_packages] }
 
-      it { is_expected.not_to have_json_path("allocatedTime") }
-    end
-
-    context "without an enterprise token", with_ee: false do
       it { is_expected.not_to have_json_path("allocatedTime") }
     end
   end
@@ -166,10 +154,6 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter, with_ee: %i[resour
     context "without the view_resource_planners permission" do
       let(:permissions) { %i[view_work_packages] }
 
-      it { is_expected.not_to have_json_path("_links/allocatedPrincipals") }
-    end
-
-    context "without an enterprise token", with_ee: false do
       it { is_expected.not_to have_json_path("_links/allocatedPrincipals") }
     end
   end

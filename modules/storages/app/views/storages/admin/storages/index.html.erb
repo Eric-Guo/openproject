@@ -22,18 +22,11 @@
                               aria: { label: I18n.t("storages.label_add_new_storage") },
                               test_selector: "storages-create-new-provider-button" }
         ) do |menu|
-          ::Storages::Storage.provider_types.each_pair do |short, klass|
+          ::Storages::Storage.provider_types.each_key do |short|
             menu.with_item(
               label: I18n.t("storages.provider_types.#{short}.name"),
               href: url_helpers.new_admin_settings_storage_path(provider: short)
-            ) do |item|
-              if klass.disallowed_by_enterprise_token?
-                item.with_trailing_visual_icon(
-                  icon: "op-enterprise-addons",
-                  classes: "upsell-colored"
-                )
-              end
-            end
+            )
           end
         end
       end %>

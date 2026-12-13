@@ -50,12 +50,6 @@ module WorkPackageTypes
     end
 
     context "if there is no enterprise token that allows subject configuration", with_ee: [] do
-      it "adds an error to the contract" do
-        contract.validate
-        expect(contract.errors.details)
-          .to eq(patterns: [{ action: "Work Package Subject Generation", error: :error_enterprise_only }])
-      end
-
       context "with manual subject configuration" do
         let(:model) { create(:type).default_variant }
 

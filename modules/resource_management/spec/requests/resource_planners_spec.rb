@@ -40,22 +40,6 @@ RSpec.describe "ResourcePlanners requests",
 
   before { login_as user }
 
-  describe "without the resource_management enterprise feature", with_ee: false do
-    it "renders the index with an upsell banner instead of the planners" do
-      get project_resource_planners_path(project)
-
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("op-enterprise-banner")
-    end
-
-    it "still guards the other actions with 403" do
-      get new_project_resource_planner_path(project),
-          headers: { "Accept" => "text/vnd.turbo-stream.html" }
-
-      expect(response).to have_http_status(:forbidden)
-    end
-  end
-
   describe "GET edit" do
     it "responds with the edit dialog turbo stream" do
       get edit_project_resource_planner_path(project, resource_planner),

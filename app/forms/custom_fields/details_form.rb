@@ -214,7 +214,6 @@ module CustomFields
           group.radio_button(
             value: "allow",
             checked: model.project_specific_value_restriction_allow?,
-            disabled: mode_unavailable?("allow"),
             label: I18n.t("custom_fields.project_specific_values.allow.label"),
             caption: helpers.t("custom_fields.project_specific_values.allow.caption_html"),
             data: mode_switch_cause_data
@@ -222,15 +221,10 @@ module CustomFields
           group.radio_button(
             value: "block",
             checked: model.project_specific_value_restriction_block?,
-            disabled: mode_unavailable?("block"),
             label: I18n.t("custom_fields.project_specific_values.block.label"),
             caption: I18n.t("custom_fields.project_specific_values.block.caption"),
             data: mode_switch_cause_data
           )
-        end
-
-        details_form.html_content do
-          render(EnterpriseEdition::BannerComponent.new(:project_specific_list_values))
         end
 
         mode_switch_banner(details_form, mode: "all", value: "")
@@ -352,14 +346,6 @@ module CustomFields
 
     def show_project_specific_value_restriction_field?
       model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
-    end
-
-    def project_specific_values_enterprise?
-      EnterpriseToken.allows_to?(:project_specific_list_values)
-    end
-
-    def mode_unavailable?(mode)
-      !project_specific_values_enterprise? && model.project_specific_value_restriction != mode
     end
 
     def mode_switch_cause_data

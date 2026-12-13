@@ -44,9 +44,5 @@ RSpec.describe Storages::Storages::CreateContract, with_ee: %i[one_drive_sharepo
 
       include_examples "contract is invalid", creator: :invalid
     end
-
-    context "without ee token", with_ee: false do
-      include_examples "contract is invalid", base: I18n.t("api_v3.errors.code_500_missing_enterprise_token")
-    end
   end
 end

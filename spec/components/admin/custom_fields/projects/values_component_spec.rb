@@ -72,18 +72,6 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
     end
   end
 
-  context "when the enterprise plan does not include project-specific values", with_ee: false do
-    let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A]) }
-    let(:option) { custom_field.custom_options.first }
-
-    it "shows the values without allowing to change them" do
-      expect(rendered).to have_text(I18n.t("ee.upsell.project_specific_list_values.description"))
-      expect(rendered).to have_no_link(I18n.t("custom_fields.admin.projects.enable_all"))
-      expect(rendered).to have_no_link(I18n.t("custom_fields.admin.projects.disable_all"))
-      expect(row.call(option).css("toggle-switch button[disabled]")).to be_present
-    end
-  end
-
   context "for a hierarchy custom field without items", with_ee: %i[custom_field_hierarchies project_specific_list_values] do
     let(:custom_field) { create(:hierarchy_wp_custom_field, :project_specific_allowlist) }
 

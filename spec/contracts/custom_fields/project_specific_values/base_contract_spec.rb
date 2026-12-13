@@ -48,8 +48,4 @@ RSpec.describe CustomFields::ProjectSpecificValues::BaseContract do
       it_behaves_like "contract is invalid", project_specific_value_restriction: :blank
     end
   end
-
-  context "with an enterprise plan not including project-specific values", :check_errors_i18n, with_ee: false do
-    it_behaves_like "contract is invalid", base: :error_enterprise_only
-  end
 end

@@ -41,7 +41,7 @@ module EnterpriseHelper
   #
   # Yields:
   # - Executes the provided block within the guard's context.
-  def with_enterprise_banner_guard(feature_key, inactive_guard: false, **args)
+  def with_enterprise_banner_guard(*, **)
     yield
   end
 

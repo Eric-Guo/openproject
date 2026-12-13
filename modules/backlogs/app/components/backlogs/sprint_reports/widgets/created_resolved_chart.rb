@@ -56,8 +56,7 @@ module Backlogs
 
         def render?
           sprint.date_range_set? &&
-            user_allowed?(:view_sprints) &&
-            EnterpriseToken.allows_to?(:sprint_report_pro_widgets)
+            user_allowed?(:view_sprints)
         end
 
         private

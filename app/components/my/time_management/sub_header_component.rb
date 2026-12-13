@@ -64,7 +64,7 @@ module My
       end
 
       def entries_filter?
-        EnterpriseToken.allows_to?(:resource_management)
+        true
       end
 
       def entries_filter

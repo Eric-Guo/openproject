@@ -50,11 +50,11 @@ export class BannersService {
     return !this.allowsTo(feature) || this.trialling(feature);
   }
 
-  public allowsTo(feature:string):boolean {
+  public allowsTo(_feature:string):boolean {
     return true;
   }
 
-  public trialling(feature:string):boolean {
+  public trialling(_feature:string):boolean {
     return false;
   }
 

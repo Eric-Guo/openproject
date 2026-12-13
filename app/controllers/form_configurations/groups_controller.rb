@@ -138,7 +138,7 @@ module FormConfigurations
       replace_via_turbo_stream(
         component: WorkPackageTypes::FormConfiguration::GroupQueryRowComponent.new(
           group: group_form_map(group),
-          ee_available: EnterpriseToken.allows_to?(:edit_attribute_groups)
+          ee_available: true
         )
       )
     end

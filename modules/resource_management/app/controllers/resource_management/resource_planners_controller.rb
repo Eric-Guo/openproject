@@ -35,8 +35,6 @@ module ::ResourceManagement
 
     menu_item :resource_management
 
-    skip_before_action :ensure_resource_management_licensed, only: :index
-
     load_and_authorize_in_planner_section
 
     before_action -> { find_resource_planner(:id) }, only: %i[show edit update destroy toggle_public]

@@ -30,12 +30,8 @@
 module WorkPackageTypes
   class UpdateFormConfigurationContract < ::ModelContract
     include AuthorizesVariantAuthoring
-    include RequiresEnterpriseGuard
 
     def self.model = FormConfiguration
-
-    self.enterprise_action = :edit_attribute_groups
-    self.enterprise_condition = ->(*) { custom_groups_modified? }
 
     attribute :attribute_groups
 
@@ -87,28 +83,6 @@ module WorkPackageTypes
           )
         end
       end
-    end
-
-    def custom_groups_modified?
-      return false unless model.attribute_groups_changed?
-
-      old_keys = normalized_old_keys
-      new_keys = model.attribute_groups.map(&:key)
-
-      (new_keys - old_keys - TypeVariant.default_groups.keys).any?
-    end
-
-    def normalized_old_keys
-      seen_keys = model.attribute_groups_was.filter_map(&:first).compact_blank.map(&:to_s)
-
-      model.attribute_groups_was.map do |group|
-        key = group.first.presence&.to_s
-        key || normalized_legacy_group_key(seen_keys).tap { |legacy_key| seen_keys << legacy_key }
-      end
-    end
-
-    def normalized_legacy_group_key(seen_keys)
-      Type::FormGroup.next_untitled_key(seen_keys)
     end
 
     def visible_group_name(group)

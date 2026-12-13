@@ -66,10 +66,4 @@ RSpec.describe My::TimeManagement::SubHeaderComponent, type: :component do
       end
     end
   end
-
-  context "without the resource management enterprise feature", with_ee: false do
-    it "does not offer to filter the entries" do
-      expect(rendered_component).to have_no_css("#my-time-management-entries-filter-button")
-    end
-  end
 end

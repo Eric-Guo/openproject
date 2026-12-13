@@ -93,10 +93,6 @@ module Storages
 
       def short_provider_name = raise SubclassResponsibilityError
 
-      def allowed_by_enterprise_token? = true
-
-      def disallowed_by_enterprise_token? = !allowed_by_enterprise_token?
-
       # TODO: Compatibility Method To be Removed once all references are removed - 2025-07-14 @mereghost
       def shorten_provider_type(provider_type)
         provider_type_for(provider_type)&.short_provider_name.to_s
@@ -114,7 +110,7 @@ module Storages
       end
     end
 
-    delegate :short_provider_name, :allowed_by_enterprise_token?, :disallowed_by_enterprise_token?, to: :class
+    delegate :short_provider_name, to: :class
     delegate :to_s, to: :short_provider_name
     alias :short_provider_type :to_s
 

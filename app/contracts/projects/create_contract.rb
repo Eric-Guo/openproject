@@ -33,14 +33,10 @@ module Projects
     attribute :template
 
     include AdminWritableTimestamps
-    include RequiresEnterpriseGuard
 
     # Projects update their updated_at timestamp due to awesome_nested_set
     # so allowing writing here would be useless.
     allow_writable_timestamps :created_at
-
-    self.enterprise_action = :portfolio_management
-    self.enterprise_condition = proc { model.portfolio? || model.program? }
 
     def writable_attributes
       if allowed_to_write_custom_fields?

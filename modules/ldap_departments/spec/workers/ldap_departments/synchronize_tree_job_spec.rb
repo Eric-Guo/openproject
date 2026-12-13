@@ -41,12 +41,4 @@ RSpec.describe LdapDepartments::SynchronizeTreeJob, type: :job do
       expect(LdapDepartments::SynchronizationService).to have_received(:synchronize_tree!).with(tree)
     end
   end
-
-  context "without the enterprise feature", with_ee: false do
-    it "does nothing" do
-      described_class.perform_now(tree)
-
-      expect(LdapDepartments::SynchronizationService).not_to have_received(:synchronize_tree!)
-    end
-  end
 end

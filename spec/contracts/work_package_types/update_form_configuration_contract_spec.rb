@@ -77,32 +77,6 @@ module WorkPackageTypes
         end
       end
 
-      context "when adding a new custom attribute group" do
-        it "is invalid with an enterprise-only error" do
-          model.attribute_groups = [
-            [:people, %w[assignee responsible]],
-            ["My Custom Group", %w[priority]]
-          ]
-
-          expect(contract).not_to be_valid
-          expect(contract.errors.details).to eq(base: [{ action: "Edit Attribute Groups", error: :error_enterprise_only }])
-        end
-      end
-
-      context "when adding a query group" do
-        let(:query) { create(:query, user:) }
-
-        it "is invalid" do
-          model.attribute_groups = [
-            [:people, %w[assignee]],
-            ["Related", [query]]
-          ]
-
-          expect(contract).not_to be_valid
-          expect(contract.errors.details[:base]).to include(action: "Edit Attribute Groups", error: :error_enterprise_only)
-        end
-      end
-
       context "when preserving existing custom groups without changes" do
         before do
           model.form_configuration.update!(attribute_groups: [["Existing Custom", %w[assignee responsible]]])
@@ -112,40 +86,6 @@ module WorkPackageTypes
           model.attribute_groups = [["Existing Custom", %w[responsible assignee priority]]]
 
           expect(contract).to be_valid
-        end
-
-        it "is invalid when adding a new custom group" do
-          model.attribute_groups = [
-            ["Existing Custom", %w[assignee]],
-            ["Another Custom", %w[responsible]]
-          ]
-
-          expect(contract).not_to be_valid
-        end
-      end
-
-      context "when renaming a default group" do
-        it "is invalid" do
-          model.attribute_groups = [
-            ["My Custom People", %w[assignee responsible]],
-            [:details, %w[priority]]
-          ]
-
-          expect(contract).not_to be_valid
-          expect(contract.errors.details[:base]).to include(action: "Edit Attribute Groups", error: :error_enterprise_only)
-        end
-      end
-
-      context "when renaming an existing custom group" do
-        before do
-          model.form_configuration.update!(attribute_groups: [["Original Name", %w[assignee responsible]]])
-        end
-
-        it "is invalid" do
-          model.attribute_groups = [["Renamed Group", %w[assignee responsible]]]
-
-          expect(contract).not_to be_valid
-          expect(contract.errors.details[:base]).to include(action: "Edit Attribute Groups", error: :error_enterprise_only)
         end
       end
 

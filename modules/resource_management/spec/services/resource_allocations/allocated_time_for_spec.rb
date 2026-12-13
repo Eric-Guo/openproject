@@ -75,14 +75,6 @@ RSpec.describe ResourceAllocations::AllocatedTimeFor, with_ee: %i[resource_manag
         expect(scheduled).to contain_exactly([relaxed.id, wednesday, 480])
       end
     end
-
-    context "without the resource management enterprise feature", with_ee: false do
-      it "is empty" do
-        allocate(480)
-
-        expect(allocations.items).to be_empty
-      end
-    end
   end
 
   describe "#events" do
