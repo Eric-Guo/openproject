@@ -11,7 +11,7 @@ allowBuilds:
   th-analytics@git+https://git.thape.com.cn/plugins/th-analytics.git#f23ff516cec20f526cb4aa70571add93bd5eed79: true
 
 minimumReleaseAgeExclude:
-  - '@mixtint/primer-view-components@0.97.0'
+  - '@mixtint/primer-view-components@0.97.0 || 0.98.1'
 
 nodeLinker: hoisted
 

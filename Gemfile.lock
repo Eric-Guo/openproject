@@ -62,10 +62,10 @@ GIT
 
 GIT
   remote: https://git.thape.com.cn/rails/primer_view_components.git
-  revision: ba7e64a7f3a4bad936b484d169a330c495c351c0
+  revision: 09bb95442b898b4397d1b9ad6b024a47e96e360a
   branch: thape
   specs:
-    openproject-primer_view_components (0.97.0)
+    openproject-primer_view_components (0.98.1)
       actionview (>= 7.2.0)
       activesupport (>= 7.2.0)
       openproject-octicons (>= 19.36.0)
@@ -1964,7 +1964,7 @@ DEPENDENCIES
   openproject-octicons (~> 19.39.0)
   openproject-octicons_helper (~> 19.39.0)
   openproject-openid_connect!
-  openproject-primer_view_components (= 0.97.0)!
+  openproject-primer_view_components (= 0.98.1)!
   openproject-recaptcha!
   openproject-reporting!
   openproject-repositories!
@@ -2406,7 +2406,7 @@ CHECKSUMS
   openproject-octicons (19.39.2) sha256=f38e8873195ab0f0f207453c328d13ff7c129fbe8bb7b1bda2b234a11346d25c
   openproject-octicons_helper (19.39.2) sha256=8d6aa1e5941ae9b7fdbdbf86ac44a124ee09c0bda77f5a2f1e5c5642f291e79c
   openproject-openid_connect (1.0.0)
-  openproject-primer_view_components (0.97.0)
+  openproject-primer_view_components (0.98.1)
   openproject-recaptcha (1.0.0)
   openproject-reporting (1.0.0)
   openproject-repositories (1.0.0)
