@@ -36,6 +36,8 @@ RSpec.describe "Team planner remove event",
                with_settings: { start_of_week: 1 } do
   include_context "with team planner full access"
 
+  let(:week_start) { Date.new(2026, 12, 14) }
+
   let!(:viewer_role) { create(:project_role, permissions: [:view_work_packages]) }
 
   let!(:other_user) do
@@ -51,8 +53,8 @@ RSpec.describe "Team planner remove event",
            project:,
            subject: "Some task",
            assigned_to: other_user,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:thursday))
   end
 
   let!(:non_removable_wp) do
@@ -61,10 +63,10 @@ RSpec.describe "Team planner remove event",
            subject: "Parent work package",
            assigned_to: other_user,
            schedule_manually: false, # because parent of child_wp
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:wednesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday),
-           derived_start_date: Time.zone.today.beginning_of_week.next_occurring(:wednesday),
-           derived_due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:wednesday),
+           due_date: week_start.next_occurring(:thursday),
+           derived_start_date: week_start.next_occurring(:wednesday),
+           derived_due_date: week_start.next_occurring(:thursday))
   end
 
   let!(:child_wp) do
@@ -72,12 +74,12 @@ RSpec.describe "Team planner remove event",
            parent: non_removable_wp,
            project:,
            assigned_to: user,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:wednesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:wednesday),
+           due_date: week_start.next_occurring(:thursday))
   end
 
   before do
-    team_planner.visit!
+    visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
     team_planner.add_assignee other_user
 
     team_planner.within_lane(other_user) do
