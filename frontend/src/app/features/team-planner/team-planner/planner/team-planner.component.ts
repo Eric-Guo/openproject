@@ -105,7 +105,6 @@ import { OpWorkPackagesCalendarService } from 'core-app/features/calendar/op-wor
 import { WeekdayService } from 'core-app/core/days/weekday.service';
 import { RawOptionsFromRefiners } from '@fullcalendar/core/internal';
 import { ViewOptionRefiners } from '@fullcalendar/common';
-import { ResourceApi } from '@fullcalendar/resource';
 import { DeviceService } from 'core-app/core/browser/device.service';
 import {
   EffectCallback,
@@ -456,9 +455,12 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
       )
       .subscribe(([principals, showAddAssignee]) => {
         const api = this.ucCalendar.getApi();
+        const addAssigneeRowId = 'NEW';
 
         // This also removes the skeleton resources that are rendered initially
-        api.getResources().forEach((resource:ResourceApi) => resource.remove());
+        api.getResources()
+          .filter((resource) => resource.id !== addAssigneeRowId || !showAddAssignee)
+          .forEach((resource) => resource.remove());
 
         principals.forEach((principal) => {
           const id = principal._links.self.href;
@@ -469,10 +471,10 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
           });
         });
 
-        if (showAddAssignee) {
+        if (showAddAssignee && !api.getResourceById(addAssigneeRowId)) {
           api.addResource({
             principal: null,
-            id: 'NEW',
+            id: addAssigneeRowId,
             title: '',
           });
         }
