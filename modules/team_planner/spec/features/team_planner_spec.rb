@@ -63,6 +63,8 @@ RSpec.describe "Team planner",
   end
 
   context "with an assigned work package", with_settings: { working_days: [1, 2, 3, 4, 5] } do
+    let(:week_start) { Date.new(2026, 12, 14) }
+
     let!(:other_user) do
       create(:user,
              firstname: "Other",
@@ -81,8 +83,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_task,
              assigned_to: other_user,
-             start_date: Time.zone.today.monday + 1.day,
-             due_date: Time.zone.today.monday + 3.days,
+             start_date: week_start + 1.day,
+             due_date: week_start + 3.days,
              subject: "A task for the other user")
     end
     let(:other_bug) do
@@ -90,8 +92,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_bug,
              assigned_to: other_user,
-             start_date: Time.zone.today.monday + 1.day,
-             due_date: Time.zone.today.monday + 3.days,
+             start_date: week_start + 1.day,
+             due_date: week_start + 3.days,
              subject: "Another task for the other user")
     end
     let(:closed_bug) do
@@ -100,8 +102,8 @@ RSpec.describe "Team planner",
              type: type_bug,
              assigned_to: other_user,
              status: closed_status,
-             start_date: Time.zone.today.monday + 1.day,
-             due_date: Time.zone.today.monday + 3.days,
+             start_date: week_start + 1.day,
+             due_date: week_start + 3.days,
              subject: "Closed bug")
     end
     let(:user_bug) do
@@ -109,8 +111,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_bug,
              assigned_to: user,
-             start_date: Time.zone.today - 10.days,
-             due_date: Time.zone.today + 20.days,
+             start_date: week_start - 10.days,
+             due_date: week_start + 20.days,
              subject: "A task for the logged in user")
     end
     let(:user_bug_next_week) do
@@ -118,8 +120,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_bug,
              assigned_to: user,
-             start_date: Time.zone.today.monday + 7.days,
-             due_date: Time.zone.today.monday + 12.days,
+             start_date: week_start + 7.days,
+             due_date: week_start + 12.days,
              subject: "A task for the logged in user in the next week")
     end
     let(:user_bug_last_week) do
@@ -127,8 +129,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_bug,
              assigned_to: user,
-             start_date: Time.zone.today.monday - 7.days,
-             due_date: Time.zone.today.monday - 5.days,
+             start_date: week_start - 7.days,
+             due_date: week_start - 5.days,
              subject: "A task for the logged in user in the last week")
     end
     let(:user_bug_on_weekend) do
@@ -136,8 +138,8 @@ RSpec.describe "Team planner",
              project:,
              type: type_bug,
              assigned_to: user,
-             start_date: Time.zone.today.monday + 5.days,
-             due_date: Time.zone.today.monday + 6.days,
+             start_date: week_start + 5.days,
+             due_date: week_start + 6.days,
              subject: "A task for the logged in user on the weekend")
     end
 
@@ -155,7 +157,7 @@ RSpec.describe "Team planner",
 
     it "renders a team planner displaying work packages by assignee and date" do
       prepare_work_package_matrix
-      team_planner.visit!
+      visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
 
       team_planner.title
 
@@ -311,7 +313,7 @@ RSpec.describe "Team planner",
       it "renders assignees and assignee dropdown correctly" do
         prepare_project_types
         other_task.id
-        team_planner.visit!
+        visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
         team_planner.wait_for_loaded
 
         # Render all the available users in the select dropdown regardless of the page size
