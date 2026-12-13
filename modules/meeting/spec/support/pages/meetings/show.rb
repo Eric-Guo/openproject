@@ -435,10 +435,8 @@ module Pages::Meetings
       end
     end
 
-    def expect_backlog_count(count)
-      within("#meeting-sections-backlogs-container-component") do
-        expect(page).to have_css(".Counter", text: count)
-      end
+    def expect_backlog_count(count, wait: Capybara.default_max_wait_time)
+      expect(page).to have_css("#meeting-sections-backlogs-container-component .Counter", text: count, wait:)
     end
 
     def expect_no_backlog
