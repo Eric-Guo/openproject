@@ -34,13 +34,15 @@ RSpec.describe "Team planner error handling",
                with_settings: { start_of_week: 1 } do
   include_context "with team planner full access"
 
+  let(:week_start) { Date.new(2026, 12, 14) }
+
   let!(:work_package) do
     create(:work_package,
            project:,
            type:,
            assigned_to: user,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:thursday))
   end
 
   let!(:custom_field) do
@@ -57,7 +59,7 @@ RSpec.describe "Team planner error handling",
       project.project_types.create!(type:)
       project.save!
 
-      team_planner.visit!
+      visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
 
       team_planner.add_assignee user
 
@@ -109,7 +111,7 @@ RSpec.describe "Team planner error handling",
       expect_flash(type: :error, message: I18n.t("notice_locking_conflict_danger"))
 
       work_package.reload
-      expect(work_package.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:tuesday))
+      expect(work_package.start_date).to eq(week_start.next_occurring(:tuesday))
     end
   end
 end
