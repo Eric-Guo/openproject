@@ -35,6 +35,8 @@ RSpec.describe "Team planner constraints for a subproject",
                with_settings: { start_of_week: 1 } do
   include_context "with team planner full access"
 
+  let(:week_start) { Date.new(2026, 12, 14) }
+
   let!(:other_user) do
     create(:user,
            firstname: "Bernd",
@@ -50,12 +52,12 @@ RSpec.describe "Team planner constraints for a subproject",
     create(:work_package,
            project: subproject,
            assigned_to: user,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:thursday))
   end
 
   it "shows a visual aid that the other user cannot be assigned" do
-    team_planner.visit!
+    visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
 
     team_planner.add_assignee user
     team_planner.add_assignee other_user
