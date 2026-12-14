@@ -964,7 +964,7 @@ GEM
       addressable (~> 2.8)
       childprocess (~> 5.0)
       logger (~> 1.6)
-    lefthook (2.3.2)
+    lefthook (2.3.3)
     letter_opener (1.10.0)
       launchy (>= 2.2, < 4)
     letter_opener_web (3.0.0)
@@ -1671,7 +1671,7 @@ GEM
     simpleidn (0.3.0)
     slop (4.10.1)
     smart_properties (1.17.0)
-    sorbet-runtime (0.6.13758)
+    sorbet-runtime (0.6.13759)
     spreadsheet (1.3.6)
       bigdecimal
       logger
@@ -2330,7 +2330,7 @@ CHECKSUMS
   ladle (1.0.1) sha256=e8586964108c798d48bf57d2a65bd5602e8e5223a176b6602a0fb36c0bda90dc
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   launchy (3.1.1) sha256=72b847b5cc961589dde2c395af0108c86ff0119f42d4648d25b5440ebb10059e
-  lefthook (2.3.2) sha256=241340c6f5afc93b1fd5bff7f2bc1e9db6cb96eb7b7193c7c6cad5eb0f8a410e
+  lefthook (2.3.3) sha256=66b98932d7c2c395e216501b71841124693273206d3d04d280178209219b9443
   letter_opener (1.10.0) sha256=2ff33f2e3b5c3c26d1959be54b395c086ca6d44826e8bf41a14ff96fdf1bdbb2
   letter_opener_web (3.0.0) sha256=3f391efe0e8b9b24becfab5537dfb17a5cf5eb532038f947daab58cb4b749860
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
@@ -2633,7 +2633,7 @@ CHECKSUMS
   simpleidn (0.3.0) sha256=12ca730bed2f3db04d11e9bfd1bca3e11fb37f55b21eb2e9793fb5814bf54d03
   slop (4.10.1) sha256=844322b5ffcf17ed4815fdb173b04a20dd82b4fd93e3744c88c8fafea696d9c7
   smart_properties (1.17.0) sha256=f9323f8122e932341756ddec8e0ac9ec6e238408a7661508be99439ca6d6384b
-  sorbet-runtime (0.6.13758) sha256=5938790410de98aabefa8d3fc95e5dfe6bf3e113877ff80e8c1eacf323b76010
+  sorbet-runtime (0.6.13759) sha256=fe61a12e808cf417edddab946d3c2cf52dfa0703a1691a5332d01ee5683aaf0f
   spreadsheet (1.3.6) sha256=13bf1279a878a7981607131998a206f729c724d4e77ca63e297fecbf06139050
   spring (4.7.0) sha256=f81bf6d41f05518ed5d0128ce5c75fb6dd9c6153f158129c8b85c4461ca0b72c
   spring-commands-rspec (1.0.4) sha256=6202e54fa4767452e3641461a83347645af478bf45dddcca9737b43af0dd1a2c
