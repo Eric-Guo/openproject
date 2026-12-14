@@ -496,7 +496,7 @@ GEM
       erubi (~> 1.4)
       parser (>= 2.4)
       smart_properties
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindata (2.5.1)
     bootsnap (1.24.6)
       msgpack (~> 1.2)
@@ -796,7 +796,7 @@ GEM
       multi_json (~> 1.21, >= 1.21.2)
       representable (~> 3.3, >= 3.3.1)
       retriable (>= 3.1, < 6.0)
-    google-apis-gmail_v1 (0.55.0)
+    google-apis-gmail_v1 (0.56.0)
       google-apis-core (>= 0.15.0, < 2.a)
     google-cloud-env (2.4.3)
       base64 (~> 0.2)
@@ -1366,37 +1366,37 @@ GEM
     process_executer (4.1.5)
       logger (~> 1.5)
       track_open_instances (~> 0.1)
-    prometheus-client-mmap (1.8.0)
+    prometheus-client-mmap (1.9.0)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-aarch64-linux-gnu)
+    prometheus-client-mmap (1.9.0-aarch64-linux-gnu)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-aarch64-linux-musl)
+    prometheus-client-mmap (1.9.0-aarch64-linux-musl)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-arm64-darwin)
+    prometheus-client-mmap (1.9.0-arm64-darwin)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-x86_64-darwin)
+    prometheus-client-mmap (1.9.0-x86_64-darwin)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-x86_64-linux-gnu)
+    prometheus-client-mmap (1.9.0-x86_64-linux-gnu)
       base64
       bigdecimal
       logger
       rb_sys (~> 0.9.130)
-    prometheus-client-mmap (1.8.0-x86_64-linux-musl)
+    prometheus-client-mmap (1.9.0-x86_64-linux-musl)
       base64
       bigdecimal
       logger
@@ -1520,8 +1520,8 @@ GEM
     redis-client (0.30.1)
       connection_pool
     regexp_parser (2.13.1)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     representable (3.4.0)
       declarative (< 0.1.0)
       trailblazer-option (>= 0.1.1, < 0.2.0)
@@ -1671,7 +1671,7 @@ GEM
     simpleidn (0.3.0)
     slop (4.10.1)
     smart_properties (1.17.0)
-    sorbet-runtime (0.6.13757)
+    sorbet-runtime (0.6.13758)
     spreadsheet (1.3.6)
       bigdecimal
       logger
@@ -1702,7 +1702,7 @@ GEM
     store_attribute (2.3.0)
       activerecord (>= 7.2)
     stringex (2.8.6)
-    strscan (3.1.9)
+    strscan (3.2.0)
     structured_warnings (0.5.0)
     svg-graph (2.2.2)
     swd (2.0.3)
@@ -2083,6 +2083,14 @@ DEPENDENCIES
   yabeda-puma-plugin
   yabeda-rails
 
+CONTENT ADDRESSES
+  prometheus-client-mmap (1.9.0-aarch64-linux-gnu) 14797886 abi=4.0 sha256=1479788669e6e671cd6e2ed0c6ce72d9c40b00a20064d65601a152f14ee933c2
+  prometheus-client-mmap (1.9.0-aarch64-linux-musl) eb24e3ca abi=4.0 sha256=eb24e3cab859e373c58a1712f2ce1979c9c667b3df29671e973a335d742ee0b5
+  prometheus-client-mmap (1.9.0-arm64-darwin) a6fa4896 abi=4.0 sha256=a6fa4896cc2ba9a01a0474359d1ea4e5391c33cbd58a81f5096074906808f818
+  prometheus-client-mmap (1.9.0-x86_64-darwin) e5621b49 abi=4.0 sha256=e5621b496e64efb946fa0494c570a7b390856adafe51501d7f989bf45aa6a3fd
+  prometheus-client-mmap (1.9.0-x86_64-linux-gnu) 1cae1735 abi=4.0 sha256=1cae17359aa1e7d11170c658cfd04575494d1c5bcffd7c51e94e049d649a90f7
+  prometheus-client-mmap (1.9.0-x86_64-linux-musl) aad8fae3 abi=4.0 sha256=aad8fae3b234becefd8aa83be69397e1b1c0810e25b67c40a1a7fc8501cede1a
+
 CHECKSUMS
   Ascii85 (2.0.2) sha256=b3e3101d74a0af28e4bdad58778758c7418112917d11db0a79e89af1e8f336e1
   action_text-trix (2.1.21) sha256=819376b7972a2f6a94263b66aa9199efd16a1349999aefb83ca691cb33dca982
@@ -2131,14 +2139,14 @@ CHECKSUMS
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
   better_html (2.2.1) sha256=36fccbdf7e4106d91ecbb6ef9a805bb3629171a93f3ea056e65ac93eaac723a1
-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindata (2.5.1) sha256=53186a1ec2da943d4cb413583d680644eb810aacbf8902497aac8f191fad9e58
   bootsnap (1.24.6) sha256=c60bab88c70332290f0a2636a288f675299eb4f804a02a3c085b42eca9da164a
   brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
   browser (6.2.0) sha256=281d5295788825c9396427c292c2d2be0a5c91875c93c390fde6e5d61a5ace2d
   budgets (1.0.0)
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
-  bundler (4.1.0) sha256=d7b7a797b988e544a0677a9c6ed78146f2f63d05ae1af8bc7d9426cf88b46377
+  bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
   byebug (13.0.0) sha256=d2263efe751941ca520fa29744b71972d39cbc41839496706f5d9b22e92ae05d
   capistrano (3.20.1) sha256=b0d54ba5cf49bb194998bf6b427e889aa36ed05f545ecf7cc37acb9d529e9ae9
   capistrano-bundler (2.2.0) sha256=47b4cf2ea17ea132bb0a5cabc5663443f5190a54f4da5b322d04e1558ff1468c
@@ -2258,7 +2266,7 @@ CHECKSUMS
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
   good_job (4.19.4) sha256=adbdf723d5b0a8fec25fedf5108628c74c91e4e9d980bb3375bafd750a132b70
   google-apis-core (1.4.4) sha256=1b1b95b90cd8c24a0842734a01001573effb44e790707a40bf87f66ef9d9589d
-  google-apis-gmail_v1 (0.55.0) sha256=b1dfb4843e945b5530aadf9516b57bd7aeef2754e0f60aa3a650f7074fa14f76
+  google-apis-gmail_v1 (0.56.0) sha256=f23afb53ea0eb7d8df292e4c683c8916dd7c5d1b7a9cf4783b203099ea2c3277
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
   google-protobuf (4.37.0) sha256=405b47025fdb1cd733a5d9fe5e44d8221efa8ee0b3fc58830c4239bff63a6834
@@ -2522,13 +2530,13 @@ CHECKSUMS
   prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
   prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   process_executer (4.1.5) sha256=e338925b5e82735e17a20c94a625a6d51412b893893a7507816649c2fc47bba9
-  prometheus-client-mmap (1.8.0) sha256=4f800f2ec1c68103a1309271b8c5e56fe80c61515884ab636dff143c72c3c801
-  prometheus-client-mmap (1.8.0-aarch64-linux-gnu) sha256=20e466451ae48e6ee4b9b20e7facfdffea11453bbec36968d821e1fca3da27a1
-  prometheus-client-mmap (1.8.0-aarch64-linux-musl) sha256=ea2f948af63b9411484a3b269e14c928dc9f67666e60a459fc8e5857622d8893
-  prometheus-client-mmap (1.8.0-arm64-darwin) sha256=856d2709a0700e07db5039325694d09e2095cf045fc4bce807b66ec89f63125a
-  prometheus-client-mmap (1.8.0-x86_64-darwin) sha256=c764cd8e9180a46690ef7f50dce6b29cb13987997819a1356a8eb02cf7f77957
-  prometheus-client-mmap (1.8.0-x86_64-linux-gnu) sha256=6dffe20754b02dbb3b87009b8dc5c035bdb3d0621a7431a425599ccf2dac5b5f
-  prometheus-client-mmap (1.8.0-x86_64-linux-musl) sha256=aeca1be62b31e67e5041d87141454fa2535f34ae6b58ff3585c767b53a5d49fa
+  prometheus-client-mmap (1.9.0) sha256=f13a42a5880e972b80e059517eee643e6ccd2e569111c73023757283641faea0
+  prometheus-client-mmap (1.9.0-aarch64-linux-gnu) sha256=0c269bcea07730aad66b46b413e95abe59606e3cebfc86d97cccf3bb2689fbbd
+  prometheus-client-mmap (1.9.0-aarch64-linux-musl) sha256=9fa4eaa1d977f4c6e9b72b806fcc79047db21ab36dd4e180d6eb7f479612409c
+  prometheus-client-mmap (1.9.0-arm64-darwin) sha256=03388562c0c1e77a785b98aa76abed1e0c57b9a7089c9ce2713da3fbc9da0430
+  prometheus-client-mmap (1.9.0-x86_64-darwin) sha256=89757c83b554ce067d441bb45c42163bb0a54ef46524d30b7c50d4100271e3d9
+  prometheus-client-mmap (1.9.0-x86_64-linux-gnu) sha256=db28c5ed479ba46d69199b8a757840d5a984d460f61dd8e34d32ee53012c25d0
+  prometheus-client-mmap (1.9.0-x86_64-linux-musl) sha256=aa3ab3b8b7fe26680baa9c3178f63271ac7d44ad9486459d7fa20f6cd25f95de
   pry (0.16.0)
   pry-byebug (3.12.0) sha256=594e094ae8a8390a7ad4c7b36ae36e13304ed02664c67417d108dc5f7213d1b7
   pry-rails (0.3.11) sha256=a69e28e24a34d75d1f60bcf241192a54253f8f7ef8a62cba1e75750a9653593d
@@ -2572,7 +2580,7 @@ CHECKSUMS
   redis (6.0.0) sha256=de71c10edd106986b759ec7ecdd08b63b9c0ee7414a0d0c1da73d31ba2bccda6
   redis-client (0.30.1) sha256=5151bc5c7bbfe48623732cdae3b900d8a22dc691cc7cdfacfb351ac55116522d
   regexp_parser (2.13.1) sha256=5aedb6b7c35688f51e86eef17a15374dfd287c83f4ca644b2c5f3ec50a33b44b
-  reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
+  reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   representable (3.4.0) sha256=aa6d0ff190f76813ef8f629110333bc4aae68e6b985a0e850d2bc6d7a7f812fe
   request_store (1.7.0) sha256=e1b75d5346a315f452242a68c937ef8e48b215b9453a77a6c0acdca2934c88cb
   responders (3.2.1) sha256=c2772970cbda654c0e772d852e5a851e82cd8e96f5fa958650861ba75b8ffa84
@@ -2625,7 +2633,7 @@ CHECKSUMS
   simpleidn (0.3.0) sha256=12ca730bed2f3db04d11e9bfd1bca3e11fb37f55b21eb2e9793fb5814bf54d03
   slop (4.10.1) sha256=844322b5ffcf17ed4815fdb173b04a20dd82b4fd93e3744c88c8fafea696d9c7
   smart_properties (1.17.0) sha256=f9323f8122e932341756ddec8e0ac9ec6e238408a7661508be99439ca6d6384b
-  sorbet-runtime (0.6.13757) sha256=54137c16160caa2956886651601b28d7c51a06f9981ef7897621ded3f525174f
+  sorbet-runtime (0.6.13758) sha256=5938790410de98aabefa8d3fc95e5dfe6bf3e113877ff80e8c1eacf323b76010
   spreadsheet (1.3.6) sha256=13bf1279a878a7981607131998a206f729c724d4e77ca63e297fecbf06139050
   spring (4.7.0) sha256=f81bf6d41f05518ed5d0128ce5c75fb6dd9c6153f158129c8b85c4461ca0b72c
   spring-commands-rspec (1.0.4) sha256=6202e54fa4767452e3641461a83347645af478bf45dddcca9737b43af0dd1a2c
@@ -2638,7 +2646,7 @@ CHECKSUMS
   statesman (13.4.0) sha256=6565be0d27e93b50c1cf967b3275c7e5fb174ab05cc7608c5f94f2a1feb9b89e
   store_attribute (2.3.0) sha256=6648c5decff6b8e592fe860d83e95d185d787cb773f852f3bf115e16e6877c85
   stringex (2.8.6) sha256=c7b382d2b2a47a1e1646f256df201c48d487d6296fbb289d76802f67f5e929c4
-  strscan (3.1.9) sha256=7a4ce10f896bad36a3cacf414b6e62cbfb86e0aa3ef22e5ab599e0102137b14d
+  strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   structured_warnings (0.5.0) sha256=864aca5a4d6b63cd3a948f9dcd7f5498af1cf42bcf4fd75e2c315b7d77a30583
   svg-graph (2.2.2) sha256=f928866403055e6539afdfdab5f6268d108b2abc9f002e0fc51b16511809513a
   swd (2.0.3) sha256=4cdbe2a4246c19f093fce22e967ec3ebdd4657d37673672e621bf0c7eb770655
@@ -2693,8 +2701,11 @@ CHECKSUMS
   yarp (0.12.0) sha256=39a61c84daa8a20a02548d1121ff791ba233f70b9ec664c57c4e9d43088f15db
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
 
+RUBY ABIS
+  4.0
+
 RUBY VERSION
   ruby 4.0.10
 
 BUNDLED WITH
-  4.1.0
+  4.1.2
