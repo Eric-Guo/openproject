@@ -35,6 +35,8 @@ RSpec.describe "Team planner drag&drop and resizing",
                with_settings: { start_of_week: 1 } do
   include_context "with team planner full access"
 
+  let(:week_start) { Date.new(2026, 12, 14) }
+
   let!(:other_user) do
     create(:user,
            firstname: "Bernd",
@@ -46,23 +48,23 @@ RSpec.describe "Team planner drag&drop and resizing",
            project:,
            assigned_to: other_user,
            schedule_manually: false, # because parent of second_wp
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:thursday))
   end
   let!(:second_wp) do
     create(:work_package,
            project:,
            parent: first_wp,
            assigned_to: other_user,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:thursday))
   end
   let!(:third_wp) do
     create(:work_package,
            project:,
            assigned_to: user,
-           start_date: Time.zone.today - 10.days,
-           due_date: Time.zone.today + 20.days)
+           start_date: week_start - 10.days,
+           due_date: week_start + 20.days)
   end
 
   let(:milestone_type) { create(:type, is_milestone: true) }
@@ -71,13 +73,13 @@ RSpec.describe "Team planner drag&drop and resizing",
            project:,
            assigned_to: user,
            type: milestone_type,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday))
+           start_date: week_start.next_occurring(:tuesday),
+           due_date: week_start.next_occurring(:tuesday))
   end
 
   context "with full permissions" do
     before do
-      team_planner.visit!
+      visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
 
       team_planner.add_assignee user
       team_planner.add_assignee other_user
@@ -191,12 +193,12 @@ RSpec.describe "Team planner drag&drop and resizing",
       # Because of the hierarchy, the first wp is updated, too.
       first_wp.reload
       second_wp.reload
-      expect(second_wp.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
-      expect(second_wp.due_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:thursday))
+      expect(second_wp.start_date).to eq(week_start.next_occurring(:wednesday))
+      expect(second_wp.due_date).to eq(week_start.next_occurring(:thursday))
       expect(second_wp.assigned_to_id).to eq(other_user.id)
 
-      expect(first_wp.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
-      expect(first_wp.due_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:thursday))
+      expect(first_wp.start_date).to eq(week_start.next_occurring(:wednesday))
+      expect(first_wp.due_date).to eq(week_start.next_occurring(:thursday))
 
       # The calendar needs some time to redraw. If we continue right away we'd get conflicting modifications
       sleep 5
@@ -209,12 +211,12 @@ RSpec.describe "Team planner drag&drop and resizing",
 
       first_wp.reload
       second_wp.reload
-      expect(second_wp.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:tuesday))
-      expect(second_wp.due_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
+      expect(second_wp.start_date).to eq(week_start.next_occurring(:tuesday))
+      expect(second_wp.due_date).to eq(week_start.next_occurring(:wednesday))
       expect(second_wp.assigned_to_id).to eq(other_user.id)
 
-      expect(second_wp.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:tuesday))
-      expect(second_wp.due_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
+      expect(second_wp.start_date).to eq(week_start.next_occurring(:tuesday))
+      expect(second_wp.due_date).to eq(week_start.next_occurring(:wednesday))
 
       # The calendar needs some time to redraw. If we continue right away we'd get conflicting modifications
       sleep 5
@@ -233,8 +235,8 @@ RSpec.describe "Team planner drag&drop and resizing",
       team_planner.expect_and_dismiss_toaster(message: I18n.t("js.notice_successful_update"))
 
       fourth_wp.reload
-      expect(fourth_wp.start_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
-      expect(fourth_wp.due_date).to eq(Time.zone.today.beginning_of_week.next_occurring(:wednesday))
+      expect(fourth_wp.start_date).to eq(week_start.next_occurring(:wednesday))
+      expect(fourth_wp.due_date).to eq(week_start.next_occurring(:wednesday))
       expect(fourth_wp.assigned_to_id).to eq(user.id)
     end
   end
@@ -243,7 +245,7 @@ RSpec.describe "Team planner drag&drop and resizing",
     current_user { other_user }
 
     before do
-      team_planner.visit!
+      visit "#{team_planner.path}?cdate=#{week_start.iso8601}"
 
       team_planner.add_assignee user
       team_planner.add_assignee other_user
