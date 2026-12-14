@@ -30,17 +30,19 @@ require_relative "../../../overviews/spec/support/pages/dashboard"
 require_relative "../support/pages/calendar"
 
 RSpec.describe "Calendar Widget", :js, with_settings: { start_of_week: 1 } do
+  shared_let(:week_start) { Date.new(2026, 12, 14) }
+  shared_let(:tuesday) { week_start + 1.day }
   shared_let(:project) do
     create(:project, enabled_module_names: %w[work_package_tracking calendar_view meetings])
   end
   shared_let(:work_package) do
     create(:work_package,
            project:,
-           start_date: Time.zone.today.beginning_of_week.next_occurring(:tuesday),
-           due_date: Time.zone.today.beginning_of_week.next_occurring(:thursday))
+           start_date: tuesday,
+           due_date: week_start + 3.days)
   end
   shared_let(:meeting) do
-    create(:meeting, title: "Weekly", project:, start_time: Time.zone.today.beginning_of_week.next_occurring(:tuesday) + 10.hours)
+    create(:meeting, title: "Weekly", project:, start_time: tuesday + 10.hours)
   end
 
   let(:dashboard_page) do
@@ -58,9 +60,12 @@ RSpec.describe "Calendar Widget", :js, with_settings: { start_of_week: 1 } do
 
   before do
     login_as(current_user)
-    dashboard_page.visit!
+    visit "#{dashboard_page.path}?cdate=#{week_start.iso8601}"
 
-    wait_for_network_idle if using_cuprite?
+    if using_cuprite?
+      wait_for_reload
+      wait_for_network_idle
+    end
 
     # within top-left area, add an additional widget
     dashboard_page.add_widget(1, 1, :row, "Calendar")
@@ -104,27 +109,26 @@ RSpec.describe "Calendar Widget", :js, with_settings: { start_of_week: 1 } do
     dashboard_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
 
     work_package.reload
-    expect(work_package.due_date).to eq Time.zone.today.beginning_of_week.next_occurring(:wednesday)
+    expect(work_package.due_date).to eq(tuesday + 1.day)
 
     calendar.resize_date(work_package, work_package.due_date - 1.day)
     dashboard_page.expect_and_dismiss_toaster message: I18n.t("js.notice_successful_update")
 
     work_package.reload
-    expect(work_package.due_date).to eq Time.zone.today.beginning_of_week.next_occurring(:tuesday)
+    expect(work_package.due_date).to eq(tuesday)
   end
 
   context "when looking at the date headers" do
-    let(:next_tuesday) { Time.zone.today.beginning_of_week.next_occurring(:tuesday) }
     let(:tue_css_selector) { ".fc-day-tue .fc-col-header-cell-cushion" }
 
     it "shows the default date format" do
-      expected = /Tue #{next_tuesday.month}\/#{next_tuesday.day}/
+      expected = /Tue #{tuesday.month}\/#{tuesday.day}/
       expect(page).to have_css(tue_css_selector, text: expected)
     end
 
     context "with a date format configured", with_settings: { date_format: "%d.%m.%Y" } do
       it "shows the configured date format" do
-        expected = /Tue #{next_tuesday.day.to_s.rjust(2, '0')}\.#{next_tuesday.month.to_s.rjust(2, '0')}\./
+        expected = /Tue #{tuesday.day.to_s.rjust(2, '0')}\.#{tuesday.month.to_s.rjust(2, '0')}\./
         expect(page).to have_css(tue_css_selector, text: expected)
       end
     end
