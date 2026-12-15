@@ -91,7 +91,7 @@ setup_rails() {
     codename=$(lsb_release -cs)
     curl -fsSL --retry 3 https://www.postgresql.org/media/keys/ACCC4CF8.asc |
       sudo tee /usr/share/keyrings/pgdg.asc >/dev/null
-    echo "deb [signed-by=/usr/share/keyrings/pgdg.asc] https://apt.postgresql.org/pub/repos/apt $codename-pgdg main" |
+    echo "deb [signed-by=/usr/share/keyrings/pgdg.asc] $PGDG_APT_URL $codename-pgdg main" |
       sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
     update_apt_indexes || return $?
   fi
