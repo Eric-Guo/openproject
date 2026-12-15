@@ -62,6 +62,7 @@ default:
     - name: pgvector/pgvector:pg17
       alias: postgres
   variables:
+    PGDG_APT_URL: "https://mirrors.aliyun.com/postgresql/repos/apt"
     POSTGRES_DB: openproject_test
     POSTGRES_USER: postgres
     POSTGRES_PASSWORD: postgres
