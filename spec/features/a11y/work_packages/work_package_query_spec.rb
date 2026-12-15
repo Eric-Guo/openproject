@@ -140,13 +140,13 @@ RSpec.describe "Work package index accessibility" do
     context "help" do
       it "opens help popup with '?'" do
         expect_angular_frontend_initialized
+        allow(OpenProject::Static::Links).to receive(:url_for).and_call_original
+        allow(OpenProject::Static::Links).to receive(:url_for).with(:shortcuts).and_return(my_page_path)
 
         new_window = window_opened_by { find("body").send_keys("?") }
-        within_window new_window do
-          expect(page).to have_current_path(%r{\Ahttps://www\.openproject\.org/docs}, url: true)
-        end
-
-        new_window.close
+        within_window(new_window) { expect(page).to have_current_path(my_page_path) }
+      ensure
+        new_window&.close
       end
     end
   end
