@@ -28,6 +28,7 @@
 #++
 
 require "spec_helper"
+require "benchmark"
 
 RSpec.describe AI::TextTransforms::ApplicableText do
   def applicable(text, input: "") = described_class.call(text, input:)
@@ -443,9 +444,14 @@ RSpec.describe AI::TextTransforms::ApplicableText do
   end
 
   it "handles many images after an exclamation mark in linear time" do
-    text = "!![c](u) " * 12_000
+    small = "!![c](u) " * 1_500
+    scale = 8
+    large = small * scale
 
-    expect { Timeout.timeout(5) { applicable(text) } }.not_to raise_error
+    small_cpu = Benchmark.measure { applicable(small) }.total
+    large_cpu = Benchmark.measure { applicable(large) }.total
+
+    expect(large_cpu).to be < small_cpu * scale * 3
   end
 
   it "keeps decoded alt text as text when the link is parsed again" do
