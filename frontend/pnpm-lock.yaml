@@ -156,8 +156,8 @@ importers:
         specifier: ^6.0.22
         version: 6.0.22(react@19.3.1)
       '@mixtint/primer-view-components':
-        specifier: 0.98.1
-        version: 0.98.1(@primer/primitives@11.10.0)
+        specifier: 0.98.2
+        version: 0.98.2(@primer/primitives@11.10.0)
       '@ng-select/ng-select':
         specifier: 24.2.1
         version: 24.2.1(47bcf09abce1c3084508ffdd21b5c70b)
@@ -171,8 +171,8 @@ importers:
         specifier: ^19.38.0
         version: 19.38.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
       '@openproject/primer-view-components':
-        specifier: npm:@mixtint/primer-view-components@0.98.1
-        version: '@mixtint/primer-view-components@0.98.1(@primer/primitives@11.10.0)'
+        specifier: npm:@mixtint/primer-view-components@0.98.2
+        version: '@mixtint/primer-view-components@0.98.2(@primer/primitives@11.10.0)'
       '@openproject/reactivestates':
         specifier: ^3.0.1
         version: 3.0.1(rxjs@7.8.2)
@@ -192,8 +192,8 @@ importers:
         specifier: ^11.10.0
         version: 11.10.0
       '@primer/view-components':
-        specifier: npm:@mixtint/primer-view-components@0.98.1
-        version: '@mixtint/primer-view-components@0.98.1(@primer/primitives@11.10.0)'
+        specifier: npm:@mixtint/primer-view-components@0.98.2
+        version: '@mixtint/primer-view-components@0.98.2(@primer/primitives@11.10.0)'
       '@rails/request.js':
         specifier: ^0.0.13
         version: 0.0.13
@@ -1943,8 +1943,8 @@ packages:
   '@mdx-js/util@1.6.22':
     resolution: {integrity: sha512-H1rQc1ZOHANWBvPcW+JpGwr+juXSxM8Q8YCkm3GhZd8REu1fHR3z99CErO1p9pkcfcxZnMdIZdIsXkOHY0NilA==}
 
-  '@mixtint/primer-view-components@0.98.1':
-    resolution: {integrity: sha512-iUNCFf0AysR0UvZk3PuIlCwBxe9W5Yvuh8fWK30kG7HMVT4BQxXeDeODhkJNokCA+UoRvdYIRiH96VrfGpNUTw==}
+  '@mixtint/primer-view-components@0.98.2':
+    resolution: {integrity: sha512-wGqFyNBXfjXiEb/E9C1jip4muhqA0H4tSS4dEm84SFXhLmLtAK/8xWlI+6GoWKsp62GEtcin79/5ZYWAP5uvTg==}
     peerDependencies:
       '@primer/primitives': ^11.5.1
 
@@ -8323,7 +8323,7 @@ snapshots:
 
   '@mdx-js/util@1.6.22': {}
 
-  '@mixtint/primer-view-components@0.98.1(@primer/primitives@11.10.0)':
+  '@mixtint/primer-view-components@0.98.2(@primer/primitives@11.10.0)':
     dependencies:
       '@github/auto-check-element': 6.0.0
       '@github/auto-complete-element': 3.8.0

@@ -242,7 +242,7 @@ gem "opentelemetry-sdk", "~> 1.13", require: false
 
 gem "openproject-octicons", "~>19.39.0"
 gem "openproject-octicons_helper", "~>19.39.0"
-gem "openproject-primer_view_components", "0.98.1", git: "https://git.thape.com.cn/rails/primer_view_components.git", branch: "thape"
+gem "openproject-primer_view_components", "0.98.2", git: "https://git.thape.com.cn/rails/primer_view_components.git", branch: "thape"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook
