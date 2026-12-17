@@ -119,7 +119,7 @@
     "@mixtint/primer-view-components": "0.98.2",
     "@ng-select/ng-select": "24.2.1",
     "@ngneat/content-loader": "^7.0.0",
-    "@openproject/blocknote-extensions": "^0.3.5",
+    "@openproject/blocknote-extensions": "0.3.5",
     "@openproject/octicons-angular": "^19.38.0",
     "@openproject/primer-view-components": "npm:@mixtint/primer-view-components@0.98.2",
     "@openproject/reactivestates": "^3.0.1",
