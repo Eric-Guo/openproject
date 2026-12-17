@@ -258,18 +258,19 @@ RSpec.describe "Version action board",
       end
 
       board_page.expect_list "Closed version"
-      expect(page).to have_css("#{test_selector('op-version-board-header')}.-closed")
+      version_header = test_selector("op-version-board-header")
+      expect(page).to have_css("#{version_header}.-closed", text: closed_version.name)
 
       # Can open that version
-      board_page.click_list_dropdown "Closed version", "Open version"
-      expect(page).to have_no_css("#{test_selector('op-version-board-header')}.-closed")
+      wait_for_turbo(wait: 10) { board_page.click_list_dropdown "Closed version", "Open version" }
+      expect(page).to have_css("#{version_header}:not(.-closed, .-locked)", text: closed_version.name, wait: 10)
 
       closed_version.reload
       expect(closed_version.status).to eq "open"
 
       # Can lock that version
-      board_page.click_list_dropdown "Closed version", "Lock version"
-      expect(page).to have_css("#{test_selector('op-version-board-header')}.-locked")
+      wait_for_turbo(wait: 10) { board_page.click_list_dropdown "Closed version", "Lock version" }
+      expect(page).to have_css("#{version_header}.-locked", text: closed_version.name, wait: 10)
 
       closed_version.reload
       expect(closed_version.status).to eq "locked"
