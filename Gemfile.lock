@@ -1900,7 +1900,7 @@ DEPENDENCIES
   good_job (~> 4.19.3)
   google-apis-gmail_v1
   googleauth
-  grape (~> 4.0.1)
+  grape (~> 4.0.2)
   grape_logging (~> 3.0.1)
   grids!
   html-pipeline (~> 2.14.0)

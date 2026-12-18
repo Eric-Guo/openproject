@@ -415,7 +415,7 @@ end
 gem "bootsnap", "~> 1.24.4", require: false
 
 # API gems
-gem "grape", "~> 4.0.1"
+gem "grape", "~> 4.0.2"
 gem "grape_logging", "~> 3.0.1"
 gem "roar", "~> 1.2.0"
 
