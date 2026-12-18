@@ -77,6 +77,7 @@ RSpec.describe "Work package show page" do
 
     page.go_back
     wp_page.expect_current_path
+    expect(page).to have_no_css("html[aria-busy]")
 
     click_link "op-wp-breadcrumb--hierarchy-element", accessible_name: grand_parent.subject, exact: true, wait: 20
     expect(page).to have_current_path project_work_package_path(project, grand_parent, "activity"), wait: 10
