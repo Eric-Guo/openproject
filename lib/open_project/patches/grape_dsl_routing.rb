@@ -55,6 +55,6 @@ module OpenProject::Patches::GrapeDslRouting
   end
 end
 
-OpenProject::Patches.patch_gem_version "grape", "4.0.1" do
+OpenProject::Patches.patch_gem_version "grape", "4.0.2" do
   Grape::DSL::Routing.include OpenProject::Patches::GrapeDslRouting
 end
