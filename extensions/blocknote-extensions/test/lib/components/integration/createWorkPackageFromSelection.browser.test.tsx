@@ -13,6 +13,7 @@ import {
 import { SUBJECT_MAX_LENGTH } from '../../../mocks/handlers';
 
 interface EditorUnderTest {
+  focus:() => void;
   document:{ type:string; content:{ type:string; text?:string }[] }[];
   prosemirrorState:{
     doc:{ textBetween:(from:number, to:number, separator:string) => string };
@@ -119,12 +120,13 @@ describe('Create work package from a text selection', () => {
     expect(tooLong.length).toBeGreaterThan(SUBJECT_MAX_LENGTH);
 
     let editor!:EditorUnderTest;
-    renderEditor({
+    await renderEditor({
       onEditor: (created) => { editor = created as EditorUnderTest; },
       initialContent: [{ type: 'paragraph', content: tooLong }],
     });
-    await userEvent.click(page.getByText(tooLong));
+    editor.focus();
     await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}');
+    await expect.poll(() => selectedTextOf(editor)).toBe(tooLong);
 
     await openCreateModalFromToolbar();
     await expect.element(page.getByTestId('op-bn-create-wp-subject-hint')).toBeVisible();
