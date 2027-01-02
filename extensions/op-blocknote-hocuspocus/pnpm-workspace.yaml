@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: true
+  fsevents: true
   msw: true
 
 minimumReleaseAgeExclude:
