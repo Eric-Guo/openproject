@@ -33,7 +33,10 @@ import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { QuerySchemaResource } from 'core-app/features/hal/resources/query-schema-resource';
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { WorkPackageViewBaseService } from './wp-view-base.service';
+import { indicatorCollapsedClass } from 'core-app/features/work-packages/components/wp-fast-table/builders/modes/hierarchy/single-hierarchy-row-builder';
 import { tableRowClassName } from 'core-app/features/work-packages/components/wp-fast-table/builders/rows/single-row-builder';
+
+const hierarchyIndicatorSelector = '.wp-table--hierarchy-indicator';
 
 @Injectable()
 export class WorkPackageViewCollapsedHierarchiesService extends WorkPackageViewBaseService<IHierarchiesCollapseEvent> {
@@ -45,15 +48,11 @@ export class WorkPackageViewCollapsedHierarchiesService extends WorkPackageViewB
   }
 
   get allHierarchiesAreCollapsed():boolean {
-    return jQuery('.wp-table--hierarchy-indicator').toArray().every((element) => {
-      return jQuery(element).hasClass('-hierarchy-collapsed');
-    });
+    return !document.querySelector(`${hierarchyIndicatorSelector}:not(.${indicatorCollapsedClass})`);
   }
 
   get allHierarchiesAreExpanded():boolean {
-    return jQuery('.wp-table--hierarchy-indicator').toArray().every((element) => {
-      return !jQuery(element).hasClass('-hierarchy-collapsed');
-    });
+    return !document.querySelector(`${hierarchyIndicatorSelector}.${indicatorCollapsedClass}`);
   }
 
   setAllHierarchiesCollapseStateTo(collapsedState:boolean):void {
@@ -63,11 +62,9 @@ export class WorkPackageViewCollapsedHierarchiesService extends WorkPackageViewB
 
     this.update(newState);
 
-    // Find all hierarchy indicators and toggle their state
-    const hierarchyIndicators = jQuery('.wp-table--hierarchy-indicator');
-    hierarchyIndicators.each((index, element) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      const wpId:string = jQuery(element).closest(`.${tableRowClassName}`).data('workPackageId');
+    document.querySelectorAll(hierarchyIndicatorSelector).forEach((indicator) => {
+      const wpId = indicator.closest<HTMLElement>(`.${tableRowClassName}`)?.dataset.workPackageId;
+      if (!wpId) return;
 
       if (collapsedState) {
         this.workPackageViewHierarchiesService.collapse(wpId);

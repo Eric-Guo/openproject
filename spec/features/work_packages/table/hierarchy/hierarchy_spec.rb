@@ -32,6 +32,25 @@ RSpec.describe "Work Package table hierarchy", :js do
       query
     end
 
+    it "collapses and expands all hierarchies from the toolbar" do
+      wp_table.visit!
+      wp_table.expect_work_package_listed(wp_root, wp_inter, wp_leaf)
+
+      find_by_id("wp-hierarchy-toggle-button").click
+      within "#wp-hierarchy-fold-context-menu" do
+        expect(page).to have_css('[aria-disabled="true"]', text: "Expand all")
+        click_button "Collapse all"
+      end
+      hierarchy.expect_hidden(wp_inter, wp_leaf)
+
+      find_by_id("wp-hierarchy-toggle-button").click
+      within "#wp-hierarchy-fold-context-menu" do
+        expect(page).to have_css('[aria-disabled="true"]', text: "Collapse all")
+        click_button "Expand all"
+      end
+      wp_table.expect_work_package_listed(wp_root, wp_inter, wp_leaf)
+    end
+
     it "shows hierarchy correctly" do
       wp_table.visit!
       wp_table.expect_work_package_listed(wp_root, wp_inter, wp_leaf, wp_other)
